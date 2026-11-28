@@ -63,3 +63,18 @@ ffmpeg -i recording.m4a -map_metadata -1 -fflags +bitexact -flags:a +bitexact -a
 `table-questions.html` is a one-page printable card (Honor, Welcome, Build, plus ground rules). It has its own
 styles, no scripts beyond a print button, and prints on one US Letter page. Part 3 links to it. Links inside a
 post can use `data-hq="path"` so they resolve from this folder wherever the page is hosted.
+
+## Navigation (added for the follow-up)
+
+- **In this series** (the map in the masthead) lists every post with its state: Start here, New, Read, Coming.
+- A compact bar appears once the map scrolls away. It shows where you are ("Part 2 of 3"), how far through
+  that post you are, and an **All posts** button that opens the same list (a bottom sheet on phones).
+- Wide screens also get the list as a sidebar, with the current post highlighted.
+- Every post ends with Previous / Next links, or "You're caught up" on the newest one.
+- "Read" and "where you left off" are kept in the reader's own browser (localStorage) and never sent anywhere.
+
+## Follow-ups
+
+A follow-up is an installment with `"kind": "followup"` in `series.json`. It appears under **After the series**,
+lights the keystone above the bridge, and stays completely hidden (no teaser) until its `publishAt` time,
+unless `"teaser": true` is set. Body: `posts/<id>.html`. Share link: `p/<id>.html`. Link image: `og-<id>.png`.
