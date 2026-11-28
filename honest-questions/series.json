@@ -13,6 +13,6 @@
     { "id": "1", "label": "Installment 1", "title": "When ‘That Never Happened’ Meets a Hurting Teenager", "publishAt": "2026-11-22T18:00:00-06:00" },
     { "id": "2", "label": "Installment 2", "title": "What We’re Quietly Protecting", "publishAt": "2026-11-24T18:00:00-06:00" },
     { "id": "3", "label": "Installment 3", "title": "The Church We Remember", "publishAt": "2026-11-27T17:00:00-06:00" },
-    { "id": "healing", "kind": "followup", "label": "Follow-up", "title": "What About Healing?", "publishAt": "2099-01-01T18:00:00-06:00", "teaser": false }
+    { "id": "healing", "kind": "followup", "label": "Follow-up", "title": "What About Healing?", "publishAt": "2026-11-28T16:50:00-06:00", "teaser": false }
   ]
 }
