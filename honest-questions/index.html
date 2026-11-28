@@ -29,12 +29,12 @@
 </script>
 </head>
 <body>
-<div id="read-progress" aria-hidden="true"></div>
+<a class="skip" href="#series">Skip to the posts</a>
 
-<header class="masthead">
+<header class="masthead" id="top">
   <div class="wrap">
     <div class="bridge" aria-hidden="true">
-      <span class="arc arc-p on"></span><span class="arc arc-1"></span><span class="arc arc-2"></span><span class="arc arc-3"></span>
+      <span class="arc arc-p on"></span><span class="arc arc-1"></span><span class="arc arc-2"></span><span class="arc arc-3"></span><span class="keystone"></span>
     </div>
     <p class="mark">HonestQuestionsCS</p>
     <h1>Honest Questions CS</h1>
@@ -43,17 +43,21 @@
     <p class="lede-more">People everywhere tend to skip the questions beneath the surface, the process questions about how we grow, wrestle, and understand, because they&rsquo;re hard to bring up. I&rsquo;m not the only one asking them. I love Christian Science so dearly that I&rsquo;m joining everyone who is, because it&rsquo;s what I&rsquo;ve been led to do, and to share it with the world in a way that&rsquo;s kind, direct, and accessible. First up, two things many of us find hard to say out loud: how we talk about our shrinking numbers, and how we show human compassion.</p>
     <p class="lede-sub">Written by one loving Christian Scientist, as a fellow traveler. <a href="#where-i-stand">Where I stand</a></p>
 
-    <div class="progress" id="progress" aria-live="polite">
-      <p class="progress-count" id="progress-count"><span id="live-count">1</span> of 4 posts live</p>
-      <ol class="progress-bar" id="progress-bar" aria-label="Series progress">
-        <li class="seg is-live"><a href="#post-preview">Preview</a></li>
-        <li class="seg"><a href="#post-1">1</a></li>
-        <li class="seg"><a href="#post-2">2</a></li>
-        <li class="seg"><a href="#post-3">3</a></li>
+    <nav class="map" id="map" aria-labelledby="map-h">
+      <div class="map-head">
+        <h2 class="map-h" id="map-h">In this series</h2>
+        <p class="map-status" id="map-status">A preview and three parts</p>
+      </div>
+      <ol class="map-list" id="map-list">
+        <li><a href="#post-preview">Preview: Why I Keep Writing to You (and What&rsquo;s Coming)</a></li>
+        <li><a href="#post-1">Part 1: When &lsquo;That Never Happened&rsquo; Meets a Hurting Teenager</a></li>
+        <li><a href="#post-2">Part 2: What We&rsquo;re Quietly Protecting</a></li>
+        <li><a href="#post-3">Part 3: The Church We Remember</a></li>
       </ol>
+      <p class="map-group" id="map-follow-h" hidden>After the series</p>
+      <ul class="map-list map-follow" id="map-follow" aria-labelledby="map-follow-h" hidden></ul>
       <p class="next" id="next-post"></p>
-      <p class="progress-note">New posts arrive every few days and collect here, in order.</p>
-    </div>
+    </nav>
   </div>
 </header>
 
@@ -124,6 +128,11 @@
       <p class="slot-abstract">A few years ago I sat cross-legged in the church I grew up in and felt the room tighten. A story about nostalgia, loyalty, and chapters, and three table questions for every church meeting: Honor, Welcome, Build.</p>
     </section>
   </div>
+
+  <section class="followups" id="followups" aria-labelledby="followups-h" hidden>
+    <h2 class="followups-h" id="followups-h">After the series</h2>
+    <p class="followups-sub">Follow-ups, written because of what you asked.</p>
+  </section>
 
   <section class="respond reveal" id="respond" aria-labelledby="respond-h">
     <h2 id="respond-h">I&rsquo;d love your thoughts</h2>
