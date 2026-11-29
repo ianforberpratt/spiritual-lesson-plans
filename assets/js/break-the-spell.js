@@ -230,6 +230,7 @@
     nothing: { h: 'Paul and the snake (Acts 28)', p: 'Paul, an early follower of Jesus, was gathering firewood when a poisonous snake bit his hand. He shook it off into the fire and was fine. People expected disaster, and nothing happened. And Jesus himself grew step by step: he “increased in wisdom and stature.” (Luke 2:52) Growth is the pattern, not going backward.' }
   };
 
+
   var DRAGON = [
     { c: 'Evil is as real as good, and more powerful.', t: 'Mankind must learn that evil is not power.', r: 'S&H 102:30' },
     { c: 'Something other than God is in charge here.', t: 'There is no power apart from God.', r: 'S&H 228:25' },
