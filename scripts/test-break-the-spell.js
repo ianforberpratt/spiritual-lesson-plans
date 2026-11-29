@@ -18,7 +18,7 @@ const base = 'http://127.0.0.1:8099';
   await page.goto(base + '/break-the-spell');
   await page.screenshot({ path: out + '/bts-1-welcome.png' });
   await page.click('[data-act=solo]');
-  for (let i = 0; i < 3; i++) { await page.click('[data-act=meetnext]'); }
+  for (let i = 0; i < 4; i++) { await page.click('[data-act=meetnext]'); }
   await page.screenshot({ path: out + '/bts-2-rod.png' });
   await page.click('[data-act=cast]');
   await page.click('[data-k=run]'); await page.click('[data-k=fight]'); await page.click('[data-k=look]');
@@ -94,6 +94,8 @@ const base = 'http://127.0.0.1:8099';
   await page.screenshot({ path: out + '/bts-11-card.png' });
   check((await page.textContent('.medals')).includes('Author'), 'Author medal on card');
   check((await page.textContent('.pledges')).includes('friend'), 'pledges on card');
+  const body = (await page.evaluate(() => document.getElementById('app').innerText)).toLowerCase();
+  check(!/this week.s (bible )?lesson|golden text|necromancy, alias/.test(body), 'no lesson-week wording on the card screen');
   const light = await page.textContent('#light');
   console.log('Final Light:', light);
   check(parseInt(light, 10) > 0, 'light counter should be positive');
@@ -104,6 +106,10 @@ const base = 'http://127.0.0.1:8099';
   check(bad.length === 0, 'unexpected network requests: ' + bad.join(', '));
   check(errors.length === 0, 'page errors: ' + errors.join(' | '));
   await page.click('[data-act=tomap]');
+  await page.click('[data-act=words]');
+  check(await page.isVisible('text=Objection'), 'glossary should open');
+  await page.screenshot({ path: out + '/bts-18-words.png' });
+  await page.click('[data-act=back]');
   await page.click('[data-act=teacher]'); await page.screenshot({ path: out + '/bts-12-teacher.png' });
   // crew mode smoke test: roles show, names are escaped
   const p2 = await ctx.newPage();
@@ -114,7 +120,7 @@ const base = 'http://127.0.0.1:8099';
   await p2.fill('#cl', 'Maya, Eli, <i>Sofia</i>');
   await p2.selectOption('#cm', '2');
   await p2.click('[data-act=crewgo]');
-  for (let i = 0; i < 3; i++) { await p2.click('[data-act=meetnext]'); }
+  for (let i = 0; i < 4; i++) { await p2.click('[data-act=meetnext]'); }
   await p2.click('[data-act=cast]'); await p2.click('[data-k=look]'); await p2.click('[data-act=tomap]');
   await p2.click('[data-act=spell][data-i="0"]'); await p2.click('[data-act=startspell]');
   check(await p2.isVisible('.role'), 'crew role line should show');

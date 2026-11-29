@@ -16,75 +16,78 @@
   var VERDICT = 'S&H, pp. 440:8–442:32';
 
   var Q = {
-    s0: { l: 'Step 0 · Only ever for good', q: 'The Science of mental practice is susceptible of no misuse. Selfishness does not appear in the practice of Truth or Christian Science.', r: TREAT },
-    s1: { l: 'Step 1 · Begin with “Be not afraid”', q: 'Christian scientific practice begins with Christ’s keynote of harmony, ‘Be not afraid!’', r: TREAT },
-    s2: { l: 'Step 2 · Allay the fear first', q: 'Always begin your treatment by allaying the fear of patients.', r: TREAT },
-    s3: { l: 'Step 3 · Take your standpoint', q: 'The great fact that God lovingly governs all, never punishing aught but sin, is your standpoint, from which to advance and destroy the human fear of sickness.', r: TREAT },
-    s4: { l: 'Step 4 · Plead the case, silently', q: 'Mentally and silently plead the case scientifically for Truth.', r: TREAT },
-    s5: { l: 'Step 5 · Name it silently', q: 'You may call the disease by name when you mentally deny it; but by naming it audibly, you are liable under some circumstances to impress it upon the thought.', r: TREAT },
-    s6: { l: 'Step 6 · Argue with truth', q: 'Truth is affirmative, and confers harmony.', r: TREAT },
-    s7: { l: 'Step 7 · Hold to the verities', q: 'Keep in mind the verity of being, — that man is the image and likeness of God, in whom all being is painless and permanent.', r: TREAT },
-    s8: { l: 'Step 8 · Not too soon', q: '…explain Christian Science to them, but not too soon, — not until your patients are prepared for the explanation, — lest you array the sick against their own interests by troubling and perplexing their thought.', r: TREAT },
-    s9: { l: 'Step 9 · Meet them where they are', q: 'Turn their thoughts away from their bodies to higher objects. Teach them that their being is sustained by Spirit, not by matter, and that they find health, peace, and harmony in God, divine Love.', r: TREAT },
-    s10: { l: 'Step 10 · Respect their courage', q: 'Never tell the sick that they have more courage than strength. Tell them rather, that their strength is in proportion to their courage.', r: TREAT },
-    s11: { l: 'Step 11 · Hold your ground', q: 'Then hold your ground with the unshaken understanding of Truth and Love, and you will win.', r: TREAT },
-    s12: { l: 'Step 12 · Let Love be the measure', q: 'By the truthful arguments you employ, and especially by the spirit of Truth and Love which you entertain, you will heal the sick.', r: TREAT },
-    s13: { l: 'Step 13 · Look at the heart too', q: 'Include moral as well as physical belief in your efforts to destroy error. … Your true course is to destroy the foe, and leave the field to God, Life, Truth, and Love, remembering that God and His ideas alone are real and harmonious.', r: TREAT },
-    s14: { l: 'Step 14 · If it returns, meet it with courage', q: 'If your patient from any cause suffers a relapse, meet the cause mentally and courageously, knowing that there can be no reaction in Truth.', r: TREAT },
-    s15: { l: 'Step 15 · Conquer your own fears', q: 'To succeed in healing, you must conquer your own fears as well as those of your patients, and rise into higher and holier consciousness.', r: TREAT },
-    s16: { l: 'Step 16 · Don’t do it alone', q: 'If students do not readily heal themselves, they should early call an experienced Christian Scientist to aid them.', r: TREAT },
-    a1: { l: 'The trial · Stay the sentence', q: 'Swift on the wings of divine Love, there comes a despatch: ‘Delay the execution; the prisoner is not guilty.’', r: ALLEG },
-    a2: { l: 'The trial · Not the one on trial', q: '…no demand, human or divine, renders it just to punish a man for acting justly.', r: ALLEG },
-    a3: { l: 'The trial · Tenderness', q: 'Mortal Man’s counsel regards the prisoner with the utmost tenderness.', r: ALLEG },
-    a4: { l: 'The trial · Question the testimony', q: 'All the testimony has been on the side of Personal Sense…', r: ALLEG },
-    a5: { l: 'The trial · Love has the last word', q: 'Divine Love had cast out fear.', r: VERDICT },
-    a6: { l: 'No retrograde step', q: 'An improved belief cannot retrograde.', r: 'S&H 442:18–19' },
-    a7: { l: 'No retrograde step', q: 'In Christian Science there is never a retrograde step, never a return to positions outgrown.', r: 'S&H 74:29–30' },
-    a8: { l: 'Progress is a law of God', q: 'Progress is the law of God, whose law demands of us only what we can certainly fulfil.', r: 'S&H p. 233' },
-    a9: { l: 'One step aids the next', q: '…an improved belief is one step out of error, and aids in taking the next step.', r: 'S&H 296:28–30' },
-    a10: { l: 'From glory to glory', q: '…we all, with open face beholding as in a glass the glory of the Lord, are changed into the same image from glory to glory, even as by the Spirit of the Lord.', r: 'II Corinthians 3:18' },
-    a11: { l: 'Growing in wisdom', q: 'And Jesus increased in wisdom and stature, and in favour with God and man.', r: 'Luke 2:52' }
+    s0: { l: 'Step 0 · Only ever for good', q: 'The Science of mental practice is susceptible of no misuse. Selfishness does not appear in the practice of Truth or Christian Science.', r: TREAT, g: 'This kind of prayer is only meant to help. It is never for getting your own way.' },
+    s1: { l: 'Step 1 · Begin with “Be not afraid”', q: 'Christian scientific practice begins with Christ’s keynote of harmony, ‘Be not afraid!’', r: TREAT, g: 'Fear comes first, so the very first step is to not be afraid.' },
+    s2: { l: 'Step 2 · Calm the fear first', q: 'Always begin your treatment by allaying the fear of patients.', r: TREAT, g: '“Allaying” means calming. “Patients” means the person being helped. In this game that can be a friend, or you.' },
+    s3: { l: 'Step 3 · Take your standpoint', q: 'The great fact that God lovingly governs all, never punishing aught but sin, is your standpoint, from which to advance and destroy the human fear of sickness.', r: TREAT, g: 'Your standpoint is the place you stand to look at everything from. Here, it’s this fact: God is good and in charge. (“Aught” is old English for “anything.”)' },
+    s4: { l: 'Step 4 · Make your case, silently', q: 'Mentally and silently plead the case scientifically for Truth.', r: TREAT, g: '“Plead” means argue, like a lawyer does in court. “Silently” means in your own thoughts, not out loud.' },
+    s5: { l: 'Step 5 · Name it silently', q: 'You may call the disease by name when you mentally deny it; but by naming it audibly, you are liable under some circumstances to impress it upon the thought.', r: TREAT, g: 'Quietly name the problem in your own head so you know what you’re dealing with. Saying it out loud again and again can make it feel bigger. (The book says “disease”; the game uses the same step on everyday fears.)' },
+    s6: { l: 'Step 6 · Argue with truth', q: 'Truth is affirmative, and confers harmony.', r: TREAT, g: '“Affirmative” means it says what IS true, not just what isn’t. Truth brings peace.' },
+    s7: { l: 'Step 7 · Hold to the verities', q: 'Keep in mind the verity of being, — that man is the image and likeness of God, in whom all being is painless and permanent.', r: TREAT, g: 'A “verity” is a basic truth. Here it’s that you (every person) are God’s image: whole and good, not damaged.' },
+    s8: { l: 'Step 8 · Not too soon', q: '…explain Christian Science to them, but not too soon, — not until your patients are prepared for the explanation, — lest you array the sick against their own interests by troubling and perplexing their thought.', r: TREAT, g: 'Don’t lecture someone before they’re ready. Too much explaining too early can pile confusion on top of fear.' },
+    s9: { l: 'Step 9 · Meet them where they are', q: 'Turn their thoughts away from their bodies to higher objects. Teach them that their being is sustained by Spirit, not by matter, and that they find health, peace, and harmony in God, divine Love.', r: TREAT, g: 'Help the person think about something bigger than the problem: God, who is Love. “Spirit” means God, the good that’s behind everything.' },
+    s10: { l: 'Step 10 · Respect their courage', q: 'Never tell the sick that they have more courage than strength. Tell them rather, that their strength is in proportion to their courage.', r: TREAT, g: 'Don’t say “you’re brave but you’re weak.” Say that their strength grows right along with their courage.' },
+    s11: { l: 'Step 11 · Hold your ground', q: 'Then hold your ground with the unshaken understanding of Truth and Love, and you will win.', r: TREAT, g: 'When the lie pushes back, don’t budge.' },
+    s12: { l: 'Step 12 · Let Love be the measure', q: 'By the truthful arguments you employ, and especially by the spirit of Truth and Love which you entertain, you will heal the sick.', r: TREAT, g: 'The love you bring matters even more than clever arguments.' },
+    s13: { l: 'Step 13 · Look at the heart too', q: 'Include moral as well as physical belief in your efforts to destroy error. … Your true course is to destroy the foe, and leave the field to God, Life, Truth, and Love, remembering that God and His ideas alone are real and harmonious.', r: TREAT, g: 'Sometimes a hurt, a grudge or a bad habit makes a problem feel stronger. This is housekeeping for your heart, never blame. (“Error” and “the foe” mean the lie, not a person.)' },
+    s14: { l: 'Step 14 · If it returns, meet it with courage', q: 'If your patient from any cause suffers a relapse, meet the cause mentally and courageously, knowing that there can be no reaction in Truth.', r: TREAT, g: 'A “relapse” is when the problem seems to come back. Meet it calmly and bravely. It has no new power.' },
+    s15: { l: 'Step 15 · Conquer your own fears', q: 'To succeed in healing, you must conquer your own fears as well as those of your patients, and rise into higher and holier consciousness.', r: TREAT, g: 'Your own calm matters too. Work on your own fear, not only someone else’s.' },
+    s16: { l: 'Step 16 · Don’t do it alone', q: 'If students do not readily heal themselves, they should early call an experienced Christian Scientist to aid them.', r: TREAT, g: 'Ask for help early: a friend, a teacher, a trusted adult.' },
+    a1: { l: 'The trial · Pause the punishment', q: 'Swift on the wings of divine Love, there comes a despatch: ‘Delay the execution; the prisoner is not guilty.’', r: ALLEG, g: 'In a story Mary Baker Eddy tells, an innocent person is on trial and about to be punished. A message arrives from Love: stop the punishment, because they’re not guilty. (“Delay the execution” is old-fashioned for “pause the punishment.” “Despatch” means an urgent message.)' },
+    a2: { l: 'The trial · You’re not the guilty one', q: '…no demand, human or divine, renders it just to punish a man for acting justly.', r: ALLEG, g: 'It is never fair to punish someone for doing the right thing.' },
+    a3: { l: 'The trial · Tenderness', q: 'Mortal Man’s counsel regards the prisoner with the utmost tenderness.', r: ALLEG, g: 'In the story, the accused person’s lawyer (“counsel”) treats them with great gentleness. Be that kind of friend.' },
+    a4: { l: 'The trial · The witnesses', q: 'All the testimony has been on the side of Personal Sense…', r: ALLEG, g: '“Testimony” is what witnesses say in court. “Personal Sense” means what the five physical senses and our own opinions report. In plain words: the Loop’s only “proof” is how things look and feel, and that can be wrong.' },
+    a5: { l: 'The trial · Love has the last word', q: 'Divine Love had cast out fear.', r: VERDICT, g: 'In the end, Love, not fear, wins the trial.' },
+    a6: { l: 'No retrograde step', q: 'An improved belief cannot retrograde.', r: 'S&H 442:18–19', g: '“Retrograde” means go backward. Once your thinking has truly improved, it can’t slide back.' },
+    a7: { l: 'No retrograde step', q: 'In Christian Science there is never a retrograde step, never a return to positions outgrown.', r: 'S&H 74:29–30', g: 'You never really go backward to old ways of thinking you’ve grown past.' },
+    a8: { l: 'Progress is a law of God', q: 'Progress is the law of God, whose law demands of us only what we can certainly fulfil.', r: 'S&H p. 233', g: 'A “law” here is how things reliably work, like gravity. Moving forward is how God’s world works, and it asks only what you really can do. (“Fulfil” means do.)' },
+    a9: { l: 'One step aids the next', q: '…an improved belief is one step out of error, and aids in taking the next step.', r: 'S&H 296:28–30', g: 'Every improvement helps you take the next one.' },
+    a10: { l: 'From glory to glory', q: '…we all, with open face beholding as in a glass the glory of the Lord, are changed into the same image from glory to glory, even as by the Spirit of the Lord.', r: 'II Corinthians 3:18', g: 'The Bible writer Paul says we are changed step by step into more and more of who we really are. (“Beholding as in a glass” means seeing yourself reflected, like in a mirror.)' },
+    a11: { l: 'Growing in wisdom', q: 'And Jesus increased in wisdom and stature, and in favour with God and man.', r: 'Luke 2:52', g: 'Even Jesus grew, step by step: wiser, stronger, and well-liked by God and people.' },
+    a12: { l: 'Why a serpent?', q: 'From Genesis to the Apocalypse, sin, sickness, and death, envy, hatred, and revenge, — all evil, — are typified by a serpent, or animal subtlety.', r: 'S&H 564:24–26', g: 'Genesis is the first book of the Bible and the Apocalypse (Revelation) is the last. The book says the Bible uses a serpent (a snake) as a picture of sneaky evil. “Typified” means pictured. “Subtlety” means sneakiness.' },
+    a13: { l: 'Why a dragon?', q: 'The great red dragon symbolizes a lie, — the belief that substance, life, and intelligence can be material.', r: 'S&H 563:1–10', g: 'A symbol is a picture that stands for something. The dragon is a picture of one huge lie: that physical stuff has its own life, intelligence and power, apart from God.' },
+    a14: { l: 'Dust to dust', q: 'The words “cast unto the earth” show the dragon to be nothingness, dust to dust', r: 'S&H 567:18–26', g: 'When the dragon is “cast out” and falls to the ground, it turns out to be nothing. It crumbles like dust.' }
   };
 
   /* ------------------------------------------------------------------ the five moves */
   var MOVES = [
-    { id: 'fear', name: 'Be not afraid', tab: 'Fear', role: 'Steady-er', book: ['s1', 's2', 's15'],
-      what: 'Calm the fear first. Yours, before anyone else’s.',
+    { id: 'fear', name: 'Be not afraid', tab: 'Fear', role: 'Breath Leader', book: ['s1', 's2', 's15'],
+      what: 'Before anything else, get calm. When fear is quiet, you can think clearly.',
       ray: 'Light first. Before anything else, we steady ourselves.',
       stagedir: 'Hushed, like the house lights going down. Slow. Let the pauses do the acting.',
-      roleDo: 'Lead the breathing out loud: “in… and out.”',
-      huddle: 'Where do you feel fear first: your body, your thoughts, or your group chat? Share one.' },
+      roleDo: 'Count everyone through three slow breaths out loud: “in… and out.”',
+      huddle: 'When something scares you, where do you notice it first: in your body (like a tight stomach), in your thoughts (“what if…”), or on your phone?' },
     { id: 'sentence', name: 'Stay the sentence', tab: 'Sentence', role: 'Judge', book: ['a1', 'a2'],
-      what: 'The Loop hands down a verdict about you. Is it even allowed to stand?',
+      what: 'The Loop acts like a prosecutor: it accuses you, then demands a punishment (a “sentence”). “Stay” is an old court word for pause. Your job: pause the punishment, because the accusation isn’t true.',
       ray: 'Hold on. Who’s actually on trial here?',
       stagedir: 'Courtroom drama. Read the sentence like a thundering decree, then drop to a calm, final “not guilty.”',
-      roleDo: 'Read the sentence aloud, then play judge: “Not guilty.”',
-      huddle: 'What label have you been handed that you never agreed to?' },
+      roleDo: 'Read the Loop’s sentence out loud in a big, dramatic voice. Then say, calmly, “Not guilty.”',
+      huddle: 'Has anyone ever put a label on you that you never agreed with? You don’t have to say what it was. Just say how it felt.' },
     { id: 'stand', name: 'Stand with the person', tab: 'Stand', role: 'Friend', book: ['a3', 's9', 's10', 's8'],
-      what: 'Stand with the person, tenderly, right where they are. Not too soon with the big explanations.',
+      what: 'Be there for the person (that can be you). Listen first, be kind, and save the big explanations for later.',
       ray: 'Now the person. Love goes first. The lecture can wait.',
       stagedir: 'Drop the performance. Play this one real, warm and quiet, like the best scene in the show.',
-      roleDo: 'Say your reply to the crew, in your own words.',
-      huddle: 'What’s one sentence someone said to you that really helped?' },
-    { id: 'testimony', name: 'Question the testimony', tab: 'Testimony', role: 'Cross-examiner', book: ['s5', 's6', 's7', 'a4'],
-      what: 'The Loop calls witnesses. Real feelings are welcome. Its claims about what they mean are the testimony.',
-      ray: 'Time to cross-examine. Quietly name it first. Then: objection!',
-      stagedir: 'Two voices. Read each testimony in your best villain voice (silky, smug), then flip to hero voice for the truth. Objection! is allowed to be big.',
-      roleDo: 'Read each testimony aloud, then say (kindly) “Objection!”',
-      huddle: 'Whose voice is “the testimony” most often: yours, a feed, a friend, a news anchor?' },
-    { id: 'last', name: 'Let Love have the last word', tab: 'Last word', role: 'Anchor', book: ['s3', 's4', 's11', 's12', 's14', 'a7', 'a8'],
-      what: 'Take your standpoint, and hold your ground while the Loop makes its last pitches.',
+      roleDo: 'Say your reply to the group out loud, in your own words.',
+      huddle: 'Think of a time you were struggling. What did someone say or do that really helped?' },
+    { id: 'testimony', name: 'Question the claims', tab: 'Claims', role: 'Questioner', book: ['s5', 's6', 's7', 'a4'],
+      what: 'In a trial, witnesses say what they saw. The Loop calls its own “witnesses”: a feeling, a comment, a headline. What they say are claims, and a claim can sound true without being true. Real feelings stay. The Loop’s claims get questioned.',
+      ray: 'Time to question the Loop’s claims. First, quietly name each one in your head. Then: objection!',
+      stagedir: 'Two voices. Read each claim in your best sneaky villain voice, then switch to a calm hero voice for the truth. “Objection!” is allowed to be big.',
+      roleDo: 'Read each claim out loud in a sneaky villain voice. Then say “Objection!” (that means “That’s not true!”).',
+      huddle: 'Where do you hear the Loop’s lies most: in your own head, on social media, from friends, or in the news?' },
+    { id: 'last', name: 'Let Love have the last word', tab: 'Last word', role: 'Closer', book: ['s3', 's4', 's11', 's12', 's14', 'a7', 'a8'],
+      what: 'Choose the truth you’ll stand on. Then don’t budge while the Loop pushes back three times.',
       ray: 'Last move. Stand on what’s true, and let Love speak last.',
       stagedir: 'Build it like a final act. The Loop’s lines get louder each pulse, and your answers get steadier. Plant your feet.',
-      roleDo: 'Read the Loop’s lines aloud, then lead everyone: “Hold your ground.”',
-      huddle: 'What’s one true thing you’ll hold onto this week?' }
+      roleDo: 'Read the Loop’s lines out loud in a villain voice. Then lead everyone: “Hold your ground!”',
+      huddle: 'Finish this sentence out loud: “One true thing about me that no lie can change is…”' }
   ];
-  var ROLE_BACK = 'Everyone else: play along on your own phone and back them up.';
+  var ROLE_BACK = 'Everyone else: keep playing on your own phone and cheer them on.';
 
   /* ------------------------------------------------------------------ the four spells
      Option arrays: index 0 is always the right answer (the game shuffles them). */
   var SPELLS = [
-    { id: 'toobig', name: 'The Too-Big Spell', sec: 'Section 1 · Moses and the serpent: evil is not power', badge: 'Rod Handler',
+    { id: 'toobig', name: 'The Too-Big Spell', sec: 'Theme: when something feels too big', badge: 'Rod Handler',
       scene: 'A hard thing landed all at once: a big test, scary news, a fight at home.',
       whisper: 'This is huge. It’s in charge now. You’d better be afraid.',
       fear: { prompt: 'What should Ray quietly reassure first?', opts: [
@@ -92,7 +95,7 @@
         { t: 'Don’t be scared. Be tough. Push through.', fb: 'That’s will-power. “Human will is an animal propensity, not a faculty of Soul” (S&H 490:4–6). Calm comes from knowing, not clenching.' },
         { t: 'Just don’t think about it.', fb: 'Shoving it aside leaves the fear in charge. Reassure it first, quietly.' } ] },
       sentence: { verdict: 'SENTENCE: Be afraid. Forever.', opts: [
-        { t: 'Stay it. I’m not the one on trial. The claim is.', fb: 'Delay the execution. Fear has no standing to sentence you.' },
+        { t: 'Stay it. I’m not the one on trial. The claim is.', fb: 'Pause the punishment. Fear has no right to sentence you.' },
         { t: 'Accept it. Maybe I should be afraid.', fb: 'Accepting hands the Loop the gavel. You’re not the guilty one here.' },
         { t: 'Find someone to blame.', fb: 'Blame only moves the trial to someone else. Stay the sentence for everybody.' } ] },
       stand: { msg: 'Jordan texts: “I’m freaking out about the test tomorrow. What if I just bomb it?”', opts: [
@@ -110,12 +113,12 @@
         { t: 'Maybe it is in charge, but I’ll cope.', fb: 'Coping is fine, but standing on “it’s in charge” gives it the crown.' } ],
         pulses: [
           { swirl: 'Fine. But what if it does go badly?', ans: 'I stand on what’s true, not on how the test goes.' },
-          { swirl: 'Everyone else looks calm. Just you.', ans: 'Comparing is more testimony. Not guilty.' },
+          { swirl: 'Everyone else looks calm. Just you.', ans: 'Comparing is just another Loop claim. Not guilty.' },
           { swirl: 'It’ll be back tomorrow, worse.', ans: 'If it returns, I meet it with courage. There’s no reaction in Truth.' } ] },
       home: 'This week, when something feels too big, say quietly: “Not bigger than God.” Then look again.',
       heart: 'Heart check (optional): is any worry hiding an old hurt you could set down? Not blame. Housekeeping.' },
 
-    { id: 'everybody', name: 'The Everybody-Knows Spell', sec: 'Section 2 · Herod’s subtlety: a lie dressed up as “just being honest”', badge: 'Verdict Stayer',
+    { id: 'everybody', name: 'The Everybody-Knows Spell', sec: 'Theme: labels and “everyone thinks…”', badge: 'Verdict Stayer',
       scene: 'Someone posted something. Now there’s a label on you, and it’s spreading through the group chat.',
       whisper: 'Everyone already knows who you are. I’m only being honest.',
       fear: { prompt: 'What should Ray quietly reassure first?', opts: [
@@ -123,7 +126,7 @@
         { t: 'Make them regret it.', fb: 'Revenge is more Loop, dressed up as strength. Start with calm.' },
         { t: 'Delete everything and disappear.', fb: 'Disappearing hands over the whole story. Be unafraid first.' } ] },
       sentence: { verdict: 'SENTENCE: You are that label.', opts: [
-        { t: 'Stay it. A label is a verdict, not a fact about me.', fb: 'Delay the execution. The prisoner is not guilty.' },
+        { t: 'Stay it. A label is a verdict, not a fact about me.', fb: 'Pause the punishment. You’re not guilty.' },
         { t: 'Agree with it so it hurts less.', fb: 'Agreeing signs the Loop’s paperwork. Stay the sentence.' },
         { t: 'Pick a new label to hide behind.', fb: 'A new label is the same trial in a new costume.' } ] },
       stand: { msg: 'Sam texts: “Everyone’s saying I’m fake. Maybe they’re right?”', opts: [
@@ -140,13 +143,13 @@
         { t: 'I’ll win them back by being perfect.', fb: 'Perfect-for-the-crowd is a treadmill. Stand on what’s true.' },
         { t: 'I’ll be whoever the group needs.', fb: 'That hands the pen back to the Loop.' } ],
         pulses: [
-          { swirl: 'They’re still talking.', ans: 'Their words are testimony. I’m still not guilty.' },
+          { swirl: 'They’re still talking.', ans: 'Their words are just claims. I’m still not guilty.' },
           { swirl: 'You can’t show your face tomorrow.', ans: '“Who is he that will harm you, if ye be followers of that which is good?” (I Peter 3:13)' },
           { swirl: 'One more post and it all comes back.', ans: 'If it returns, I meet it with courage. There’s no reaction in Truth.' } ] },
-      home: 'This week, when you hear “everyone thinks…”, ask: who’s the witness? Then say: not guilty.',
+      home: 'This week, when you hear “everyone thinks…”, ask: who’s saying this, and how would they know? Then say: not guilty.',
       heart: 'Heart check (optional): the people in that chat aren’t the enemy. The Loop talks to them too. What’s one kind, true thing you could say or do for someone caught in it, even the person who posted?' },
 
-    { id: 'onemore', name: 'The One-More-Time Spell', sec: 'Section 2 · Will-power is an animal pull, not your power', badge: 'Pull Tamer',
+    { id: 'onemore', name: 'The One-More-Time Spell', sec: 'Theme: pulls and habits', badge: 'Pull Tamer',
       scene: 'You promised yourself you’d stop (scrolling, snacking, gaming, a habit you’re not proud of). The pull says it’s way too strong.',
       whisper: 'Just once more. You can’t help it. You never could.',
       fear: { prompt: 'What should Ray quietly reassure first?', opts: [
@@ -154,7 +157,7 @@
         { t: 'You’re so weak. Just stop!', fb: 'Shame is the Loop’s favorite tool. Calm first.' },
         { t: 'Hide it. Nobody can know.', fb: 'Hiding feeds the Loop. Reassure first, and remember you don’t have to carry this alone.' } ] },
       sentence: { verdict: 'SENTENCE: You are the habit.', opts: [
-        { t: 'Stay it. A habit is a claim. I’m not guilty of being it.', fb: 'Delay the execution. You’re not the habit.' },
+        { t: 'Stay it. A habit is a claim. I’m not guilty of being it.', fb: 'Pause the punishment. You’re not the habit.' },
         { t: 'Accept it. Then I never have to try.', fb: 'Accepting is the Loop’s easiest win. Stay the sentence.' },
         { t: 'Punish myself until I change.', fb: 'Punishing yourself is just the Loop with a stricter voice.' } ] },
       stand: { msg: 'Alex texts: “I told you I’d stop. I did it again. I’m just a mess.”', opts: [
@@ -177,7 +180,7 @@
       home: 'This week, when the pull comes: name it quietly, then do one good thing instead. And tell someone you trust.',
       heart: 'Heart check (optional): what’s under the pull: lonely, bored, tired? Meet that with love.' },
 
-    { id: 'nothing', name: 'The Back-to-Square-One Spell', sec: 'Sections 3–5 · Progress is a law of God; there is no retrograde step', badge: 'No Retrograde',
+    { id: 'nothing', name: 'The Back-to-Square-One Spell', sec: 'Theme: setbacks and “you’re going backward”', badge: 'No Retrograde',
       scene: 'You’d made real progress, and then the old fear, the old habit, the old bad day came back. The Loop pounces.',
       whisper: 'See? Nothing ever changes. Back to square one.',
       fear: { prompt: 'What should Ray quietly reassure first?', opts: [
@@ -185,7 +188,7 @@
         { t: 'I’ve failed. Delete all my progress.', fb: 'That’s the Loop talking. Reassure first, quietly.' },
         { t: 'Pretend it never happened.', fb: 'Pretending leaves the fear hiding in the closet. Reassure it, out in the open.' } ] },
       sentence: { verdict: 'SENTENCE: You failed. Permanently.', opts: [
-        { t: 'Stay it. One hard day isn’t a verdict on me.', fb: 'Delay the execution. The prisoner is not guilty.' },
+        { t: 'Stay it. One hard day isn’t a verdict on me.', fb: 'Pause the punishment. You’re not guilty.' },
         { t: 'Accept it. Quit while I’m behind.', fb: 'Quitting is just accepting the sentence in a different outfit.' },
         { t: 'Hide the evidence.', fb: 'Hiding the evidence admits there’s a crime. Stay the sentence instead.' } ] },
       stand: { msg: 'It’s you, at 10pm, staring at the ceiling: “I thought I was past this.”', opts: [
@@ -210,7 +213,7 @@
   ];
 
   /* Curtain lines: read together, as loud and as theatrical as the room can stand. Each is built only from
-     this week's truths (no incantation has power of its own; the only counter to a lie is what's true). */
+     these truths (no incantation has power of its own; the only counter to a lie is what's true). */
   var CURTAIN = {
     toobig: 'Not bigger than God. Not in charge. Progress is God’s law. No retrograde step!',
     everybody: 'Not guilty! A label is not a verdict, and I’m not going backward!',
@@ -218,6 +221,14 @@
     nothing: 'Progress is the law of God! There is no retrograde step!'
   };
 
+
+  /* Plain-English background for each spell, for anyone who hasn't grown up with these stories. */
+  var BIBLE = {
+    toobig: { h: 'Moses and the snake (Exodus 4)', p: 'Moses was a shepherd chosen to lead his people out of slavery in Egypt. God told him to throw his staff on the ground, and it turned into a snake. Moses ran. God said, “Come back, and pick it up by the tail.” When Moses did, it was a staff again. What looked huge and scary shrank when he faced it calmly.' },
+    everybody: { h: 'King Herod and the wise men (Matthew 2)', p: 'A king named Herod told some travelers, “Find the baby Jesus and tell me where he is, so I can honor him too.” It sounded kind, but Herod really wanted to hurt the child. A lie can show up looking friendly, like “I’m just being honest.”' },
+    onemore: { h: 'Will-power (Science and Health, p. 490)', p: 'Mary Baker Eddy writes that “human will is an animal propensity, not a faculty of Soul.” In plain words: forcing yourself by sheer willing is a blind urge, not real strength, and not the answer to a pull. Real strength comes from the good you live out: “The good you do and embody gives you the only power obtainable.” (S&H 192:23–24)' },
+    nothing: { h: 'Paul and the snake (Acts 28)', p: 'Paul, an early follower of Jesus, was gathering firewood when a poisonous snake bit his hand. He shook it off into the fire and was fine. People expected disaster, and nothing happened. And Jesus himself grew step by step: he “increased in wisdom and stature.” (Luke 2:52) Growth is the pattern, not going backward.' }
+  };
 
   var DRAGON = [
     { c: 'Evil is as real as good, and more powerful.', t: 'Mankind must learn that evil is not power.', r: 'S&H 102:30' },
@@ -246,12 +257,33 @@
   var MINE = [
     { k: 'claim', t: 'What’s the Loop whispering?', p: 'Type the claim it keeps replaying at you. No names of real people, please. For example: “I’ll never be good at this.” “They’re all against me.”', ph: 'The Loop says…', ray: 'This one’s yours. Tell me what it says to you. Only you decide what to type.', book: [] },
     { k: 'calm', t: 'Be not afraid', p: 'Take one slow breath. Then write one calm, true reassurance Ray could whisper first. Say “God” however you honestly hold it: Love, Truth, the good.', ph: 'Quietly, I tell myself…', ray: 'Light first. What’s the calm thing that’s true?', book: ['s1', 's2'] },
-    { k: 'verdict', t: 'Stay the sentence', p: 'What verdict did that claim hand you? Write the “delay the execution” in your own words: who is actually on trial, you or the claim?', ph: 'Not guilty, because…', ray: 'Hold on. Who’s really on trial?', book: ['a1'] },
+    { k: 'verdict', t: 'Stay the sentence', p: 'The Loop acts like a prosecutor. What punishment (“sentence”) did it hand you? Now pause it: write who is really on trial, you or the claim, and why it’s “not guilty.”', ph: 'Not guilty, because…', ray: 'Hold on. Who’s really on trial?', book: ['a1'] },
     { k: 'tender', t: 'Stand with the person', p: 'Who could use you standing with them this week (a friend, a sibling, you)? Write one tender sentence you’d say, with no lecture in it.', ph: 'I’d say…', ray: 'Love goes first. What would you say?', book: ['a3', 's9'] },
-    { k: 'truth', t: 'Question the testimony', p: 'Write the claim as testimony, then the truth that answers it. A real feeling can stay; you’re only questioning what it claims to mean. Try a line from this week’s lesson, or your own words.', ph: 'The truth is…', ray: 'Cross-examine it. What’s the truth that answers it?', book: ['s5', 's6', 'a7'] },
+    { k: 'truth', t: 'Question the claims', p: 'Write the Loop’s claim, then the truth that answers it. A real feeling can stay; you’re only questioning what the Loop says the feeling means. Try a line from the Bible or Science and Health, or your own words.', ph: 'The truth is…', ray: 'Question it. What’s the truth that answers it?', book: ['s5', 's6', 'a7'] },
     { k: 'stand', t: 'Let Love have the last word', p: 'Write your standpoint in one line. It becomes your own curtain line.', ph: 'My standpoint…', ray: 'Last move. Make it yours, and make it loud.', book: ['s3', 's11'] }
   ];
   var LOVE = ['Tell them one thing you’ve seen them do that took courage.', 'Tell them something they’re good at that they never brag about.', 'Tell them a moment they made things lighter for you.', 'Tell them one true thing about who they are, beyond anything they do.', 'Tell them what you hope the Loop can never convince them of.', 'Tell them something you’d miss if they weren’t in the room.'];
+
+  var GLOSS = [
+    ['The Loop', 'The villain in this game: a voice that replays one lie over and over until you believe it.'],
+    ['Spell, mesmerism, hypnotism', 'A suggestion that keeps repeating until it feels like it’s in charge. Mesmerism and hypnotism are the old and new words for the same trick.'],
+    ['Necromancy', 'An ancient word for casting spells to control people.'],
+    ['Serpent', 'A snake. In the Bible a serpent is a picture of a sneaky lie that whispers, as in the Garden of Eden story. Mary Baker Eddy writes that the Bible uses it that way “from Genesis to the Apocalypse.”'],
+    ['Dragon', 'In the Bible’s last book, Revelation, a giant red dragon with seven heads. It’s a picture of every lie rolled into one.'],
+    ['Dust', 'In the Bible, dust means nothing. “Dust shall be the serpent’s meat” means the lie only gets nothing to feed on.'],
+    ['Moses', 'A shepherd God chose to lead his people out of slavery in Egypt. The staff-and-snake story is in Exodus 4.'],
+    ['Treatment', 'In Christian Science, a kind of prayer: quietly knowing what’s true, about God and about you, until fear loosens. The five moves are its steps.'],
+    ['Science and Health (S&H)', 'The Christian Science textbook by Mary Baker Eddy. “S&H 74:29–30” means page 74, lines 29 to 30.'],
+    ['Christian Science', 'A Christian faith that teaches God is good and that you’re God’s loved, spiritual child. You don’t have to be a Christian Scientist to play.'],
+    ['Retrograde', 'Going backward. “No retrograde step” means no going backward.'],
+    ['Standpoint', 'The place you stand to look at everything from. Here: God is good and in charge.'],
+    ['Accuse, sentence, stay', 'To accuse is to say someone did wrong. A sentence is the punishment a judge hands down. To stay a sentence is an old court phrase for pausing it.'],
+    ['Witness, claim', 'A witness tells what they saw. The Loop’s “witnesses” are things like a feeling, a comment or a headline. What they say are claims, which can sound true without being true.'],
+    ['Objection', 'What a lawyer says to stop the trial: “That’s not true!”'],
+    ['Not guilty', 'You’re not the problem. The lie is the one on trial.'],
+    ['Plank, bridge', 'A plank is one real act of love you choose for the week. Your planks build a bridge to the people around you.'],
+    ['Curtain line', 'The last line of a scene, said right before the curtain falls. In the game, everyone reads it together.']
+  ];
 
   /* ------------------------------------------------------------------ state */
   var S;
@@ -383,10 +415,13 @@
 
   /* ------------------------------------------------------------------ shared view bits */
   function chipsFor(keys) { return '<div class="chips">' + keys.map(function (k) { return '<span class="chip">' + esc(Q[k].l) + '</span>'; }).join('') + '</div>'; }
-  function bookFor(keys, title) {
-    return '<details><summary>' + (title || 'From the book') + '</summary>' + keys.map(function (k) {
-      return '<blockquote><p class="step-t">' + esc(Q[k].l) + '</p><p>“' + esc(Q[k].q) + '”</p><cite>' + esc(Q[k].r) + '</cite></blockquote>';
+  function bookFor(keys, title, open) {
+    return '<details' + (open ? ' open' : '') + '><summary>' + (title || 'From the book') + '</summary>' + keys.map(function (k) {
+      return '<blockquote><p class="step-t">' + esc(Q[k].l) + '</p><p>“' + esc(Q[k].q) + '”</p><cite>' + esc(Q[k].r) + '</cite>' + (Q[k].g ? '<p class="gloss"><b>In plain words:</b> ' + esc(Q[k].g) + '</p>' : '') + '</blockquote>';
     }).join('') + '</details>';
+  }
+  function courtWords() {
+    return '<details><summary>Court words in plain English</summary><dl class="gloss-list"><dt>Accuse</dt><dd>To say someone did something wrong. The Loop accuses you: “You’re going backward.”</dd><dt>Sentence</dt><dd>The punishment a judge hands down. The Loop’s sentences sound like “…so you’ll always feel this way.”</dd><dt>Stay (the sentence)</dt><dd>An old court word meaning pause or stop.</dd><dt>Witness</dt><dd>Someone who tells what they saw. The Loop’s “witnesses” are things like a feeling, a comment or a headline.</dd><dt>Claim</dt><dd>What a witness says. A claim can sound true without being true.</dd><dt>Objection</dt><dd>What a lawyer says to stop the trial and say: “That’s not true!”</dd><dt>Not guilty</dt><dd>You’re not the problem. The lie is the one on trial, and Love is the judge.</dd></dl></details>';
   }
   function tabs(cur, done) {
     return '<ol class="tabs" aria-label="Moves">' + MOVES.map(function (m, i) {
@@ -397,61 +432,64 @@
   function roleLine(si, mi) {
     if (S.mode !== 'crew') { return ''; }
     var n = S.crew.n, k = ((si * 5 + mi) % n) + 1, nm = S.crew.names[k - 1] || ('Player ' + k), me = k === S.crew.me, mv = MOVES[mi];
-    return '<p class="role' + (me ? ' me' : '') + '"><b>' + esc(mv.role) + ': ' + esc(nm) + (me ? ' (you!)' : '') + '.</b> ' + (me ? esc(mv.roleDo) : esc(ROLE_BACK)) + '</p>';
+    return '<p class="role' + (me ? ' me' : '') + '"><b>Group role: ' + esc(mv.role) + (me ? ' (that’s you!)' : ' (' + esc(nm) + ')') + '</b> ' + (me ? esc(mv.roleDo) : esc(nm) + ' leads this part. ' + esc(ROLE_BACK)) + '</p>';
   }
 
   /* ------------------------------------------------------------------ views */
   var VIEWS = {};
 
   VIEWS.welcome = function () {
-    return '<p class="eyebrow">A Sunday school game · solo or crew</p><h1 data-focus>Break the Spell</h1>' +
-      '<p class="lede">Meet Ray, a little sun. Something is whispering at Ray, and Ray needs a friend to help see through it. You’ll use a real treatment, one step at a time, to prove what the lesson shows: <b>progress is a law of God, and there is no retrograde step</b>. This week’s Bible Lesson: <em>Ancient and Modern Necromancy, alias Mesmerism and Hypnotism, Denounced</em>.</p>' +
-      '<div class="btns"><button class="btn" data-act="solo">Play solo</button><button class="btn btn-alt" data-act="crewform">Play with a crew</button></div>' +
-      '<details><summary>What am I about to do?</summary><p>About 25–30 minutes for two spells and the finale (45 for all four). Each spell has five moves. Every move is a step of a treatment from <em>Science and Health</em>, turned into a little game. You earn Light, and you can’t fail: a wrong answer just means looking again.</p><p><b>In your own words.</b> Not a Christian Scientist, or “God” isn’t your word? Say Love, Truth, the good, whatever you honestly mean. Everyone is welcome here, and Ray is still learning too. Disagree with Ray or the book? Say so out loud.</p></details>' +
+    return '<p class="eyebrow">A game for one player or a whole group</p><h1 data-focus>Break the Spell</h1>' +
+      '<p class="lede">Meet Ray, a little sun. A voice keeps whispering at Ray: <i>“You’re going backward. Everyone’s decided about you. It’s too big.”</i> Ray needs a friend to help see through it. Together you’ll use a real kind of prayer, one step at a time, to prove what the Bible and Mary Baker Eddy both say: <b>progress is a law of God, and there is no retrograde step</b> (that means: no going backward).</p>' +
+      '<div class="btns"><button class="btn" data-act="solo">Play solo</button><button class="btn btn-alt" data-act="crewform">Play with a group</button></div>' +
+      '<details><summary>What am I about to do?</summary><p>About 25–30 minutes for two spells and the finale (45 for all four). Each spell has five moves. Each move is a step of a prayer, turned into a little game. You earn Light, and you can’t fail: a wrong answer just means looking again. Anything you don’t know, like a Bible story or an old word, is explained as you go, and there’s a words list any time you need it.</p></details>' +
+      '<details><summary>Where does this come from?</summary><p>The five moves come from <em>Science and Health with Key to the Scriptures</em> (we write S&amp;H), the Christian Science textbook by Mary Baker Eddy (1821–1910). Christian Scientists call a certain kind of prayer a <b>treatment</b>: quietly knowing what’s true, about God and about you, until fear loosens. This game turns the steps of that prayer into something you can practice on everyday fears. You don’t have to be a Christian Scientist to play.</p><p><b>In your own words.</b> “God” isn’t your word? Say Love, Truth, the good, whatever you honestly mean. Everyone is welcome here, and Ray is still learning too. Disagree with Ray or the book? Say so out loud.</p></details>' +
       '<p class="small"><b>Good to know.</b> This is practice on everyday fears, labels, habits and bad days. It isn’t medical or mental-health advice, and it never asks anyone to skip a doctor, counselor or trusted adult. If something feels too heavy, tell someone you trust. Light points are just for fun. Nobody fails at prayer.</p>' +
       '<p class="small">Nothing you type or tap is saved or sent. Reload and it’s all gone.</p>' +
-      '<p class="links"><button class="link" data-act="skip">Played before? Jump to the map</button> · <button class="link" data-act="teacher">For the teacher</button> · <button class="link" data-act="tmap">How it’s a treatment</button></p>';
+      '<p class="links"><button class="link" data-act="words">Words and background</button> · <button class="link" data-act="skip">Played before? Jump to the map</button> · <button class="link" data-act="teacher">For the leader</button> · <button class="link" data-act="tmap">How it’s a prayer</button></p>';
   };
 
   VIEWS.crewform = function () {
-    var opts = '', i; for (i = 2; i <= 8; i++) { opts += '<option value="' + i + '"' + (i === S.crew.n ? ' selected' : '') + '>' + i + ' players</option>'; }
+    var opts = '', i; for (i = 2; i <= 8; i++) { opts += '<option value="' + i + '"' + (i === S.crew.n ? ' selected' : '') + '>' + i + ' people</option>'; }
     var me = ''; for (i = 1; i <= 8; i++) { me += '<option value="' + i + '"' + (i === S.crew.me ? ' selected' : '') + '>Player ' + i + '</option>'; }
-    return '<p class="eyebrow">Crew mode</p><h2 data-focus>Set up your crew</h2>' +
-      '<p class="goal">Everyone plays on their own phone at the same time. Nothing syncs, so the roles do the work: each move, one player leads out loud while everyone else plays along and backs them up. Pick the same crew settings on every phone.</p>' +
-      '<label for="cn">Crew name (optional)</label><input id="cn" type="text" maxlength="30" autocomplete="off" value="' + esc(S.crew.name) + '">' +
-      '<label for="cc">How many players?</label><select id="cc">' + opts + '</select>' +
-      '<label for="cm">Which player are you?</label><select id="cm">' + me + '</select>' +
-      '<label for="cl">Player names, in order (optional)</label><input id="cl" type="text" maxlength="120" autocomplete="off" placeholder="Maya, Eli, Sofia" value="' + esc(S.crew.names.join(', ')) + '">' +
+    return '<p class="eyebrow">Group play</p><h2 data-focus>Set up your group</h2>' +
+      '<p class="goal"><b>How it works:</b></p><ol class="moves"><li>Sit together. Everyone opens this page on their own phone and plays at the same time.</li><li>Everyone picks the <b>same group size</b> below, and a <b>different player number</b> (1, 2, 3…).</li><li>Each part of the game has one <b>role</b> that moves around the group. That person does a special job out loud, like reading in a villain voice. Everyone else keeps playing and helps.</li><li>After each move comes a 30-second <b>huddle</b>: go around the group and each person answers one question in a sentence.</li></ol>' +
+      '<label for="cn">Group name (optional)</label><input id="cn" type="text" maxlength="30" autocomplete="off" value="' + esc(S.crew.name) + '">' +
+      '<label for="cc">How many people are in your group?</label><select id="cc">' + opts + '</select>' +
+      '<label for="cm">Which player are you? (Everyone picks a different number.)</label><select id="cm">' + me + '</select>' +
+      '<label for="cl">Everyone’s names, in the same order on every phone (optional)</label><input id="cl" type="text" maxlength="120" autocomplete="off" placeholder="Maya, Eli, Sofia" value="' + esc(S.crew.names.join(', ')) + '">' +
       '<p class="small">Names stay in this tab’s memory only.</p>' +
       '<div class="btns"><button class="btn" data-act="crewgo">Let’s go</button><button class="btn btn-ghost" data-act="home">Back</button></div>';
   };
 
-  /* meet Ray: three short pages */
+  /* meet Ray: four short pages */
   var MEET = [
     { t: 'What’s a spell, anyway?', ray: 'Hi! I’m Ray. I’m a sun, so I know a lot about light. Not so much about spells. Yet.',
-      body: '<p><b>Mesmerism</b> is an old word for hypnotism: a suggestion that tries to take over your thinking. It says <i>“this is true, and this is in charge”</i> loudly and often, until you stop checking.</p><p>This week’s lesson says the old kind was called necromancy, and today’s is called mesmerism and hypnotism. “The necromancy of yesterday foreshadowed the mesmerism and hypnotism of to-day.” (S&amp;H 322:15–17) Same trick, new costume.</p><p>In this game, the spell is a character called <b>the Loop</b>. It replays one claim over and over until you believe it. Its favorite one: <i>“You’re going backward. You’ll end up right back here.”</i></p>' },
+      body: '<p><b>Mesmerism</b> and <b>hypnotism</b> are words for a suggestion that tries to take over your thinking. It says <i>“this is true, and this is in charge”</i> loudly and often, until you stop checking. The older word for casting spells like this is <b>necromancy</b>.</p><p>Mary Baker Eddy wrote: “The necromancy of yesterday foreshadowed the mesmerism and hypnotism of to-day.” (S&amp;H 322:15–17) <span class="gloss-inline">“Foreshadowed” means hinted at ahead of time. In other words: same trick, new costume.</span></p><p>In this game, the spell is a villain called <b>the Loop</b>. It replays one claim over and over until you believe it. Its favorite one: <i>“You’re going backward. You’ll end up right back here.”</i></p><p><b>Why snakes and dragons?</b> All through the Bible, a <b>serpent</b> (snake) is a picture of a sneaky lie that whispers, like in the Garden of Eden story. A <b>dragon</b> is that same lie, much bigger. You’ll meet both. Each one is explained when it shows up.</p>' },
     { t: 'Why it can’t pull you back', ray: 'Here’s the good news. The Loop only sounds like it’s in charge.',
-      body: '<blockquote><p>“In Christian Science there is never a retrograde step, never a return to positions outgrown.”</p><cite>S&amp;H 74:29–30</cite></blockquote><blockquote><p>“An improved belief cannot retrograde.”</p><cite>S&amp;H 442:18–19</cite></blockquote><blockquote><p>“Progress is the law of God, whose law demands of us only what we can certainly fulfil.”</p><cite>S&amp;H p. 233</cite></blockquote><blockquote><p>“…we all, with open face beholding as in a glass the glory of the Lord, are changed into the same image from glory to glory.”</p><cite>II Corinthians 3:18</cite></blockquote><p>That’s the whole point of the game: <b>progress is a law of God, and there is no retrograde step.</b> The Loop says you’re going in circles. The truth says you’re moving from glory to glory. The Golden Text says what happens to the lie: “…dust shall be the serpent’s meat.” (Isaiah 65:25)</p>' },
-    { t: 'Ray’s treatment', ray: 'We’ll go in order. Light first. Then the facts.',
-      body: '<ol class="moves">' + MOVES.map(function (m) { return '<li><b>' + esc(m.name) + '.</b> ' + esc(m.what) + '</li>'; }).join('') + '</ol><p>One rule above all: this is only ever for good. “Selfishness does not appear in the practice of Truth or Christian Science.” (S&amp;H, pp. 410:22–420:9)</p>' }
+      body: '<blockquote><p>“In Christian Science there is never a retrograde step, never a return to positions outgrown.”</p><cite>S&amp;H 74:29–30</cite><p class="gloss"><b>In plain words:</b> you never really go backward to old ways of thinking you’ve grown past.</p></blockquote><blockquote><p>“An improved belief cannot retrograde.”</p><cite>S&amp;H 442:18–19</cite><p class="gloss"><b>In plain words:</b> once your thinking has truly improved, it can’t slide back.</p></blockquote><blockquote><p>“Progress is the law of God, whose law demands of us only what we can certainly fulfil.”</p><cite>S&amp;H p. 233</cite><p class="gloss"><b>In plain words:</b> moving forward is how God’s world works, like a law of nature, and it asks only what you really can do.</p></blockquote><blockquote><p>“…we all, with open face beholding as in a glass the glory of the Lord, are changed into the same image from glory to glory.”</p><cite>II Corinthians 3:18</cite><p class="gloss"><b>In plain words:</b> we’re changed step by step into more and more of who we really are.</p></blockquote><p>That’s the whole point of the game: <b>progress is a law of God, and there is no retrograde step.</b> The Loop says you’re going in circles. The truth says you’re moving forward. And an old Bible line says what happens to the lie: “…dust shall be the serpent’s meat.” (Isaiah 65:25) <span class="gloss-inline">In plain words: the whispering lie only gets dust, which means nothing, to eat. It has nothing real to feed on.</span></p>' },
+    { t: 'The courtroom, in 30 seconds', ray: 'Part of this is a courtroom drama. Don’t worry. There’s no law homework.',
+      body: '<p>Some of the moves work like a trial. You don’t need to know anything about courts. Here’s all you need:</p><dl class="gloss-list"><dt>Accuse</dt><dd>The Loop says something bad about you: “You’re going backward.”</dd><dt>Sentence</dt><dd>The punishment it demands: “So you’ll always feel this way.”</dd><dt>Witnesses</dt><dd>What the Loop points to as “proof”: a feeling, something someone said, a scary headline.</dd><dt>Claims</dt><dd>What the witnesses say. A claim can sound true without being true.</dd><dt>Objection</dt><dd>A lawyer’s way of saying “Wait, that’s not true!” You’ll get to shout it.</dd><dt>Stay the sentence</dt><dd>“Stay” is an old court word for pause. Pause the punishment.</dd><dt>Not guilty</dt><dd>You’re not the problem. The lie is the one on trial.</dd></dl><p>Mary Baker Eddy told a story set in a courtroom: a kind person is put on trial for something they didn’t do and is about to be punished. Then a message arrives from Love: “Delay the execution; the prisoner is not guilty.” (S&amp;H, pp. 430:13–440:7) <span class="gloss-inline">“Delay the execution” is old-fashioned for “pause the punishment.”</span> In this game, you’re the person’s lawyer, and the person can be you.</p>' },
+    { t: 'Ray’s five moves', ray: 'We’ll go in order. Light first. Then the facts.',
+      body: '<ol class="moves">' + MOVES.map(function (m) { return '<li><b>' + esc(m.name) + '.</b> ' + esc(m.what) + '</li>'; }).join('') + '</ol><p>One rule above all: this is only ever for good. “Selfishness does not appear in the practice of Truth or Christian Science.” (S&amp;H, pp. 410:22–420:9) <span class="gloss-inline">In plain words: this kind of prayer is meant to help, never to get your own way.</span></p>' }
   ];
   VIEWS.meet = function () {
     var p = MEET[S.intro.page];
-    return '<p class="eyebrow">Meet Ray · ' + (S.intro.page + 1) + ' of 3</p><h2 data-focus>' + p.t + '</h2>' + p.body +
-      '<div class="btns"><button class="btn" data-act="meetnext" data-af>' + (S.intro.page < 2 ? 'Next' : 'Try it: Cast down the rod') + '</button></div>';
+    return '<p class="eyebrow">Meet Ray · ' + (S.intro.page + 1) + ' of ' + MEET.length + '</p><h2 data-focus>' + p.t + '</h2>' + p.body +
+      '<div class="btns"><button class="btn" data-act="meetnext" data-af>' + (S.intro.page < MEET.length - 1 ? 'Next' : 'Try it: throw down the staff') + '</button></div>';
   };
 
   /* the rod: Moses tutorial */
   VIEWS.rod = function () {
     var r = S.intro;
     if (!r.cast) {
-      return '<p class="eyebrow">Warm-up · Exodus 4</p><h2 data-focus>Cast down the rod</h2><p>God asks Moses: “What is that in thine hand?” “A rod.” “Cast it on the ground.”</p><div class="btns"><button class="btn" data-act="cast" data-af>Cast it down</button></div>';
+      return '<p class="eyebrow">Warm-up · a Bible story</p><h2 data-focus>Moses and the staff</h2><p>Moses was a shepherd who had been chosen to lead his people out of slavery in Egypt. He didn’t feel ready. So God asked him, “What is that in thine hand?” (old English for “What’s in your hand?”) Moses said, “A rod.” (a shepherd’s staff) God said, “Cast it on the ground.” (Exodus 3–4)</p><div class="btns"><button class="btn" data-act="cast" data-af>Throw the staff down</button></div>';
     }
     if (r.solved) {
-      return '<p class="eyebrow">Warm-up complete</p><h2 data-focus>+3 Light</h2><blockquote><p>“When, led by wisdom to cast down his rod, he saw it become a serpent, Moses fled before it; but wisdom bade him come back and handle the serpent, and then Moses’ fear departed.”</p><cite>S&amp;H 321:8–11, 13</cite></blockquote><p>Don’t run. Don’t fight. <b>Look again</b>, and keep going. <b>Progress is a law of God, and there is no retrograde step.</b> That’s the whole game.</p><div class="btns"><button class="btn" data-act="tomap" data-af>To the map</button></div>';
+      return '<p class="eyebrow">Warm-up complete</p><h2 data-focus>+3 Light</h2><blockquote><p>“When, led by wisdom to cast down his rod, he saw it become a serpent, Moses fled before it; but wisdom bade him come back and handle the serpent, and then Moses’ fear departed.”</p><cite>S&amp;H 321:8–11, 13</cite><p class="gloss"><b>In plain words:</b> what scared Moses looked powerful, but when he faced it calmly it was just his staff again.</p></blockquote><p>Don’t run. Don’t fight. <b>Look again</b>, and keep going. <b>Progress is a law of God, and there is no retrograde step.</b> That’s the whole game.</p>' + bookFor(['a12'], 'Why a snake? What’s a “serpent”?', true) + '<div class="btns"><button class="btn" data-act="tomap" data-af>To the map</button></div>';
     }
-    return '<p class="eyebrow">Warm-up · Exodus 4:3–4</p><h2 data-focus>It’s a serpent!</h2><p class="prompt">What would you do?</p><div class="opts">' +
-      '<button class="opt" data-act="rodpick" data-k="run">Run!</button><button class="opt" data-act="rodpick" data-k="fight">Fight it!</button><button class="opt" data-act="rodpick" data-k="look">Look again, and take it by the tail, calmly.</button></div>' +
+    return '<p class="eyebrow">Warm-up · Exodus 4:3–4</p><h2 data-focus>It’s a serpent!</h2><p>The staff turned into a serpent (a snake), and Moses ran. What would you do?</p><div class="opts">' +
+      '<button class="opt" data-act="rodpick" data-k="run">Run!</button><button class="opt" data-act="rodpick" data-k="fight">Fight it!</button><button class="opt" data-act="rodpick" data-k="look">Look again, and pick it up by the tail, calmly.</button></div>' +
       '<div class="fb" role="status">' + (r.fb ? '<p class="' + r.cls + '">' + esc(r.fb) + '</p>' : '') + '</div>';
   };
 
@@ -462,17 +500,18 @@
       var st = S.spells[s.id];
       html += '<button class="node' + (st.done ? ' done' : '') + '" data-act="spell" data-i="' + i + '"><span class="num">' + (i + 1) + '</span><b>' + esc(s.name) + '</b><span class="d">' + (st.done ? '<span class="badge">' + esc(s.badge) + '</span> · ' + st.light + ' Light' : esc(s.sec)) + '</span></button>';
     });
-    html += '<button class="node boss' + (S.fin.done ? ' done' : '') + '" data-act="finale"' + (done < 2 ? ' disabled' : '') + '><span class="num">&#9733;</span><b>The Red Dragon</b><span class="d">' + (S.fin.done ? 'Cast out.' : (done < 2 ? 'Break two spells to unlock' : 'The sum of all the Loop’s claims. Seven heads.')) + '</span></button>' + extraNodes(done) + '</div>' + bridgeHTML();
+    html += '<button class="node boss' + (S.fin.done ? ' done' : '') + '" data-act="finale"' + (done < 2 ? ' disabled' : '') + '><span class="num">&#9733;</span><b>The Red Dragon</b><span class="d">' + (S.fin.done ? 'Cast out.' : (done < 2 ? 'Break two spells to unlock' : 'The biggest lie of all, in the Bible’s last book: a dragon with seven heads.')) + '</span></button>' + extraNodes(done) + '</div>' + bridgeHTML();
     html += '<button class="btn btn-coral" data-act="surprise">&#127922; Surprise me</button>';
     if (done > 0 || S.fin.done) { html += '<div class="btns"><button class="btn btn-ghost" data-act="card">See my Spellbreaker card</button></div>'; }
-    html += '<p class="links"><button class="link" data-act="teacher">For the teacher</button> · <button class="link" data-act="tmap">How it’s a treatment</button> · <button class="link" data-act="restart">Start over</button></p>';
+    html += '<p class="links"><button class="link" data-act="words">Words and background</button> · <button class="link" data-act="teacher">For the leader</button> · <button class="link" data-act="tmap">How it’s a prayer</button> · <button class="link" data-act="restart">Start over</button></p>';
     return html;
   };
 
   /* spell intro */
   VIEWS.spellintro = function () {
-    var sp = SPELLS[S.si];
+    var sp = SPELLS[S.si], b = BIBLE[sp.id];
     return '<p class="eyebrow">Spell ' + (S.si + 1) + ' of 4</p><h2 data-focus>' + esc(sp.name) + '</h2><p class="small">' + esc(sp.sec) + '</p><p>' + esc(sp.scene) + '</p>' +
+      '<div class="bible"><b>Background · ' + esc(b.h) + '</b><p>' + esc(b.p) + '</p></div>' +
       '<p class="goal">The Loop is holding on tight. Each move you win loosens its grip.</p><div class="btns"><button class="btn" data-act="startspell" data-af>Begin the five moves</button><button class="btn btn-ghost" data-act="tomap">Back to the map</button></div>';
   };
 
@@ -502,7 +541,7 @@
     m.active = null;
     if (m.done) {
       return head + '<p class="earned">+' + m.earned + ' Light</p>' + (m.lastFb ? '<div class="fb"><p class="ok">' + esc(m.lastFb) + '</p></div>' : '') +
-        '<div class="huddle"><b>' + (S.mode === 'crew' ? 'Crew huddle (30 seconds)' : 'Pause and think') + '</b>' + esc(mv.huddle) + '</div>' +
+        '<div class="huddle"><b>' + (S.mode === 'crew' ? 'Group huddle · 30 seconds' : 'Think about it') + '</b>' + (S.mode === 'crew' ? 'Go around your group. Each person answers in one sentence:' : 'No typing needed. Just think about this:') + '<span class="hq">' + esc(mv.huddle) + '</span></div>' +
         '<div class="btns"><button class="btn" data-act="next" data-af>' + (S.mi < 4 ? 'Next move' : 'Break the spell!') + '</button></div>' + bookFor(mv.book);
     }
     body = '<p class="goal">' + esc(mv.what) + '</p>';
@@ -514,8 +553,8 @@
       } else { body += quizHTML('f', SPELLS[S.si].fear.prompt, SPELLS[S.si].fear.opts); }
     } else if (mv.id === 'sentence') {
       body += '<div class="verdict">' + esc(sp.sentence.verdict) + '</div>';
-      if (m.phase === 'gavel') { body += '<p class="prompt">Right. The claim is on trial, not you.</p><div class="btns"><button class="btn" data-act="gavel" data-af>Delay the execution</button></div>'; }
-      else { body += quizHTML('s', 'Who’s actually on trial? What do you do with the sentence?', sp.sentence.opts); }
+      if (m.phase === 'gavel') { body += '<p class="prompt">Right. The claim is on trial, not you.</p><div class="btns"><button class="btn" data-act="gavel" data-af>Pause the punishment</button></div>'; }
+      else { body += quizHTML('s', 'Who’s really on trial here, and what do you do with the Loop’s sentence?', sp.sentence.opts); }
     } else if (mv.id === 'stand') {
       body += '<div class="msg">' + esc(sp.stand.msg) + '</div>' + quizHTML('t', 'What does Ray say back?', sp.stand.opts);
     } else if (mv.id === 'testimony') {
@@ -527,30 +566,30 @@
           '<div class="fb" role="status">' + (m.pfb ? '<p class="no">' + esc(m.pfb) + '</p>' : '') + '</div>';
       } else { body += quizHTML('l', sp.last.prompt, sp.last.opts); }
     }
-    return head + body + (m.active ? lifeline(m) : '') + bookFor(mv.book);
+    return head + body + (m.active ? lifeline(m) : '') + ((mv.id === 'sentence' || mv.id === 'testimony') ? courtWords() : '') + bookFor(mv.book) + '<p class="links"><button class="link" data-act="words">What do these words mean?</button></p>';
   };
 
   function testimonyHTML(sp) {
     var m = S.m;
     if (m.phase === 'name') {
-      return '<p class="prompt">First, in your head only, name what the Loop is claiming. Don’t say it out loud. The book says naming it audibly can impress it upon the thought.</p>' +
-        '<p class="small">“…by naming it audibly, you are liable under some circumstances to impress it upon the thought.” (S&amp;H, pp. 410:22–420:9)</p><div class="btns"><button class="btn" data-act="named" data-af>I’ve named it, quietly</button></div>';
+      return '<p class="prompt">First, quietly in your head, name what the Loop is claiming. Don’t say it out loud. Saying a lie over and over out loud can make it feel bigger.</p>' +
+        '<p class="small">Mary Baker Eddy wrote: “…by naming it audibly, you are liable under some circumstances to impress it upon the thought.” (S&amp;H, pp. 410:22–420:9) <span class="gloss-inline">“Audibly” means out loud.</span></p><div class="btns"><button class="btn" data-act="named" data-af>I’ve named it, quietly</button></div>';
     }
-    var h = '<p class="prompt">Tap a card. Is it <b>testimony</b> to object to, or a <b>real feeling</b> to honor?</p><div class="cards">';
+    var h = '<p class="prompt">Tap a card. Is it a <b>claim</b> to object to (the Loop says it’s true, but it isn’t), or a <b>real feeling</b> to honor (it’s true that you feel it)?</p><div class="cards">';
     sp.testimony.forEach(function (c, i) {
       var r = m.res[i];
-      if (r) { h += '<div class="tcard done"><b>' + (c.real ? 'Honored' : 'Objection!') + '</b>' + esc(c.real ? 'Real feelings are welcome. You don’t have to fight having them. The claim about what they mean is the testimony.' : c.truth) + '</div>'; }
+      if (r) { h += '<div class="tcard done"><b>' + (c.real ? 'Honored' : 'Objection!') + '</b>' + esc(c.real ? 'Real feelings are welcome. You don’t have to fight having them. What the Loop says they mean is the claim.' : c.truth) + '</div>'; }
       else { h += '<button class="tcard' + (m.sel === i ? ' sel' : '') + '" data-act="tcard" data-i="' + i + '">“' + esc(c.say) + '”</button>'; }
     });
     h += '</div>';
-    if (m.sel !== null && m.sel !== undefined) { h += '<div class="choose"><button class="btn" data-act="objection" data-af>Objection!</button><button class="btn btn-alt" data-act="honor">Honor it</button></div>'; }
+    if (m.sel !== null && m.sel !== undefined) { h += '<div class="choose"><button class="btn" data-act="objection" data-af>Objection! (not true)</button><button class="btn btn-alt" data-act="honor">Honor it (real feeling)</button></div>'; }
     h += '<div class="fb" role="status">' + (m.tfb ? '<p class="' + (m.tfb.ok ? 'ok' : 'no') + '">' + esc(m.tfb.text) + '</p>' : '') + '</div>';
     return h;
   }
 
   VIEWS.spellwin = function () {
     var sp = SPELLS[S.si], st = S.spells[sp.id];
-    return '<p class="eyebrow">Spell broken</p><h2 data-focus>Dust to dust!</h2><p><span class="badge">' + esc(sp.badge) + '</span> · ' + st.light + ' Light from this spell</p>' +
+    return '<p class="eyebrow">Spell broken</p><h2 data-focus>Dust to dust!</h2><p class="small">“Dust to dust” is an old Bible phrase. It means the lie turned out to be nothing, so it crumbles like dust.</p><p><span class="badge">' + esc(sp.badge) + '</span> · ' + st.light + ' Light from this spell</p>' +
       '<p>“Truth has but one reply to all error.” (S&amp;H 545:27) The Loop gave you a loud claim. You looked again and it had nothing behind it.</p><p><b>That’s progress, and progress is a law of God.</b> “In Christian Science there is never a retrograde step, never a return to positions outgrown.” (S&amp;H 74:29–30)</p>' +
       '<div class="curtain"><b>Curtain line · read it together</b>“' + esc(CURTAIN[sp.id]) + '”<small>Stage direction: full voice, hands up, then a beat of silence before anyone breaks. The Loop’s only power was the audience believing it. Now the house lights are on.</small></div>' +
       plankBox(sp.id) +
@@ -562,8 +601,8 @@
 
   /* finale */
   VIEWS.finale = function () {
-    var f = S.fin, h = '<p class="eyebrow">The finale · Revelation 12</p><h2 data-focus>The Red Dragon</h2>' +
-      '<p class="goal">“This dragon stands for the sum total of human error.” (S&amp;H 563) Seven heads, seven claims. Match each one with the truth that unmasks it.</p><div class="hlist">';
+    var f = S.fin, h = '<p class="eyebrow">The finale · the biggest lie</p><h2 data-focus>The Red Dragon</h2>' +
+      '<p class="goal">In the Bible’s last book, Revelation, a giant red dragon with seven heads shows up in a vision. It isn’t a real animal. It’s a picture of one giant lie. Think of it as every lie rolled into one monster. Each head here is one lie. Match each lie with the truth that answers it.</p>' + bookFor(['a13'], 'Why a dragon? (the background)') + '<div class="hlist">';
     DRAGON.forEach(function (d, i) {
       if (f.solved[i]) { h += '<div class="head gone"><span class="n">&#10003;</span><span>' + esc(d.t) + ' <i>(' + esc(d.r) + ')</i></span></div>'; }
       else { h += '<button class="head' + (f.sel === i ? ' sel' : '') + '" data-act="head" data-i="' + i + '"><span class="n">' + (i + 1) + '</span><span>“' + esc(d.c) + '”</span></button>'; }
@@ -577,9 +616,11 @@
     return h;
   };
   VIEWS.findone = function () {
-    return '<p class="eyebrow">The dragon is cast out</p><h2 data-focus>Dust shall be the serpent’s meat</h2>' +
-      '<blockquote><p>“' + esc(Q.a10.q) + '”</p><cite>' + esc(Q.a10.r) + '</cite></blockquote><blockquote><p>“' + esc(Q.a7.q) + '”</p><cite>' + esc(Q.a7.r) + '</cite></blockquote><blockquote><p>“Behold, I give unto you power to tread on serpents and scorpions, and over all the power of the enemy: and nothing shall by any means hurt you.”</p><cite>Luke 10:19</cite></blockquote>' +
-      '<blockquote><p>“Fear not, little flock; for it is your Father’s good pleasure to give you the kingdom.”</p><cite>Luke 12:32</cite></blockquote>' +
+    return '<p class="eyebrow">The dragon is cast out</p><h2 data-focus>The lie turns to dust</h2>' +
+      '<p>In the Bible story, the dragon is “cast out” and falls to the ground. An old line from the prophet Isaiah says the same about the serpent (the lie): “…dust shall be the serpent’s meat.” (Isaiah 65:25) <span class="gloss-inline">In plain words: the lie only gets dust, meaning nothing, to eat. It had nothing real to feed on.</span></p>' +
+      bookFor(['a14', 'a10', 'a7'], 'What the book says', true) +
+      '<blockquote><p>“Behold, I give unto you power to tread on serpents and scorpions, and over all the power of the enemy: and nothing shall by any means hurt you.”</p><cite>Luke 10:19</cite><p class="gloss"><b>In plain words:</b> Jesus tells his friends they have power over whatever feels scary and sneaky. (Serpents and scorpions are pictures of those things.)</p></blockquote>' +
+      '<blockquote><p>“Fear not, little flock; for it is your Father’s good pleasure to give you the kingdom.”</p><cite>Luke 12:32</cite><p class="gloss"><b>In plain words:</b> Jesus comforts his friends: don’t be afraid, because God’s goodness is yours.</p></blockquote>' +
       '<div class="btns"><button class="btn" data-act="card" data-af>See my Spellbreaker card</button></div>';
   };
 
@@ -627,7 +668,7 @@
   /* card */
   VIEWS.card = function () {
     var badges = SPELLS.filter(function (x) { return S.spells[x.id].done; }).map(function (x) { return '<span>' + esc(x.badge) + '</span>'; });
-    if (S.fin.done) { badges.push('<span>Dragon Caster</span>'); }
+    if (S.fin.done) { badges.push('<span>Dragon Dust</span>'); }
     var meds = Object.keys(S.medals).map(function (id) { return '<span>' + esc(MEDALS[id][0]) + '</span>'; });
     var plk = Object.keys(S.planks).map(function (id) { return '<li>' + esc(S.planks[id]) + '</li>'; });
     var who = S.mode === 'crew' ? (S.crew.name || 'Our crew') : 'Spellbreaker';
@@ -641,21 +682,26 @@
   };
 
   /* reference screens */
+  VIEWS.words = function () {
+    return '<p class="eyebrow">Any time you need it</p><h2 data-focus>Words and background</h2><dl class="gloss-list">' +
+      GLOSS.map(function (g) { return '<dt>' + esc(g[0]) + '</dt><dd>' + esc(g[1]) + '</dd>'; }).join('') + '</dl>' +
+      '<div class="btns"><button class="btn" data-act="back" data-af>Back to the game</button></div>';
+  };
   VIEWS.tmap = function () {
-    var h = '<p class="eyebrow">Under the hood</p><h2 data-focus>How the game is a treatment</h2><p class="goal">Every move is a step of the order of care in the “Mental Treatment Illustrated” passages of <em>Science and Health</em>, turned into a game and practiced on ordinary fears, not illness.</p>';
-    h += bookFor(['s0'], 'Step 0 · The ethic that frames everything');
+    var h = '<p class="eyebrow">Under the hood</p><h2 data-focus>How the game is a prayer</h2><p class="goal">Mary Baker Eddy wrote a section of <em>Science and Health</em> called “Mental Treatment Illustrated.” It describes, in order, how a Christian Science practitioner prays for someone. We numbered the steps 0 to 16 and turned them into the five moves. The book wrote them for helping someone who is sick; this game uses the same order on everyday fears, labels and bad days. Tap any move to see its steps, the exact words from the book, and what they mean in plain words.</p>';
+    h += bookFor(['s0'], 'Step 0 · The rule that frames everything');
     MOVES.forEach(function (m, i) { h += bookFor(m.book, (i + 1) + ' · ' + m.name); });
     h += bookFor(['s13'], 'Step 13 · Heart check (after each spell)') + bookFor(['s16'], 'Step 16 · “Call in help” (once per spell)') + bookFor(['a5', 'a7', 'a6', 'a8', 'a9', 'a10', 'a11'], 'Progress, and no retrograde step');
     return h + '<div class="btns"><button class="btn" data-act="back" data-af>Back</button></div>';
   };
   VIEWS.teacher = function () {
-    return '<p class="eyebrow">For the teacher</p><h2 data-focus>Running Break the Spell</h2>' +
-      '<details open><summary>Timing</summary><table><tr><th>25–30 min</th><td>Welcome and meet Ray (4) · Rod warm-up (3) · two spells (6 each) · finale (6)</td></tr><tr><th>45 min</th><td>All four spells, finale, and a talk-it-over at the end</td></tr><tr><th>Younger kids</th><td>Rod warm-up and spells 1–2; read the choices aloud together</td></tr></table></details>' +
-      '<details><summary>Crew mode</summary><p>Everyone opens the site on their own phone and picks “Play with a crew” with the same settings (and their own player number). Nothing syncs, so the roles carry it: every move, one player leads out loud (steadying breaths, judge, friend, cross-examiner, anchor) while the others play along and back them up. A 30-second huddle follows each move.</p></details>' +
-      '<details><summary>How it connects to this week’s lesson</summary><table><tr><th>Too-Big</th><td>Section 1: Moses, the rod and the serpent; evil is not power</td></tr><tr><th>Everybody-Knows</th><td>Section 2: Herod’s subtlety; the lie “in the name of good”</td></tr><tr><th>One-More-Time</th><td>Section 2: human will, an animal propensity</td></tr><tr><th>Back-to-Square-One</th><td>Sections 3–5: progress is a law of God; there is no retrograde step (Luke 2:52; II Cor. 3:18)</td></tr><tr><th>Finale</th><td>Section 5: the red dragon cast out; dust to dust</td></tr></table></details>' +
+    return '<p class="eyebrow">For the group leader</p><h2 data-focus>Running Break the Spell</h2>' +
+      '<details open><summary>Timing</summary><table><tr><th>25–30 min</th><td>Welcome and meet Ray (5) · Staff warm-up (3) · two spells (6 each) · finale (6)</td></tr><tr><th>45 min</th><td>All four spells, the finale, and a talk-it-over at the end</td></tr><tr><th>Younger kids</th><td>Staff warm-up and spells 1–2; read the choices aloud together</td></tr></table><p><a href="/assets/materials/break-the-spell/primer.pdf" target="_blank" rel="noopener">Printable one-page primer (PDF)</a></p></details>' +
+      '<details><summary>Group play, step by step</summary><ol class="moves"><li>Everyone opens the page on their own phone and taps “Play with a group.”</li><li>Everyone picks the same group size and a different player number.</li><li>Each move has a role that rotates: Breath Leader, Judge, Friend, Questioner, Closer. That person does a special job out loud while everyone else keeps playing and helps.</li><li>After each move, run the 30-second huddle: go around the group and have each person answer the question in one sentence. Passing is always fine.</li></ol><p>Nothing syncs between phones, so the roles and the huddle are what hold the group together.</p></details>' +
+      '<details><summary>The courtroom idea, and the Bible stories</summary><p>The game borrows a courtroom story from <em>Science and Health</em> (pp. 430–440): a kind person is put on trial and about to be punished, until a message arrives from Love that they are not guilty. The Loop is the prosecutor, its “witnesses” make claims, and the player is the lawyer. The game explains every court word as it goes.</p><table><tr><th>Too-Big</th><td>Moses and the snake (Exodus 4): what looks huge shrinks when you face it calmly</td></tr><tr><th>Everybody-Knows</th><td>Herod and the wise men (Matthew 2): a lie that looks friendly</td></tr><tr><th>One-More-Time</th><td>Will-power is a blind urge, not real strength (S&amp;H 490)</td></tr><tr><th>Back-to-Square-One</th><td>Paul and the snake (Acts 28); growing step by step (Luke 2:52; II Cor. 3:18); no retrograde step</td></tr><tr><th>Finale</th><td>The red dragon of Revelation 12: every lie in one picture, cast out and turned to dust</td></tr></table></details>' +
       '<details><summary>Love and bridges, built in</summary><p><b>Lay a plank.</b> After each spell, players choose one real act of love for the week, and the planks build a bridge on the map. <b>Your Spell</b> lets players write the claim that actually whispers at them, in their own words (memory only, never saved). <b>Spotlight</b> has each player say something true and kind to the next, like a final scene. The adults wrote the first four spells; invite students to write the next ones, and to tell Ray where Ray got it wrong.</p></details>' +
-      '<details><summary>Guardrails (built in on purpose)</summary><p>The game practices on everyday fears, labels, habits and bad days. It makes no medical claims and never asks anyone to choose prayer over a doctor. Real feelings are honored, not denied. “Call in help” earns Light, so asking for help is a win. The Heart check is housekeeping, never blame; struggling to heal is never a sign of failure.</p></details>' +
-      '<details><summary>Sources, and what to verify</summary><p>Lesson citations (page and line) come from the Quarterly. Treatment quotations are word for word from the shared “Mental Treatment Illustrated” passages and cite the page span they fall within (pp. 410:22–420:9, 430:13–440:7, 440:8–442:32); the “no retrograde step” lines (74:29–30, 442:18–19, 296:28–30) use the line numbers already on /put-it-to-work/three-degrees. “Progress is the law of God…” is cited to p. 233 only: add its line from your own copy. Narrow the treatment spans the same way.</p></details>' +
+      '<details><summary>Guardrails (built in on purpose)</summary><p>The game practices on everyday fears, labels, habits and bad days. It makes no medical claims and never asks anyone to choose prayer over a doctor. Real feelings are honored, not denied. “Call in help” earns Light, so asking for help is a win. The Heart check is housekeeping, never blame; struggling is never a sign of failure. Nothing typed is saved or sent.</p></details>' +
+      '<details><summary>Sources, and what to verify</summary><p>Treatment quotations are word for word from the “Mental Treatment Illustrated” passages and cite the page span they fall within (pp. 410:22–420:9, 430:13–440:7, 440:8–442:32). The “no retrograde step” lines (74:29–30, 442:18–19, 296:28–30) use the line numbers already on /put-it-to-work/three-degrees. “Progress is the law of God…” is cited to p. 233 only. Add its line from your own copy, and narrow the treatment spans the same way.</p></details>' +
       '<div class="btns"><button class="btn" data-act="back" data-af>Back</button></div>';
   };
 
@@ -672,6 +718,7 @@
       case 'spellintro': setStage({ mood: 'worried', mode: 'swirl', rod: 'staff', grip: 100 }); say('swirl', SPELLS[S.si].whisper); break;
       case 'mine': setStage({ mood: 'calm', mode: 'swirl', rod: 'staff', grip: 100 }); say('ray', MINE[S.mine.step].ray); break;
       case 'spot': setStage({ mood: 'beam', mode: 'ray' }); say('ray', 'Last scene. No villains. Just the people in this room.'); break;
+      case 'words': setStage({ mood: 'beam', mode: 'ray' }); say('ray', 'Any word you don’t know, it’s in here. There are no dumb questions.'); break;
       case 'tmap': case 'teacher': setStage({ show: false }); break;
       case 'finale': setStage({ mood: 'brave', mode: 'dragon', grip: 100 }); say('swirl', 'I am the sum of all your fears. Seven heads. Good luck.'); updateHeads(); break;
       case 'card': setStage({ mood: 'beam', mode: 'ray' }); say('ray', 'You did it! I’ve never felt this bright.'); break;
@@ -721,8 +768,13 @@
     skip: function () { enterScreen('map'); },
     teacher: function () { backTo = S.screen; enterScreen('teacher'); },
     tmap: function () { backTo = S.screen; enterScreen('tmap'); },
-    back: function () { enterScreen(backTo || 'welcome'); },
-    meetnext: function () { if (S.intro.page < 2) { S.intro.page++; enterScreen('meet'); } else { S.intro.cast = false; S.intro.solved = false; enterScreen('rod'); } },
+    words: function () { backTo = S.screen; enterScreen('words'); },
+    back: function () {
+      if (backTo === 'move' && S.m) { S.screen = 'move'; setStage({ show: true, mood: 'calm', mode: 'swirl', grip: S.grip }); say('ray', MOVES[S.mi].ray); render({ top: true, focus: 'heading' }); return; }
+      if (backTo === 'rod' || backTo === 'meet' || backTo === 'spellintro' || backTo === 'mine' || backTo === 'finale' || backTo === 'map' || backTo === 'welcome' || backTo === 'crewform' || backTo === 'card' || backTo === 'spot') { enterScreen(backTo); return; }
+      enterScreen('map');
+    },
+    meetnext: function () { if (S.intro.page < MEET.length - 1) { S.intro.page++; enterScreen('meet'); } else { S.intro.cast = false; S.intro.solved = false; enterScreen('rod'); } },
     cast: function () { S.intro.cast = true; enterScreen('rod'); setStage({ mood: 'worried' }); },
     rodpick: function (el) {
       var k = el.getAttribute('data-k'), r = S.intro;
@@ -742,7 +794,7 @@
       setTimeout(function () { if (S.screen !== 'move' || S.m !== m) { return; } m.breathing = false; m.taps++; if (m.taps >= 3) { m.phase = 'quiz'; award('steady'); setStage({ mood: 'calm' }); say('ray', 'Steady. Now: what quiet reassurance do we say first?'); } render({ focus: 'af' }); }, 4800);
     },
     pick: function (el) { pickAnswer(el.getAttribute('data-key'), parseInt(el.getAttribute('data-i'), 10)); },
-    gavel: function () { var m = S.m; m.lastFb = 'Delay the execution. The prisoner is not guilty.'; award('gavel'); finishMove(); },
+    gavel: function () { var m = S.m; m.lastFb = 'Pause the punishment. You’re not guilty.'; award('gavel'); finishMove(); },
     named: function () { award('named'); S.m.phase = 'cards'; say('ray', 'Good. Now, objection!'); render({ focus: 'heading' }); },
     tcard: function (el) { S.m.sel = parseInt(el.getAttribute('data-i'), 10); S.m.tfb = null; render({ focus: 'af' }); },
     objection: function () { testify(false); },
@@ -797,9 +849,9 @@
     var m = S.m, sp = SPELLS[S.si], i = m.sel, c = sp.testimony[i];
     if (i === null || i === undefined) { return; }
     var right = honor === !!c.real;
-    if (right) { if (honor) { award('honor'); } m.res[i] = true; m.sel = null; m.tfb = { ok: true, text: c.real ? 'Yes. Feelings are welcome. You can honor them without believing what the Loop says they mean.' : 'Objection sustained.' }; setStage({ mood: 'beam' }); say('ray', c.real ? 'Real feelings get a seat at the table.' : c.truth); buzz(20); }
-    else { m.wrong++; m.tfb = { ok: false, text: honor ? 'That one’s the Loop’s testimony, a claim about what things mean. Object to it.' : 'That one’s a real feeling. You don’t have to fight having it. Honor it.' }; setStage({ mood: 'worried' }); }
-    if (Object.keys(m.res).length >= 4) { m.lastFb = 'The testimony fell apart, and the feeling got honored. That’s the balance.'; finishMove(); return; }
+    if (right) { if (honor) { award('honor'); } m.res[i] = true; m.sel = null; m.tfb = { ok: true, text: c.real ? 'Yes. Feelings are welcome. You can honor them without believing what the Loop says they mean.' : 'Objection accepted. That claim doesn’t hold up.' }; setStage({ mood: 'beam' }); say('ray', c.real ? 'Real feelings get a seat at the table.' : c.truth); buzz(20); }
+    else { m.wrong++; m.tfb = { ok: false, text: honor ? 'That one’s a Loop claim: it says what a feeling or a situation “means.” Object to it.' : 'That one’s a real feeling. You don’t have to fight having it. Honor it.' }; setStage({ mood: 'worried' }); }
+    if (Object.keys(m.res).length >= 4) { m.lastFb = 'The Loop’s claims fell apart, and the real feeling got honored. That’s the balance.'; finishMove(); return; }
     render({ focus: 'af' });
   }
 
