@@ -1478,10 +1478,11 @@ section + section { border-top: 1px solid var(--rule); }
 }
 .lesson-meta-item {
   flex: 1 1 160px;
-  padding: 20px 24px 20px 0;
+  padding: 20px 24px;
   border-right: 1px solid var(--rule);
 }
-.lesson-meta-item:last-child { border-right: none; }
+.lesson-meta-item:first-child { padding-left: 0; }
+.lesson-meta-item:last-child { border-right: none; padding-right: 0; }
 .lesson-meta-item .label {
   display: block;
   font-size: 0.66rem;
@@ -1503,7 +1504,7 @@ section + section { border-top: 1px solid var(--rule); }
     flex: 1 1 44%;
     border-right: none;
     border-bottom: 1px solid var(--rule);
-    padding-right: 0;
+    padding: 16px 16px 16px 0;
   }
 }
 @media (max-width: 480px) {
