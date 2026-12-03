@@ -90,7 +90,7 @@ sub parse_handout {
 }
 
 my @BANDS = qw(5-8 8-11 11-14 14-21 21-plus);
-my %BAND_LABEL = ('5-8'=>'K-2', '8-11'=>'Grade 3-5', '11-14'=>'Grade 6-8', '14-21'=>'Teen', '21-plus'=>'Age 21+');
+my %BAND_LABEL = ('5-8'=>'K–2', '8-11'=>'Grades 3–5', '11-14'=>'Grades 6–8', '14-21'=>'Teen', '21-plus'=>'Age 21+');
 
 my $CSS = <<'CSS';
 :root{

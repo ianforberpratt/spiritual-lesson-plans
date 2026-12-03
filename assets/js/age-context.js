@@ -14,9 +14,9 @@
   var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   var BAND_LABELS = {
-    "5-8": "K-2",
-    "8-11": "Grade 3-5",
-    "11-14": "Grade 6-8",
+    "5-8": "K–2",
+    "8-11": "Grades 3–5",
+    "11-14": "Grades 6–8",
     "14-21": "Teen",
     "21-plus": "Age 21+"
   };

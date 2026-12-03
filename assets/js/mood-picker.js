@@ -9,7 +9,7 @@
   "use strict";
 
   var BAND_ORDER = ["5-8", "8-11", "11-14", "14-21", "21-plus"];
-  var BAND_LABEL = { "5-8": "K-2", "8-11": "Grade 3-5", "11-14": "Grade 6-8", "14-21": "Teen", "21-plus": "Age 21+" };
+  var BAND_LABEL = { "5-8": "K–2", "8-11": "Grades 3–5", "11-14": "Grades 6–8", "14-21": "Teen", "21-plus": "Age 21+" };
   var BAND_ACCENT = { "5-8": "gold", "8-11": "sky", "11-14": "sage", "14-21": "dusk", "21-plus": "gold-deep" };
   var DEFAULT_SLUGS = ["is-god-keeping-score", "big-ego-little-ego"];
   var STORAGE_KEY = "slp_age_band";
