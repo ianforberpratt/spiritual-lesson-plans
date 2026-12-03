@@ -3181,3 +3181,105 @@ section.foryou-band + section { border-top: 0; }
   .hero-ctas .btn-outline { display: none; }
   .hero-gloss { font-size: 1rem; margin-bottom: 1.4em; }
 }
+
+/* =====================================================================
+   This week for Sunday School teachers (scripts/build-this-week.pl):
+   homepage + /lessons ribbon, lesson-page banner, /this-week page,
+   share buttons and menu (assets/js/share.js).
+   ===================================================================== */
+
+.week-ribbon {
+  background: linear-gradient(90deg, rgba(232, 169, 76, 0.22), rgba(232, 169, 76, 0.08) 60%, rgba(140, 163, 126, 0.12));
+  border-bottom: 1px solid rgba(206, 143, 52, 0.3);
+  padding: 16px 0;
+}
+section.week-ribbon + section { border-top: 0; }
+.week-ribbon-inner { display: flex; align-items: center; gap: 12px 24px; flex-wrap: wrap; }
+.week-ribbon-label {
+  margin: 0; max-width: none;
+  font-size: 0.68rem; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; color: var(--gold-text);
+}
+.week-ribbon-text { margin: 0; flex: 1 1 360px; max-width: none; font-size: 0.98rem; line-height: 1.5; }
+.week-ribbon-text a { font-family: var(--font-serif); font-size: 1.08rem; color: var(--ink); text-decoration-color: var(--gold); text-underline-offset: 3px; }
+.week-ribbon-arrow { color: var(--gold-text); margin: 0 4px; }
+.week-ribbon-actions, .week-banner-actions { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
+.week-ribbon-link {
+  font-size: 0.78rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase;
+  color: var(--ink); text-decoration: none; border-bottom: 1px solid var(--rule-strong); padding-bottom: 3px;
+}
+.week-ribbon-link:hover { border-color: var(--gold-deep); color: var(--gold-text); }
+
+.week-share {
+  display: inline-flex; align-items: center; gap: 8px;
+  font: inherit; font-size: 0.78rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase;
+  padding: 9px 16px; border-radius: 999px;
+  background: var(--ink); color: var(--cream); border: 1px solid var(--ink);
+  cursor: pointer; transition: background 0.2s ease, transform 0.2s ease;
+}
+.week-share svg { width: 15px; height: 15px; }
+.week-share:hover { background: #4a4166; transform: translateY(-1px); }
+.week-share-quiet { background: transparent; color: var(--ink); border-color: var(--rule-strong); }
+.week-share-quiet:hover { background: var(--paper); border-color: var(--ink); }
+.week-share-big { padding: 15px 26px; font-size: 0.78rem; letter-spacing: 0.13em; }
+
+.week-banner {
+  background: rgba(232, 169, 76, 0.12);
+  border-top: 1px solid rgba(206, 143, 52, 0.25);
+  border-bottom: 1px solid rgba(206, 143, 52, 0.25);
+  padding: 14px 0;
+}
+.week-banner-inner { display: flex; align-items: center; justify-content: space-between; gap: 12px 24px; flex-wrap: wrap; }
+.week-banner p { margin: 0; font-size: 0.95rem; line-height: 1.5; max-width: 70ch; }
+.week-banner-label { font-weight: 600; color: var(--gold-text); }
+
+.share-menu {
+  position: absolute; z-index: 400;
+  min-width: 220px; padding: 6px;
+  background: var(--paper); border: 1px solid var(--rule-strong); border-radius: 12px;
+  box-shadow: 0 18px 40px -18px rgba(54, 47, 75, 0.55);
+  display: grid;
+}
+.share-menu-item {
+  display: block; text-align: left; width: 100%;
+  font: inherit; font-size: 0.95rem; color: var(--ink); text-decoration: none;
+  padding: 10px 14px; border-radius: 8px; border: 0; background: none; cursor: pointer;
+}
+.share-menu-item:hover, .share-menu-item:focus-visible { background: var(--cream); outline: none; }
+
+/* /this-week */
+.week-hero { background: radial-gradient(ellipse 50% 80% at 90% 10%, rgba(232, 169, 76, 0.2), transparent 70%), var(--cream); }
+.week-hero-kicker { font-family: var(--font-serif); font-style: italic; font-size: 1.15rem !important; margin: 0 0 6px !important; color: var(--ink) !important; }
+.week-hero h1 { max-width: 20ch; }
+.week-hero-actions { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; margin-top: 28px; }
+.week-idea-grid { display: grid; grid-template-columns: 1.1fr 1fr; gap: clamp(32px, 5vw, 72px); align-items: start; }
+@media (max-width: 900px) { .week-idea-grid { grid-template-columns: 1fr; } }
+.week-headline { font-family: var(--font-serif); font-weight: 300; font-size: clamp(1.5rem, 2.8vw, 2.1rem); line-height: 1.25; margin-bottom: 0.8em; }
+.week-connect { background: var(--cream); border-radius: 14px; padding: clamp(22px, 3vw, 32px); }
+.week-refs { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; }
+.week-refs li { max-width: none; display: grid; gap: 2px; padding-left: 14px; border-left: 2px solid var(--gold); }
+.week-ref { font-weight: 600; font-size: 0.92rem; }
+.week-ref-note { font-size: 0.92rem; color: var(--ink-soft); line-height: 1.5; }
+.week-fineprint { font-size: 0.82rem; color: var(--ink-faint); margin: 20px 0 0; }
+.week-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 16px; }
+.week-card {
+  display: flex; flex-direction: column;
+  background: var(--paper); border: 1px solid var(--rule); border-radius: 14px;
+  padding: 24px;
+}
+.week-card .age-badge { align-self: flex-start; margin-bottom: 14px; }
+.week-card h3 { margin-bottom: 0.4em; }
+.week-card h3 a { text-decoration: none; }
+.week-card h3 a:hover { text-decoration: underline; text-decoration-color: var(--gold); }
+.week-card p { font-size: 0.95rem; color: var(--ink-soft); margin-bottom: 10px; }
+.week-card-meta { font-size: 0.72rem !important; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink-faint) !important; margin-top: auto; }
+.week-card-actions { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; padding-top: 14px; border-top: 1px solid var(--rule); }
+.week-card-open { padding: 11px 18px; font-size: 0.72rem; }
+.week-card-link { font-size: 0.85rem; color: var(--ink-soft); }
+.week-recent { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.week-recent li { max-width: none; display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; padding: 12px 0; border-bottom: 1px solid var(--rule); }
+
+@media (max-width: 600px) {
+  .week-ribbon-text { flex-basis: 100%; }
+  .week-banner p { font-size: 0.9rem; }
+}
+@media (prefers-reduced-motion: reduce) { .week-share { transition: none; } .week-share:hover { transform: none; } }

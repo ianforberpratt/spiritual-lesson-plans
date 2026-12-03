@@ -1,0 +1,320 @@
+#!/usr/bin/perl
+#
+# "An idea for Sunday School teachers this week."
+#
+# Reads the newest content/this-week/YYYY-MM-DD.json (see that folder's
+# README) plus assets/data/lessons-manifest.json, and:
+#   - writes this-week.html (/this-week): the week's idea, how it meets the
+#     Bible Lesson, and one card per age group with its own Share button
+#   - puts a ribbon on the homepage and /lessons, and a banner on every
+#     page of the featured lesson (topic landing + each age version)
+#
+# Every injected block sits between THIS_WEEK_START/END markers, and all
+# old blocks are removed first, so a rerun is idempotent and switching
+# weeks moves the banner cleanly. build-lessons.pl runs this at the end of
+# every build (lesson pages are regenerated there without the banner).
+#
+# The Bible Lesson itself is copyrighted by The Christian Science
+# Publishing Society: this page cites references and short quotations
+# only, and links to biblelesson.com.
+#
+# Run: perl scripts/build-this-week.pl
+#
+use strict;
+use warnings;
+use utf8;
+use File::Basename qw(dirname);
+use Cwd qw(abs_path);
+use JSON::PP qw(decode_json);
+use POSIX qw(strftime);
+use Time::Local qw(timegm);
+
+binmode(STDOUT, ':encoding(UTF-8)');
+
+my $ROOT = abs_path(dirname(__FILE__) . '/..');
+my $SITE = "https://www.spirituallessonplans.org";
+my $DIR = "$ROOT/content/this-week";
+
+my @BAND_ORDER = ('5-8', '8-11', '11-14', '14-21', '21-plus');
+my %ACCENT = ('5-8' => 'gold', '8-11' => 'sky', '11-14' => 'sage', '14-21' => 'dusk', '21-plus' => 'gold-deep');
+my %CLASS = (
+  '5-8' => "Ages 5\x{2013}8 \x{00B7} K\x{2013}2",
+  '8-11' => "Ages 8\x{2013}11 \x{00B7} Grades 3\x{2013}5",
+  '11-14' => "Ages 11\x{2013}14 \x{00B7} Grades 6\x{2013}8",
+  '14-21' => "Ages 14\x{2013}21 \x{00B7} Teen & college",
+  '21-plus' => "Adults \x{00B7} 21+",
+);
+my %CLASS_SHORT = ('5-8' => "K\x{2013}2", '8-11' => "Grades 3\x{2013}5", '11-14' => "Grades 6\x{2013}8", '14-21' => "teens", '21-plus' => "adults");
+
+sub read_raw { my ($p) = @_; open(my $fh, '<:raw', $p) or die "Can't read $p: $!"; local $/; my $c = <$fh>; close $fh; $c }
+sub read_text { my ($p) = @_; open(my $fh, '<:encoding(UTF-8)', $p) or die "Can't read $p: $!"; local $/; my $c = <$fh>; close $fh; $c }
+sub write_text { my ($p, $c) = @_; open(my $fh, '>:encoding(UTF-8)', $p) or die "Can't write $p: $!"; print $fh $c; close $fh }
+sub esc {
+  my ($s) = @_; $s //= '';
+  $s =~ s/&/&amp;/g; $s =~ s/</&lt;/g; $s =~ s/>/&gt;/g; $s =~ s/"/&quot;/g;
+  return $s;
+}
+# Same curly-quote rules as build-lessons.pl, applied before escaping.
+sub smarten {
+  my ($s) = @_; $s //= '';
+  $s =~ s/(\w)'(\w)/$1\x{2019}$2/g;
+  $s =~ s/'(?=\w)/\x{2018}/g;
+  $s =~ s/'/\x{2019}/g;
+  $s =~ s/"(?=\w)/\x{201C}/g;
+  $s =~ s/"/\x{201D}/g;
+  return $s;
+}
+sub txt { esc(smarten($_[0])) }
+
+# ---------- Load ----------
+
+opendir(my $dh, $DIR) or die "No $DIR\n";
+my @weeks = sort { $b cmp $a } grep { /^\d{4}-\d{2}-\d{2}\.json$/ } readdir($dh);
+closedir $dh;
+die "No week files in $DIR\n" unless @weeks;
+
+my @all = map { decode_json(read_raw("$DIR/$_")) } @weeks;
+my $w = $all[0];
+
+my $manifest = decode_json(read_raw("$ROOT/assets/data/lessons-manifest.json"));
+my %topics = map { $_->{slug} => $_ } @{ $manifest->{topics} };
+for my $wk (@all) {
+  die "content/this-week: lesson '$wk->{lesson}' (week of $wk->{sunday}) isn't in the manifest\n"
+    unless $topics{ $wk->{lesson} };
+}
+my $t = $topics{ $w->{lesson} };
+my %band = map { $_->{band} => $_ } @{ $t->{bands} };
+
+my ($y, $m, $d) = split /-/, $w->{sunday};
+my $sunday_epoch = timegm(0, 0, 12, $d, $m - 1, $y);
+(my $sunday_long = strftime('%A, %B %e, %Y', gmtime $sunday_epoch)) =~ s/  / /;
+(my $sunday_short = strftime('%B %e', gmtime $sunday_epoch)) =~ s/  / /;
+
+sub clean_time { my ($s) = @_; $s //= ''; $s =~ s/^"+|"+$//g; $s }
+
+my $week_url = "$SITE/this-week";
+my $subject = $w->{subject};
+my $share_all = "An idea for Sunday School teachers this week (Bible Lesson: $subject): \x{201C}$t->{title}\x{201D}, a free, ready-to-lead lesson for every age, K\x{2013}2 to adult.";
+sub band_share {
+  my ($b) = @_;
+  return "An idea for Sunday School teachers this week (Bible Lesson: $subject): \x{201C}$band{$b}{title}\x{201D}, a free, ready-to-lead lesson for $CLASS_SHORT{$b}.";
+}
+
+sub share_button {
+  my (%o) = @_;
+  my $cls = $o{class} // 'week-share';
+  return qq{<button type="button" class="$cls" data-share data-share-title="@{[ esc($o{title}) ]}" data-share-text="@{[ esc($o{text}) ]}" data-share-url="@{[ esc($o{url}) ]}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3"/><path d="m7 8 5-5 5 5"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg>@{[ esc($o{label} // 'Share') ]}</button>};
+}
+
+# ---------- Blocks injected elsewhere ----------
+
+my $SCRIPT = qq{<script src="/assets/js/share.js" defer></script>};
+
+my $ribbon = <<"HTML";
+<!-- THIS_WEEK_START: generated by scripts/build-this-week.pl from content/this-week/. Don't hand-edit. -->
+<section class="week-ribbon" data-week-sunday="$w->{sunday}" aria-label="This week's idea for Sunday School teachers">
+  <div class="wrap week-ribbon-inner">
+    <p class="week-ribbon-label"><span aria-hidden="true">&#10022;</span> <span data-week-label>This week</span> for Sunday School teachers</p>
+    <p class="week-ribbon-text">Bible Lesson: <strong>@{[ txt($subject) ]}</strong> <span class="week-ribbon-arrow" aria-hidden="true">&rarr;</span> <a href="/this-week">@{[ txt($t->{title}) ]}</a>, ready for every age.</p>
+    <div class="week-ribbon-actions">
+      <a href="/this-week" class="week-ribbon-link">See the idea</a>
+      @{[ share_button(title => "This week: $t->{title}", text => $share_all, url => $week_url) ]}
+    </div>
+  </div>
+</section>
+$SCRIPT
+<!-- THIS_WEEK_END -->
+HTML
+
+sub lesson_banner {
+  my ($b) = @_; # undef = topic landing page
+  my ($text, $url) = defined $b
+    ? (band_share($b), "$SITE$band{$b}{url}")
+    : ($share_all, "$SITE$t->{landingUrl}");
+  return <<"HTML";
+<!-- THIS_WEEK_START: generated by scripts/build-this-week.pl from content/this-week/. Don't hand-edit. -->
+<aside class="week-banner" data-week-sunday="$w->{sunday}" aria-label="This week's idea for Sunday School teachers">
+  <div class="wrap week-banner-inner">
+    <p><span class="week-banner-label"><span aria-hidden="true">&#10022;</span> <span data-week-label>This week</span>&rsquo;s idea for Sunday School teachers.</span> Pairs with the Bible Lesson <strong>&ldquo;@{[ txt($subject) ]}&rdquo;</strong> ($w->{weekLabel}).</p>
+    <div class="week-banner-actions">
+      <a href="/this-week" class="week-ribbon-link">How it connects</a>
+      @{[ share_button(title => $t->{title}, text => $text, url => $url, label => 'Share with a teacher') ]}
+    </div>
+  </div>
+</aside>
+$SCRIPT
+<!-- THIS_WEEK_END -->
+HTML
+}
+
+my $MARK_RE = qr/\n?<!-- THIS_WEEK_START:.*?<!-- THIS_WEEK_END -->\n?/s;
+
+sub inject_after_first {
+  my ($path, $anchor_re, $block) = @_;
+  my $html = read_text($path);
+  $html =~ s/$MARK_RE//g;
+  if (defined $block) {
+    $html =~ s/($anchor_re)/$1\n$block/ or die "$path: anchor not found for this-week block\n";
+  }
+  write_text($path, $html);
+}
+
+# Homepage: right under the hero. /lessons: right under its page hero.
+inject_after_first("$ROOT/index.html", qr/<\/header>\n/, $ribbon);
+inject_after_first("$ROOT/lessons.html", qr/<\/header>\n/, $ribbon);
+
+# Lesson pages: clear every old banner, then add to the featured lesson.
+my @lesson_pages = (glob("$ROOT/lessons/*.html"), glob("$ROOT/lessons/*/*.html"));
+for my $p (@lesson_pages) {
+  my $html = read_text($p);
+  next unless $html =~ /THIS_WEEK_START/;
+  $html =~ s/$MARK_RE//g;
+  write_text($p, $html);
+}
+inject_after_first("$ROOT/lessons/$t->{slug}.html", qr/<\/header>\n/, lesson_banner(undef));
+for my $b (keys %band) {
+  inject_after_first("$ROOT/lessons/$b/$t->{slug}.html", qr/<\/header>\n/, lesson_banner($b));
+}
+
+# ---------- /this-week page ----------
+
+my $index = read_text("$ROOT/index.html");
+my ($nav) = $index =~ /(<a class="skip-link".*?)<main id="main"/s or die "index.html: nav not found\n";
+$nav =~ s/ aria-current="page"//g;
+my ($footer) = $index =~ /(<footer class="site-footer">.*?)<script src="\/assets\/js\/main\.js">/s or die "index.html: footer not found\n";
+
+my $connections = join("\n", map {
+  qq{        <li><span class="week-ref">@{[ txt($_->{ref}) ]}</span><span class="week-ref-note">@{[ txt($_->{note}) ]}</span></li>}
+} @{ $w->{connections} || [] });
+
+my $cards = join("\n", map {
+  my $b = $_;
+  my $bi = $band{$b};
+  my $tip = $w->{bands}{$b} // $bi->{hook};
+  my $wallet = "/assets/materials/$t->{slug}/handout-$b-wallet.html";
+  my $wallet_link = -e "$ROOT$wallet" ? qq{<a href="$wallet" class="week-card-link">Wallet card</a>} : '';
+  qq{      <article class="week-card">
+        <span class="age-badge age-badge-$ACCENT{$b}">@{[ esc($CLASS{$b}) ]}</span>
+        <h3><a href="$bi->{url}">@{[ txt($bi->{title}) ]}</a></h3>
+        <p>@{[ txt($tip) ]}</p>
+        <p class="week-card-meta">@{[ esc(clean_time($bi->{timeDisplay})) ]}</p>
+        <div class="week-card-actions">
+          <a href="$bi->{url}" class="btn btn-gold week-card-open">Open lesson</a>
+          @{[ share_button(title => $bi->{title}, text => band_share($b), url => "$SITE$bi->{url}", label => 'Share', class => 'week-share week-share-quiet') ]}
+          $wallet_link
+        </div>
+      </article>}
+} grep { $band{$_} } @BAND_ORDER);
+
+my $recent = '';
+if (@all > 1) {
+  my $items = join("\n", map {
+    my $wk = $_; my $tp = $topics{ $wk->{lesson} };
+    qq{        <li><span>$wk->{weekLabel} &middot; @{[ txt($wk->{subject}) ]}</span><a href="$tp->{landingUrl}">@{[ txt($tp->{title}) ]}</a></li>}
+  } @all[1 .. $#all]);
+  $recent = <<"HTML";
+<section>
+  <div class="wrap">
+    <p class="eyebrow">Recent weeks</p>
+    <ul class="week-recent">
+$items
+    </ul>
+  </div>
+</section>
+HTML
+}
+
+my $desc = "An idea for Sunday School teachers this week, alongside the Bible Lesson \x{201C}$subject\x{201D}: $t->{title}, free and ready to lead for every age.";
+my $og_title = "This week for Sunday School teachers: $t->{title}";
+
+my $page = <<"HTML";
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<!-- Generated by scripts/build-this-week.pl from content/this-week/$weeks[0]. Don't hand-edit. -->
+<title>This Week for Sunday School Teachers — Spiritual Lesson Plans</title>
+<meta name="description" content="@{[ esc($desc) ]}">
+<link rel="canonical" href="$SITE/this-week">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Spiritual Lesson Plans">
+<meta property="og:url" content="$SITE/this-week">
+<meta property="og:title" content="@{[ esc($og_title) ]}">
+<meta property="og:description" content="@{[ esc($desc) ]}">
+<meta property="og:image" content="$SITE/assets/img/og-image.png?v=2">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="@{[ esc($og_title) ]}">
+<meta name="twitter:description" content="@{[ esc($desc) ]}">
+<meta name="twitter:image" content="$SITE/assets/img/og-image.png?v=2">
+<meta name="theme-color" content="#FFFFFF">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><circle cx=%2250%22 cy=%2250%22 r=%2245%22 fill=%22%23E8A94C%22/></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght\@0,9..144,300;0,9..144,400;0,9..144,500;1,9..144,300;1,9..144,400&family=Inter:wght\@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/css/style.css">
+<script>document.documentElement.className += ' js';</script>
+</head>
+<body class="page-this-week">
+$nav<main id="main" tabindex="-1">
+
+<header class="page-hero week-hero" data-week-sunday="$w->{sunday}">
+  <div class="wrap">
+    <p class="eyebrow"><span data-week-label>This week</span> &middot; for Sunday, $sunday_short</p>
+    <p class="week-hero-kicker">An idea for Sunday School teachers</p>
+    <h1>@{[ txt($t->{title}) ]}</h1>
+    <p>Alongside the Bible Lesson <strong>&ldquo;@{[ txt($subject) ]}&rdquo;</strong> ($w->{weekLabel}). Free, ready to lead, and built for every age, from K&ndash;2 to adult.</p>
+    <div class="week-hero-actions">
+      <a href="#classes" class="btn btn-gold">Find your class</a>
+      @{[ share_button(title => $og_title, text => $share_all, url => $week_url, label => "Share this week's idea", class => 'week-share week-share-big') ]}
+    </div>
+  </div>
+</header>
+
+<section class="week-idea">
+  <div class="wrap week-idea-grid">
+    <div>
+      <p class="eyebrow">The idea</p>
+      <p class="week-headline">@{[ txt($w->{headline}) ]}</p>
+      <p>@{[ txt($w->{idea}) ]}</p>
+    </div>
+    <div class="week-connect">
+      <p class="eyebrow">Where it meets this week&rsquo;s Bible Lesson</p>
+      <ul class="week-refs">
+$connections
+      </ul>
+      <p class="week-fineprint">Read the full Bible Lesson at <a href="https://www.biblelesson.com/" target="_blank" rel="noopener">biblelesson.com</a>. We cite references and short quotations only.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section-alt" id="classes">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">Ready for every class</p>
+      <h2>Pick your age group. Read it once. Lead it Sunday.</h2>
+      <p class="lead">Each version is its own lesson, not a simplified copy, with timings, prompts, a printable card, and what to do if it isn&rsquo;t going well. Share one with the teacher who has that class.</p>
+    </div>
+    <div class="week-cards">
+$cards
+    </div>
+  </div>
+</section>
+
+$recent
+</main>
+
+$footer<script src="/assets/js/main.js"></script>
+<script src="/assets/js/age-context.js"></script>
+$SCRIPT
+<!-- Cloudflare Web Analytics (cookieless, no personal data) -->
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "4349aeb535b74e7b9300410d3654e075"}'></script>
+<!-- End Cloudflare Web Analytics -->
+</body>
+</html>
+HTML
+
+write_text("$ROOT/this-week.html", $page);
+print "this-week.html built for $w->{sunday} ($t->{title}); ribbon on / and /lessons; banner on @{[ scalar(keys %band) + 1 ]} lesson page(s).\n";

@@ -114,6 +114,22 @@
       ]
     },
     {
+      "slug": "it-is-well",
+      "title": "It Is Well (Is It?)",
+      "hook": "Tired of the treadmill? The way off isn't a better pace. It's an honest question, and the courage to have the conversation it starts.",
+      "topicCategory": "conflict-and-forgiveness, doubt-and-hard-questions-about-god",
+      "landingUrl": "/lessons/it-is-well",
+      "datePublished": "2026-12-03",
+      "dateModified": "2026-12-03",
+      "bands": [
+      { "band": "5-8", "label": "K-2", "short": "K-2", "timeDisplay": "20–25 min", "title": "A Little Room for the Truth", "hook": "A kind woman made a little room for a friend, and found out there was room for her true feelings too. With seven sneezes.", "url": "/lessons/5-8/it-is-well", "topic": "conflict-and-forgiveness, disappointment-and-hard-days", "sensitiveTopic": "none" },
+      { "band": "8-11", "label": "Grade 3-5", "short": "Grade 3-5", "timeDisplay": "30–35 min", "title": "Fine? Really?", "hook": "\"Fine\" is the fastest word there is. This lesson slows it down, with a Bible story, a little room, and three moves for real talk.", "url": "/lessons/8-11/it-is-well", "topic": "conflict-and-forgiveness, disappointment-and-hard-days", "sensitiveTopic": "none" },
+      { "band": "11-14", "label": "Grade 6-8", "short": "Grade 6-8", "timeDisplay": "35–40 min", "title": "It Is Well (Is It?)", "hook": "The \"I'm fine\" streak is exhausting. Here's a way off it — and three moves for the honest conversations that actually help.", "url": "/lessons/11-14/it-is-well", "topic": "conflict-and-forgiveness, doubt-and-hard-questions-about-god", "sensitiveTopic": "none" },
+      { "band": "14-21", "label": "Teen", "short": "Teen", "timeDisplay": "40–50 min", "title": "It Is Well (Is It?)", "hook": "Tired of the treadmill? The way off isn't a better pace. It's an honest question, and the courage to have the conversation it starts.", "url": "/lessons/14-21/it-is-well", "topic": "conflict-and-forgiveness, doubt-and-hard-questions-about-god", "sensitiveTopic": "none" },
+      { "band": "21-plus", "label": "Age 21+", "short": "Age 21+", "timeDisplay": "50–60 min", "title": "It Is Well (Is It?)", "hook": "Tired of the treadmill of the world? The answer isn't a better pace. It's the honest seeking of Truth, and the uncomfortable conversations for good that come with it.", "url": "/lessons/21-plus/it-is-well", "topic": "conflict-and-forgiveness, doubt-and-hard-questions-about-god", "sensitiveTopic": "none" }
+      ]
+    },
+    {
       "slug": "keep-facing-east",
       "title": "One Way, or One Road?",
       "hook": "One way to heaven sounds like a lot of pressure — until you read the rest of the sentence and find a very different kind of \"only.\"",
