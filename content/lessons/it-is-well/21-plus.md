@@ -125,6 +125,7 @@ Close: "You don't have to cause yourself. Truth isn't fragile. So you can afford
 - Something to draw the treadmill on
 - Bibles and Science and Health, or the citations above printed
 - This lesson's printable [wallet card](/assets/materials/it-is-well/handout-21-plus-wallet.html) — one per person to keep
+- A one-page [keepsake handout](/assets/materials/it-is-well/handout-21-plus-full.html) to take home: the three moves, illustrated, with room to write
 
 ## If it's not going well
 Silence is fine; adults often need it more than they admit. Lean on private writing. Pushback deserves a real answer. "This is just permission to be blunt": no; the first move is *kindly*, and the third is *stay*. "My church doesn't do this, and that's fine": maybe; you're not asking anyone to change their community today, only to notice whether they're Gehazi or Elisha in it. "Some conversations really aren't safe": agreed; safety comes first, and sometimes the honest conversation is with a counselor, a practitioner, or someone who can help. A strong emotional reaction (a long-avoided family rift, grief, or a sense that nobody has ever made room) calls for a pause, grounding the room, and a private check-in; offer space to step out. If someone discloses that they are being harmed, are harming someone, or are thinking of harming themselves, stop facilitating, respond as a caring adult, help them reach appropriate support right away, and follow the site's mentor safety guidelines along with any local reporting obligations that apply to you.
