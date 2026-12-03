@@ -3,7 +3,7 @@ age_band: 21-plus
 format: wallet-card
 same_across_bands: false
 title: It Is Well (Is It?)
-framing: "*Off the treadmill: God is the only cause. Truth isn’t fragile, so honest conversation is safe to have.*"
+framing: "*Off the treadmill: God is the only cause (the source of who you are). Truth isn’t fragile, so honest conversation is safe to have.*"
 quote: "But speaking the truth in love, may grow up into him in all things..."
 citation: Ephesians 4:15, KJV
 pull_line: "**Say the true thing kindly. Ask before you argue. Stay.**"

@@ -16,7 +16,7 @@ core_model_ref: it-is-well/core-model.md
 ---
 
 ## What you should know
-Most adults in the room are tired. Not just busy: tired of a treadmill that never arrives. Productivity, career, parenting, the news cycle, the next outrage, and underneath all of it the belief that **I am my own cause**: if I stop producing, I stop mattering. This week's Bible Lesson, "God the Only Cause and Creator," quietly takes that belief apart, and this lesson starts there.
+Most adults in the room are tired. Not just busy: tired of a treadmill that never arrives. Productivity, career, parenting, the news cycle, the next outrage, and underneath all of it the belief that **I am my own cause** (I have to make myself, keep myself going, and keep proving I’m worth something): if I stop producing, I stop mattering. This week's Bible Lesson, "God the Only Cause and Creator," quietly takes that belief apart, and this lesson starts there.
 
 Then it names what may be the biggest need of today's spiritual thinkers: **uncomfortable conversations for good.** Families have stopped talking across politics. Friends drift rather than say the true thing. And spiritual communities, any of them, can grow a "pretty bow" culture, where "it is well" is said to end a conversation rather than to start one. The honest seeking of Truth is the way off the treadmill, and it can't happen alone or in silence.
 
@@ -55,7 +55,7 @@ Read from this week's Bible Lesson:
 
 > "When we realize that Life is Spirit, never in nor of matter, this understanding will expand into self-completeness, finding all in God, good, and needing no other consciousness." — Science and Health, Mary Baker Eddy, p. 264:15
 
-Ask: "What if the whole treadmill runs on one belief: *I'm my own cause*? What does 'God the only cause' do to that belief?" Notice the word *finding*: completeness is found, not produced.
+Ask: "What if the whole treadmill runs on one belief: *I’m my own cause*, the one who has to make me and keep me going? What does 'God the only cause' do to that belief?" Notice the word *finding*: completeness is found, not produced.
 
 ### Beat 2 (~14 min) — Two ways to say "It is well"
 Read 2 Kings 4:8-37 together, slowly, or summarize and read verses 25-30 aloud. Linger on:
@@ -118,7 +118,7 @@ Read the Golden Text line, and the hope Eddy holds out for her reader:
 
 Private, on paper: "One uncomfortable conversation for good I'll start this week. With whom (a role, not a name)? The true thing, said kindly: ___. One way I'll make room for someone else's honesty: ___. One thing I'll stop running for, just this week: ___." Nobody shares. Hand out the wallet card.
 
-Close: "You don't have to cause yourself. Truth isn't fragile. So you can afford to tell it, and to hear it."
+Close: "You don’t have to be your own cause. God is. Truth isn’t fragile. So you can afford to tell it, and to hear it."
 
 ## What you'll need
 - Paper and pens, or a private digital note
