@@ -1440,6 +1440,32 @@ section + section { border-top: 1px solid var(--rule); }
   text-wrap: pretty;
 }
 
+.start-note {
+  margin: clamp(28px, 4vw, 44px) 0 0;
+  padding: clamp(22px, 3vw, 30px) clamp(20px, 3vw, 32px);
+  background: var(--cream, #FBF5EA);
+  border-left: 3px solid var(--gold, #E8A94C);
+  border-radius: 0 14px 14px 0;
+  scroll-margin-top: 96px;
+  text-align: left;
+}
+.start-note .eyebrow { margin-bottom: 12px; }
+.start-note p:not(.eyebrow) {
+  font-size: 1rem;
+  line-height: 1.7;
+  color: var(--ink);
+  margin: 0 0 12px;
+}
+.start-note p:last-child { margin-bottom: 0; }
+.lesson-hero .lesson-start-note {
+  margin: 22px 0 0;
+  max-width: 720px;
+  font-size: 0.86rem;
+  line-height: 1.6;
+  color: var(--ink-soft);
+}
+.lesson-start-note strong { color: var(--ink); font-weight: 600; }
+.lesson-start-note a { white-space: nowrap; }
 .statement-tail {
   font-size: 0.95rem;
   color: var(--ink-soft);

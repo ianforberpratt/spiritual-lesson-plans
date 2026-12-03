@@ -620,6 +620,7 @@ $nav
       <div class="lesson-meta-item"><span class="label">Format</span><span class="value">@{[ meta_display($m->{format_display}) ]}</span></div>
       <div class="lesson-meta-item"><span class="label">Updated</span><span class="value">@{[ format_date_human($b->{dates}{modified}) ]}</span></div>
     </div>
+    <p class="lesson-start-note"><strong>For every faith, and none.</strong> These lessons start from one idea: each person is made whole and good by God. If your tradition sees it differently, you&rsquo;re warmly welcome here, and free to adapt anything. <a href="/#where-we-start">Where we start &rarr;</a></p>
     $switcher_html
   </div>
 </header>
