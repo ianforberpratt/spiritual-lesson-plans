@@ -53,6 +53,13 @@ my @STATIC_PAGES = (
   { path => "$ROOT/about.html",            url => '/about',          changefreq => 'monthly', priority => '0.5' },
   { path => "$ROOT/not-broken.html",       url => '/not-broken',     changefreq => 'monthly', priority => '0.7' },
   { path => "$ROOT/put-it-to-work.html",   url => '/put-it-to-work', changefreq => 'monthly', priority => '0.7' },
+  # These three were hand-added to sitemap.xml once and silently dropped on
+  # the next build; listing them here keeps them.
+  { path => "$ROOT/put-it-to-work/alongside.html",     url => '/put-it-to-work/alongside',     changefreq => 'monthly', priority => '0.7' },
+  { path => "$ROOT/break-the-spell.html",              url => '/break-the-spell',              changefreq => 'monthly', priority => '0.7' },
+  { path => "$ROOT/put-it-to-work/three-degrees.html", url => '/put-it-to-work/three-degrees', changefreq => 'monthly', priority => '0.7' },
+  # Weekly "idea for Sunday School teachers" page, built by build-this-week.pl.
+  { path => "$ROOT/this-week.html",                    url => '/this-week',                    changefreq => 'weekly',  priority => '0.8' },
 );
 
 my @BAND_ORDER = ('5-8', '8-11', '11-14', '14-21', '21-plus');
@@ -376,6 +383,16 @@ system($^X, $update_script);
 if ($? != 0) {
   die "update-lessons-page.pl failed (exit code @{[ $? >> 8 ]}) — lessons.html and index.html " .
       "may not reflect the topics just built. Fix the error above and re-run this script.\n";
+}
+
+# The weekly "idea for Sunday School teachers" (content/this-week/) places a
+# ribbon on the featured lesson's band pages, which were just regenerated
+# above without it, so it has to run after every build too.
+my $week_script = "$ROOT/scripts/build-this-week.pl";
+if (-e $week_script) {
+  print "\nRunning build-this-week.pl...\n";
+  system($^X, $week_script);
+  die "build-this-week.pl failed (exit code @{[ $? >> 8 ]}).\n" if $? != 0;
 }
 
 # ---------------------------------------------------------------------
@@ -969,6 +986,9 @@ sub write_llms_txt {
   push @lines, "- [For You]($SITE_ORIGIN/for-you): a page for the young person reading a lesson themselves — how to use these lessons solo, with a friend, or handed up to a mentor, plus the Not Broken experience and the mood picker";
   push @lines, "- [Not Broken]($SITE_ORIGIN/not-broken): a three-minute interactive experience on wholeness as the starting point, not a repair job — open to anyone, teen through adult";
   push @lines, "- [Put It to Work]($SITE_ORIGIN/put-it-to-work): a ten or twenty minute interactive case-consult exercise — follow one composite family's story a step at a time and write what love could actually do; works alone or with a group, and nothing typed is saved";
+  push @lines, "- [Break the Spell]($SITE_ORIGIN/break-the-spell): a phone game for one player or a group, with Ray, a little sun — five moves (each a step of a Christian Science treatment) to break the spell of fear, labels, pulls and \"you're going backward\"; built on \"there is no retrograde step\" and \"progress is a law of God\"; Bible stories and every word explained; includes a one-page printable primer; nothing typed or tapped is saved";
+  push @lines, "- [Alongside]($SITE_ORIGIN/put-it-to-work/alongside): a guided interactive practice on mental health with human and spiritual actions side by side (notice, listen, loosen, loop in) — built around the Lazarus story (John 11), done on your own or with a group; draws on wisdom from many traditions and from none, open to anyone; nothing typed is saved";
+  push @lines, "- [There Is No Retrograde Step]($SITE_ORIGIN/put-it-to-work/three-degrees): the three degrees of thought (Science and Health 115–116) as a map of your journey, with a short video, the passages on the zigzag and on what does not retrograde, and four real-life cases for teens and adults; nothing typed is saved";
   push @lines, "- [For Mentors]($SITE_ORIGIN/for-mentors): facilitator safety guidelines and how the age-band system works";
   push @lines, "- [What We Believe]($SITE_ORIGIN/what-we-believe): plain-language explainer on Christian Science, including how it differs from the doctrine of original sin";
   push @lines, "- [About]($SITE_ORIGIN/about): what this project is and its licensing";
