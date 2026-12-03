@@ -3,7 +3,7 @@ age_band: 14-21
 format: wallet-card
 same_across_bands: false
 title: It Is Well (Is It?)
-framing: "*You don’t have to cause yourself. So you can afford to tell the truth, and to hear it.*"
+framing: "*You don’t have to be your own cause (the one who makes you worth something). God is. So you can afford to tell the truth, and to hear it.*"
 quote: "Let her alone; for her soul is vexed within her."
 citation: II Kings 4:27, KJV
 pull_line: "**Say the true thing kindly. Ask before you argue. Stay.**"

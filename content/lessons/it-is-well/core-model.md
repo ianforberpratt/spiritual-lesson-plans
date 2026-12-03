@@ -10,7 +10,7 @@ week" (see content/this-week/).
 
 ## Central claim
 
-Because God is the only cause, you don't have to cause yourself, and Truth isn't fragile. So you can
+Because God is the only cause, you don't have to be your own cause, and Truth isn't fragile. So you can
 step off the treadmill of proving and performing, and have the honest, uncomfortable conversations,
 held in love, that the seeking of Truth actually asks for.
 
@@ -93,7 +93,7 @@ knees).
 - **Notice**: the treadmill (performing, proving, "fine") and the pretty bow (conversations we
   end before they start) as they show up in real life.
 - **Feel**: that honesty and faith are not opposites; that Truth can bear being looked at; relief
-  at not having to cause yourself.
+  at not having to be your own cause.
 - **Carry**: the three moves, into one real conversation.
 - **Locate**: one honest conversation to start, or to let someone else start, this week.
 
