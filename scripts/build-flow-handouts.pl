@@ -96,7 +96,7 @@ my %BANDS = (
   },
 
   '11-14' => {
-    label => 'Grade 6-8',
+    label => 'Grades 6–8',
     lesson => '/lessons/11-14/rescue-or-faith',
     title => 'Five Questions Before You Help',
     frame => 'Hurried, panicked help isn’t wise help yet. Check the thought first.',
@@ -123,7 +123,7 @@ my %BANDS = (
   },
 
   '8-11' => {
-    label => 'Grade 3-5',
+    label => 'Grades 3–5',
     lesson => '/lessons/8-11/rescue-or-faith',
     title => 'Five Questions for a Coach Hand',
     frame => 'Before you step in, ask yourself these. In order.',

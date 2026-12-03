@@ -57,7 +57,7 @@ sub smart {
 }
 sub r1 { my $n = shift; return sprintf('%.1f', $n); }
 
-my %BAND_LABEL = ('5-8'=>'K-2', '8-11'=>'Grade 3-5', '11-14'=>'Grade 6-8', '14-21'=>'Teen', '21-plus'=>'Age 21+');
+my %BAND_LABEL = ('5-8'=>'K–2', '8-11'=>'Grades 3–5', '11-14'=>'Grades 6–8', '14-21'=>'Teen', '21-plus'=>'Age 21+');
 
 # ---------------------------------------------------------------------
 # Shared page shell
@@ -517,7 +517,7 @@ sub build_8_11 {
 .wcap{ font-family:"Fraunces",Georgia,serif; font-style:italic; font-size:14px; margin:2px 0 0; color:var(--ink-soft); }
 .page h1{ font-size:28px; }
 CSS
-  write_file("$OUT/handout-8-11-full.html", shell('The Cup Folder (Grade 3-5 — full)', '/lessons/8-11/' . $SLUG, $p1 . $p2, $css));
+  write_file("$OUT/handout-8-11-full.html", shell('The Cup Folder (Grades 3–5 — full)', '/lessons/8-11/' . $SLUG, $p1 . $p2, $css));
 }
 
 # ---------------------------------------------------------------------
@@ -602,7 +602,7 @@ aside h3{ font-family:"Fraunces",Georgia,serif; font-size:14px; margin:6px 0 4px
 .flip{ transform:rotate(180deg); font-size:10.5px; color:var(--ink-soft); text-align:center; margin-top:8px; }
 .refl p{ margin:8px 0 0; font-size:13.5px; }
 CSS
-  write_file("$OUT/handout-11-14-full.html", shell('Cup or Scoreboard? (Grade 6-8 — full)', '/lessons/11-14/' . $SLUG, $p1 . $p2, $css));
+  write_file("$OUT/handout-11-14-full.html", shell('Cup or Scoreboard? (Grades 6–8 — full)', '/lessons/11-14/' . $SLUG, $p1 . $p2, $css));
 }
 
 # ---------------------------------------------------------------------
