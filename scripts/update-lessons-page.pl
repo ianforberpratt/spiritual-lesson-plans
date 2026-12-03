@@ -321,7 +321,14 @@ for my $t (@newest3) {
     last if $band_info;
   }
   $band_info ||= $t->{bands}[0];
-  push @newest_cards, qq{      <a href="$t->{landingUrl}" class="topic-card reveal">\n        <h3>@{[ esc($t->{title}) ]}</h3>\n        <span class="tag">@{[ esc($t->{hook}) ]}</span>\n        <span class="meta">@{[ esc($band_info->{timeDisplay}) ]}</span>\n      </a>};
+  # One small badge per age group the lesson is built for, in band order,
+  # so a visitor can see at a glance whether it reaches their group.
+  my %has = map { $_->{band} => $_ } @{ $t->{bands} };
+  my $badges = join('', map {
+    qq{<span class="age-badge age-badge-$BAND_ACCENT{$_}">@{[ esc($band_labels{$_}) ]}</span>}
+  } grep { $has{$_} } @band_order);
+  (my $time = $band_info->{timeDisplay} // '') =~ s/^"+|"+$//g;
+  push @newest_cards, qq{      <a href="$t->{landingUrl}" class="topic-card reveal">\n        <h3>@{[ esc($t->{title}) ]}</h3>\n        <span class="tag">@{[ esc($t->{hook}) ]}</span>\n        <span class="card-badges">$badges</span>\n        <span class="meta">@{[ esc($time) ]}</span>\n      </a>};
 }
 my $newest_html = join("\n", @newest_cards);
 
@@ -336,6 +343,15 @@ die "index.html NEWEST_LESSONS substitution matched $n4 times (expected 1)\n" un
 
 my $n5 = ($idx =~ s/(<!-- SEE_ALL_COUNT_START -->)See all \d+ lessons(<!-- SEE_ALL_COUNT_END -->)/$1See all $count lessons$2/);
 die "index.html SEE_ALL_COUNT substitution matched $n5 times (expected 1)\n" unless $n5 == 1;
+
+# "At a glance" numbers in the statement section: topics, and the total
+# number of age-tailored versions across them.
+my $plans = 0;
+$plans += scalar(@{ $_->{bands} }) for @topics;
+my $n6 = ($idx =~ s/(<!-- STAT_TOPICS_START -->)\d+(<!-- STAT_TOPICS_END -->)/$1$count$2/);
+die "index.html STAT_TOPICS substitution matched $n6 times (expected 1)\n" unless $n6 == 1;
+my $n7 = ($idx =~ s/(<!-- STAT_PLANS_START -->)\d+(<!-- STAT_PLANS_END -->)/$1$plans$2/);
+die "index.html STAT_PLANS substitution matched $n7 times (expected 1)\n" unless $n7 == 1;
 
 write_file($INDEX, $idx);
 print "index.html ItemList + newest-lessons grid updated: $count topics.\n";

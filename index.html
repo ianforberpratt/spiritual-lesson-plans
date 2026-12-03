@@ -168,7 +168,8 @@
       <p class="hero-gloss">Nothing about you is missing, broken, or waiting to be fixed.</p>
       <p class="subhead">Step-by-step lesson plans for real conversations with young people at every age and stage about identity, belonging, purpose, and worth &mdash; built for any mentor, teacher, parent, or supporter.</p>
       <div class="hero-ctas">
-        <a href="/lessons" class="btn btn-gold">Explore the lessons</a>
+        <a href="#find" class="btn btn-gold">Find a lesson for this week</a>
+        <a href="/lessons" class="btn btn-outline">Browse all lessons</a>
       </div>
       <ul class="hero-proof">
         <li>Always free</li>
@@ -193,23 +194,59 @@
     </svg>
     <span class="egg-msg" aria-hidden="true">still here.</span>
   </button>
-  <a class="hero-scroll" href="#start">
+  <a class="hero-scroll" href="#find">
     <span aria-hidden="true"></span>
     Start here
   </a>
 </header>
 
-<!-- "For You" doorway band. Not Broken + the mood picker used to live here directly;
-     both relocated to /for-you 2026-09-04 so the youth-facing strand has one home
-     (its own page) instead of being split across the homepage. This band is the
-     only trace of that strand on the (otherwise mentor-facing) homepage. -->
-<section>
+<!-- Lesson finder: Feature 2 of claude/feature-spec-topic-browse-quick-suggest.md.
+     Two taps, up to three lessons. Engine: assets/js/lesson-finder.js. Without JS,
+     only the fallback links show. Nothing typed, nothing sent; the age group is kept
+     under the same key the nav "Teaching" switcher already uses. -->
+<section class="finder" id="find" data-finder aria-labelledby="finder-title">
   <div class="wrap">
-    <div class="callout reveal">
-      <p class="eyebrow">For you</p>
-      <h2>You don't need an adult in the room for this part.</h2>
-      <p>Everything else on this page is built for whoever's leading you through something. One page here isn't &mdash; it's yours. Use it alone, send it to a friend, or bring it to whoever's already walking with you.</p>
-      <a href="/for-you" class="btn btn-gold">This part's yours &rarr;</a>
+    <div class="finder-head">
+      <p class="eyebrow">Not sure where to start?</p>
+      <h2 id="finder-title">Tell us what&rsquo;s going on. We&rsquo;ll point you to a lesson.</h2>
+      <p class="finder-lede">Two taps. No sign-up, nothing saved about you.</p>
+    </div>
+
+    <p class="finder-fallback" data-finder-fallback>
+      <a href="/lessons" class="link-more">Browse by age</a>
+      <a href="/lessons#lens-panel-category" class="link-more">Browse by what&rsquo;s going on</a>
+    </p>
+
+    <div class="finder-ui" data-finder-ui hidden>
+      <div class="finder-step" data-finder-step="age" role="group" aria-labelledby="finder-q1">
+        <p class="finder-q" id="finder-q1"><span class="finder-q-num">1</span> Who&rsquo;s this for?</p>
+        <div class="finder-chips">
+          <button type="button" class="finder-chip" data-finder-age="5-8" aria-pressed="false"><strong>Ages 5&ndash;8</strong><span>K&ndash;2</span></button>
+          <button type="button" class="finder-chip" data-finder-age="8-11" aria-pressed="false"><strong>Ages 8&ndash;11</strong><span>Grades 3&ndash;5</span></button>
+          <button type="button" class="finder-chip" data-finder-age="11-14" aria-pressed="false"><strong>Ages 11&ndash;14</strong><span>Grades 6&ndash;8</span></button>
+          <button type="button" class="finder-chip" data-finder-age="14-21" aria-pressed="false"><strong>Ages 14&ndash;21</strong><span>Teen &amp; college</span></button>
+          <button type="button" class="finder-chip" data-finder-age="21-plus" aria-pressed="false"><strong>Adults</strong><span>21+</span></button>
+          <button type="button" class="finder-chip" data-finder-age="me" aria-pressed="false"><strong>Just me</strong><span>For myself</span></button>
+        </div>
+      </div>
+
+      <div class="finder-step" data-finder-step="topic" role="group" aria-labelledby="finder-q2">
+        <p class="finder-q" id="finder-q2"><span class="finder-q-num">2</span> What&rsquo;s actually going on?</p>
+        <div class="finder-chips finder-chips-wide">
+          <button type="button" class="finder-chip" data-finder-topic="any" aria-pressed="false">Just a regular week &mdash; nothing specific</button>
+          <button type="button" class="finder-chip" data-finder-topic="identity-and-worth" aria-pressed="false">Someone feels not good enough, or stuck comparing</button>
+          <button type="button" class="finder-chip" data-finder-topic="belonging-and-loneliness" aria-pressed="false">Someone&rsquo;s lonely, or feels they don&rsquo;t belong</button>
+          <button type="button" class="finder-chip" data-finder-topic="conflict-and-forgiveness" aria-pressed="false">There&rsquo;s tension or a falling-out</button>
+          <button type="button" class="finder-chip" data-finder-topic="doubt-and-hard-questions-about-god" aria-pressed="false">A hard question came up about God</button>
+          <button type="button" class="finder-chip" data-finder-topic="decisions-and-guidance" aria-pressed="false">A real decision or change is happening</button>
+          <button type="button" class="finder-chip" data-finder-topic="disappointment-and-hard-days" aria-pressed="false">A rough patch, or a mistake they can&rsquo;t put down</button>
+          <button type="button" class="finder-chip" data-finder-topic="grief-and-loss" aria-pressed="false">Someone they love is gone</button>
+          <button type="button" class="finder-chip" data-finder-topic="desire-and-self-control" aria-pressed="false">A pull toward something that isn&rsquo;t good for them</button>
+        </div>
+        <p class="finder-gated" data-finder-gated hidden>Something more specific &mdash; pornography, or questions about identity or orientation? See our teen-and-up lessons on <a href="/lessons/talking-about-pornography-use">pornography use</a> and <a href="/lessons/lgbtqia-youth-and-spiritual-learning">LGBTQIA+ youth and spiritual learning</a>.</p>
+      </div>
+
+      <div class="finder-results" data-finder-results aria-live="polite" hidden></div>
     </div>
   </div>
 </section>
@@ -220,6 +257,12 @@
   <div class="wrap">
     <p class="eyebrow">What this is, plainly</p>
     <p class="statement-lead">A free library of spiritual lesson plans anyone can pick up &mdash; a parent, a mentor, a Sunday School teacher, an older sibling &mdash; and use to have one real, unhurried conversation with a young person about the things that matter. Rooted in Christian Science, and built from the start to be adapted by any faith.</p>
+    <ul class="stat-strip" aria-label="The library at a glance">
+      <li><strong><!-- STAT_TOPICS_START -->26<!-- STAT_TOPICS_END --></strong><span>lessons</span></li>
+      <li><strong><!-- STAT_PLANS_START -->104<!-- STAT_PLANS_END --></strong><span>age-tailored versions</span></li>
+      <li><strong>5</strong><span>age groups</span></li>
+      <li><strong>$0</strong><span>always, no sign-up</span></li>
+    </ul>
     <p class="statement-tail"><a href="/what-we-believe" class="link-more">See what we believe, and why &rarr;</a></p>
   </div>
 </section>
@@ -262,21 +305,59 @@
       <a href="/lessons/the-cup-and-the-center" class="topic-card reveal">
         <h3>Fear Shows Up First: The Cup and the Center</h3>
         <span class="tag">A four-move practice for the moment someone you care about is hurting and you feel scared. Written to be tried, not agreed with.</span>
+        <span class="card-badges"><span class="age-badge age-badge-gold">K-2</span><span class="age-badge age-badge-sky">Grade 3-5</span><span class="age-badge age-badge-sage">Grade 6-8</span><span class="age-badge age-badge-dusk">Teen</span><span class="age-badge age-badge-gold-deep">Age 21+</span></span>
         <span class="meta">50–60 min</span>
       </a>
       <a href="/lessons/rescue-or-faith" class="topic-card reveal">
         <h3>Rescue or Faith?</h3>
         <span class="tag">The help can look identical, but the thought behind it never does, and when you're not steady yourself, your help may not be as wise as you want it to be.</span>
+        <span class="card-badges"><span class="age-badge age-badge-gold">K-2</span><span class="age-badge age-badge-sky">Grade 3-5</span><span class="age-badge age-badge-sage">Grade 6-8</span><span class="age-badge age-badge-dusk">Teen</span><span class="age-badge age-badge-gold-deep">Age 21+</span></span>
         <span class="meta">40-50 min</span>
       </a>
       <a href="/lessons/god-lights-every-candle" class="topic-card reveal">
         <h3>Sharing Without Steering</h3>
         <span class="tag">You can love what you believe, live it out loud, and still let the people closest to you have their own relationship with God, or none.</span>
+        <span class="card-badges"><span class="age-badge age-badge-sky">Grade 3-5</span><span class="age-badge age-badge-sage">Grade 6-8</span><span class="age-badge age-badge-dusk">Teen</span><span class="age-badge age-badge-gold-deep">Age 21+</span></span>
         <span class="meta">40-45 min</span>
       </a>
       <!-- NEWEST_LESSONS_END -->
     </div>
     <p class="reveal" style="margin-top: clamp(40px, 5vw, 64px);"><a href="/lessons" class="link-more"><!-- SEE_ALL_COUNT_START -->See all 26 lessons<!-- SEE_ALL_COUNT_END --></a></p>
+  </div>
+</section>
+
+<!-- "For You" doorway band. Not Broken + the mood picker used to live here directly;
+     both relocated to /for-you 2026-09-04 so the youth-facing strand has one home
+     (its own page). This band is the homepage's doorway to that strand. Moved below
+     the lessons 2026-12 so the hero leads straight into the lesson finder; it now
+     previews three of the /for-you experiences (all indexed pages). -->
+<section class="foryou-band">
+  <div class="wrap">
+    <div class="foryou-grid">
+      <div class="foryou-copy reveal">
+        <p class="eyebrow">For you</p>
+        <h2>You don&rsquo;t need an adult in the room for this part.</h2>
+        <p>Everything else on this page is built for whoever&rsquo;s leading you through something. These aren&rsquo;t &mdash; they&rsquo;re yours. Use them alone, send one to a friend, or bring one to whoever&rsquo;s already walking with you. Nothing you type is saved.</p>
+        <a href="/for-you" class="btn btn-gold">This part&rsquo;s yours &rarr;</a>
+      </div>
+      <ul class="foryou-tiles">
+        <li class="reveal"><a href="/not-broken#begin" class="foryou-tile">
+          <span class="foryou-tile-kind">3-minute experience</span>
+          <strong>Not Broken</strong>
+          <span>See what you&rsquo;ve been seeing yourself through &mdash; and what changes when the lens switches.</span>
+        </a></li>
+        <li class="reveal"><a href="/break-the-spell" class="foryou-tile">
+          <span class="foryou-tile-kind">Phone game, solo or group</span>
+          <strong>Break the Spell</strong>
+          <span>Meet Ray, a little sun, and learn to look again. Five moves, each one a step of a real prayer.</span>
+        </a></li>
+        <li class="reveal"><a href="/put-it-to-work" class="foryou-tile">
+          <span class="foryou-tile-kind">10&ndash;20 minute exercise</span>
+          <strong>Put It to Work</strong>
+          <span>Take a real family&rsquo;s story one step at a time, and write what love could actually do.</span>
+        </a></li>
+      </ul>
+    </div>
   </div>
 </section>
 
@@ -364,6 +445,7 @@
 
 <script src="/assets/js/main.js"></script>
 <script src="/assets/js/age-context.js"></script>
+<script src="/assets/js/lesson-finder.js"></script>
 <!-- Cloudflare Web Analytics (cookieless, no personal data) -->
 <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "4349aeb535b74e7b9300410d3654e075"}'></script>
 <!-- End Cloudflare Web Analytics -->

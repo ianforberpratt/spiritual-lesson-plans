@@ -1157,10 +1157,13 @@ section + section { border-top: 1px solid var(--rule); }
 
 /* A quiet spark, not a badge — the same warmth the hero's hidden light
    hints at, echoed here at a much smaller volume on every card. */
+.topic-card h3 { position: relative; }
 .topic-card h3::before {
   content: "\2726";
-  display: inline-block;
-  margin-right: 0.32em;
+  /* Hangs in the margin so the hidden spark doesn't indent every title */
+  position: absolute;
+  left: -1.05em;
+  top: 0.12em;
   font-size: 0.72em;
   color: var(--gold-deep);
   opacity: 0;
@@ -1993,10 +1996,11 @@ html.js .hero h1 .word {
 }
 
 .hero-gloss {
-  font-family: var(--font-sans);
-  font-size: 0.92rem;
-  font-weight: 400;
-  color: var(--on-dark-faint);
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: clamp(1.02rem, 1.5vw, 1.18rem);
+  font-weight: 300;
+  color: var(--on-dark);
   max-width: 46ch;
   margin: -0.4em 0 1.8em;
   text-shadow: 0 1px 14px rgba(20, 16, 30, 0.6);
@@ -2976,4 +2980,204 @@ html.js .lens-panel[hidden] { display: none; }
   a { color: inherit; text-decoration: none; }
 
   @page { margin: 0.6in; }
+}
+
+
+/* =====================================================================
+   Homepage, 2026-12: lesson finder, at-a-glance numbers, card badges,
+   For You band with experience tiles.
+   ===================================================================== */
+
+.hero-ctas .btn-outline { backdrop-filter: blur(4px); background: rgba(26, 22, 38, 0.22); }
+
+/* ---------- Lesson finder ---------- */
+
+.finder {
+  background:
+    radial-gradient(ellipse 60% 70% at 100% 0%, rgba(232, 169, 76, 0.16), transparent 70%),
+    radial-gradient(ellipse 50% 60% at 0% 100%, rgba(140, 163, 126, 0.14), transparent 70%),
+    var(--cream);
+  padding: clamp(56px, 7vw, 104px) 0;
+  scroll-margin-top: 64px;
+}
+.finder-head { max-width: 760px; margin-bottom: clamp(28px, 4vw, 44px); }
+.finder-head h2 { margin-bottom: 0.35em; }
+.finder-lede { color: var(--ink-soft); margin: 0; }
+.finder-fallback { display: flex; gap: 28px; flex-wrap: wrap; }
+.finder-fallback[hidden] { display: none; }
+
+.finder-step { margin-bottom: clamp(26px, 3.5vw, 38px); border-radius: 10px; transition: box-shadow 0.3s ease; }
+.finder-step.needs-answer { box-shadow: 0 0 0 2px var(--gold), 0 0 0 10px rgba(232, 169, 76, 0.12); }
+.finder-q {
+  display: flex; align-items: center; gap: 12px;
+  font-family: var(--font-serif);
+  font-size: clamp(1.15rem, 1.8vw, 1.4rem);
+  margin: 0 0 16px; max-width: none;
+}
+.finder-q-num {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 30px; height: 30px; flex: none;
+  border-radius: 50%;
+  background: var(--ink); color: var(--cream);
+  font-family: var(--font-sans); font-size: 0.8rem; font-weight: 600;
+}
+.finder-step[data-finder-step="topic"] { opacity: 0.55; transition: opacity 0.35s ease; }
+.finder-step[data-finder-step="topic"].is-ready { opacity: 1; }
+
+.finder-chips { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 10px; }
+.finder-chips-wide { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+@media (max-width: 1000px) {
+  .finder-chips { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .finder-chips-wide { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 560px) {
+  .finder-chips { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .finder-chips-wide { grid-template-columns: 1fr; }
+}
+
+.finder-chip {
+  display: flex; flex-direction: column; justify-content: center; gap: 2px;
+  min-height: 56px;
+  padding: 12px 16px;
+  text-align: left;
+  font: inherit; font-size: 0.95rem; line-height: 1.35;
+  color: var(--ink);
+  background: var(--paper);
+  border: 1px solid var(--rule-strong);
+  border-radius: 10px;
+  cursor: pointer;
+  transition: border-color 0.2s ease, background 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+}
+.finder-chip strong { font-weight: 600; font-size: 0.98rem; }
+.finder-chip span { font-size: 0.8rem; color: var(--ink-faint); }
+.finder-chip:hover { border-color: var(--gold-deep); transform: translateY(-1px); box-shadow: 0 6px 18px -10px rgba(54, 47, 75, 0.35); }
+.finder-chip[aria-pressed="true"] {
+  background: var(--ink); color: var(--cream); border-color: var(--ink);
+  box-shadow: 0 8px 22px -12px rgba(54, 47, 75, 0.7);
+}
+.finder-chip[aria-pressed="true"] span { color: var(--on-dark-faint); }
+
+.finder-gated {
+  margin: 18px 0 0; padding-left: 14px;
+  border-left: 2px solid var(--rule-strong);
+  font-size: 0.9rem; font-style: italic; color: var(--ink-soft);
+}
+
+.finder-results {
+  border-top: 1px solid var(--rule-strong);
+  padding-top: clamp(24px, 3vw, 34px);
+  scroll-margin-top: 80px;
+  animation: finder-in 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+@keyframes finder-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+.finder-note { font-family: var(--font-serif); font-style: italic; font-size: 1.1rem; margin-bottom: 18px; }
+.finder-cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+@media (max-width: 900px) { .finder-cards { grid-template-columns: 1fr; } }
+
+.finder-card {
+  display: flex; flex-direction: column;
+  padding: 24px 24px 20px;
+  background: var(--paper);
+  border: 1px solid var(--rule);
+  border-radius: 12px;
+  color: var(--ink); text-decoration: none;
+  box-shadow: 0 1px 2px rgba(54, 47, 75, 0.05);
+  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+}
+.finder-card:hover { transform: translateY(-3px); border-color: var(--gold); box-shadow: 0 16px 34px -20px rgba(54, 47, 75, 0.45); }
+.finder-card .age-badge { align-self: flex-start; margin-bottom: 14px; }
+.finder-card h3 { font-size: 1.3rem; margin-bottom: 0.4em; }
+.finder-card-hook { font-size: 0.94rem; line-height: 1.55; color: var(--ink-soft); margin: 0 0 18px; flex: 1; }
+.finder-card-foot {
+  display: flex; justify-content: space-between; align-items: center; gap: 12px;
+  padding-top: 14px; border-top: 1px solid var(--rule);
+  font-size: 0.72rem; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink-faint);
+}
+.finder-card-go { color: var(--gold-text); }
+.finder-after { display: flex; align-items: center; gap: 24px; flex-wrap: wrap; margin: 24px 0 0; }
+.finder-reset {
+  font: inherit; font-size: 0.82rem; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase;
+  background: none; border: 0; padding: 0 0 5px; color: var(--ink-faint); cursor: pointer;
+}
+.finder-reset:hover { color: var(--ink); }
+
+/* ---------- At a glance ---------- */
+
+.stat-strip {
+  list-style: none; margin: clamp(32px, 4vw, 48px) auto clamp(28px, 3vw, 36px); padding: 0;
+  display: grid; grid-template-columns: repeat(4, minmax(0, 1fr));
+  border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule);
+}
+.stat-strip li { padding: 22px 12px; text-align: center; max-width: none; }
+.stat-strip li + li { border-left: 1px solid var(--rule); }
+.stat-strip strong {
+  display: block; font-family: var(--font-serif); font-weight: 300;
+  font-size: clamp(2rem, 4vw, 2.8rem); line-height: 1; color: var(--ink); margin-bottom: 8px;
+}
+.stat-strip span { font-size: 0.7rem; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink-faint); }
+@media (max-width: 640px) {
+  .stat-strip { grid-template-columns: repeat(2, 1fr); }
+  .stat-strip li:nth-child(3) { border-left: 0; }
+  .stat-strip li:nth-child(n+3) { border-top: 1px solid var(--rule); }
+}
+
+/* ---------- Age badges on lesson cards ---------- */
+
+.card-badges { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 4px; }
+.card-badges .age-badge { margin: 0; padding: 4px 10px; font-size: 0.6rem; letter-spacing: 0.08em; }
+
+/* ---------- For You band ---------- */
+
+.foryou-band {
+  position: relative; overflow: hidden;
+  background: var(--ink); color: var(--cream);
+  padding: clamp(64px, 8vw, 112px) 0;
+}
+.foryou-band::before {
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background:
+    radial-gradient(circle at 12% 20%, rgba(232, 169, 76, 0.22), transparent 42%),
+    radial-gradient(circle at 92% 90%, rgba(169, 201, 217, 0.16), transparent 45%);
+}
+.foryou-band .wrap { position: relative; }
+.foryou-grid { display: grid; grid-template-columns: 1fr 1.1fr; gap: clamp(36px, 6vw, 88px); align-items: center; }
+@media (max-width: 900px) { .foryou-grid { grid-template-columns: 1fr; } }
+.foryou-copy .eyebrow { color: var(--gold); }
+.foryou-copy h2 { color: var(--cream); font-weight: 300; }
+.foryou-copy p { color: var(--on-dark); margin-bottom: 2em; }
+.foryou-tiles { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; }
+.foryou-tiles li { max-width: none; }
+.foryou-tile {
+  display: grid; gap: 4px;
+  padding: 22px 24px 22px 26px;
+  border: 1px solid var(--rule-dark);
+  border-radius: 12px;
+  background: rgba(251, 245, 234, 0.05);
+  color: var(--cream); text-decoration: none;
+  position: relative;
+  transition: background 0.25s ease, border-color 0.25s ease, transform 0.25s ease;
+}
+.foryou-tile::after {
+  content: "\2192"; position: absolute; right: 22px; top: 50%; transform: translateY(-50%);
+  color: var(--gold); font-size: 1.2rem; opacity: 0.6; transition: transform 0.25s ease, opacity 0.25s ease;
+}
+.foryou-tile:hover { background: rgba(251, 245, 234, 0.1); border-color: rgba(232, 169, 76, 0.55); transform: translateX(3px); }
+.foryou-tile:hover::after { opacity: 1; transform: translate(4px, -50%); }
+.foryou-tile-kind { font-size: 0.66rem; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; color: var(--gold); }
+.foryou-tile strong { font-family: var(--font-serif); font-weight: 400; font-size: 1.4rem; }
+.foryou-tile span:last-child { color: var(--on-dark-faint); font-size: 0.93rem; line-height: 1.5; padding-right: 28px; }
+.foryou-band :focus-visible { outline-color: var(--cream); }
+section.foryou-band + section { border-top: 0; }
+
+@media (prefers-reduced-motion: reduce) {
+  .finder-results { animation: none; }
+  .finder-chip, .finder-card, .foryou-tile, .foryou-tile::after { transition: none; }
+  .finder-chip:hover, .finder-card:hover, .foryou-tile:hover { transform: none; }
+}
+
+/* Phones: the hero's fold budget is tight (see the mobile hero block), so the
+   secondary CTA steps aside; the finder directly below covers browsing. */
+@media (max-width: 700px) {
+  .hero-ctas .btn-outline { display: none; }
+  .hero-gloss { font-size: 1rem; margin-bottom: 1.4em; }
 }
