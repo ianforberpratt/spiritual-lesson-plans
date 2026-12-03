@@ -614,12 +614,13 @@ $nav
     <h1>@{[ inline_html($m->{title}) ]}</h1>
     <p>@{[ inline_html($m->{hook} // '') ]}</p>
     <div class="lesson-meta">
-      <div class="lesson-meta-item"><span class="label">Time</span><span class="value">$m->{time_display}</span></div>
-      <div class="lesson-meta-item"><span class="label">Group</span><span class="value">$m->{group_display}</span></div>
-      <div class="lesson-meta-item"><span class="label">Age</span><span class="value">$band_label</span></div>
-      <div class="lesson-meta-item"><span class="label">Format</span><span class="value">$m->{format_display}</span></div>
+      <div class="lesson-meta-item"><span class="label">Time</span><span class="value">@{[ meta_display($m->{time_display}) ]}</span></div>
+      <div class="lesson-meta-item"><span class="label">Group</span><span class="value">@{[ meta_display($m->{group_display}) ]}</span></div>
+      <div class="lesson-meta-item"><span class="label">Age</span><span class="value">@{[ meta_age($band_label) ]}</span></div>
+      <div class="lesson-meta-item"><span class="label">Format</span><span class="value">@{[ meta_display($m->{format_display}) ]}</span></div>
       <div class="lesson-meta-item"><span class="label">Updated</span><span class="value">@{[ format_date_human($b->{dates}{modified}) ]}</span></div>
     </div>
+    <p class="lesson-start-note"><strong>For every faith, and none.</strong> These lessons start from one idea: each person is made whole and good by God. If your tradition sees it differently, you&rsquo;re warmly welcome here, and free to adapt anything. <a href="/#where-we-start">Where we start &rarr;</a></p>
     $switcher_html
   </div>
 </header>
@@ -1013,6 +1014,26 @@ sub inline_strip {
   $s =~ s/\*(.+?)\*/$1/g;
   $s = smarten($s);
   $s =~ s/"/&quot;/g;
+  return $s;
+}
+
+# The lesson-meta strip under each lesson's title. Frontmatter values were
+# typed by hand over time, so they vary ("in-person" / "In-person",
+# "30-35" / "30–35", "small-group"). Tidy them here so every lesson's strip
+# reads the same: sentence case, en dashes in ranges.
+sub meta_display {
+  my ($s) = @_;
+  $s //= '';
+  $s =~ s/^"(.*)"$/$1/;
+  $s =~ s/(\d|\bK)\s*-\s*(\d)/$1–$2/g;
+  $s =~ s/\b([Ss]mall|[Cc]ircle)-(group|time)\b/$1 $2/g;
+  $s =~ s/^(\p{Ll})/\u$1/;
+  return $s;
+}
+sub meta_age {
+  my ($s) = @_;
+  $s = meta_display($s);
+  $s =~ s/^Grade (\S+–)/Grades $1/;
   return $s;
 }
 
