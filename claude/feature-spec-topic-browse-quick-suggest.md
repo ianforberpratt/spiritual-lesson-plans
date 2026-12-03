@@ -3,7 +3,10 @@
 **Status: Feature 1 (topic-browse tab on /lessons) built 2026-08-25 — a "By age" / "By what's
 going on" tab switcher, the latter grouping lessons into the 7 browsable categories with
 age-band badges per lesson. Verified locally, not yet deployed. Feature 2 (homepage quick-suggest)
-not started.**
+built 2026-12-03 (assets/js/lesson-finder.js, #find on the homepage). One deliberate tightening of
+fallback rule 2: a nearest-band fallback may reach younger freely, but older by one band at most and
+only to a band with sensitive_topic none (otherwise it falls through to rule 3) — without this, K-2
+plus "a pull toward something" reached the 21+ Soul lesson. "Regular week" picks also skip flagged bands.**
 
 Written 2026-08-26, from a brainstorming conversation with Ian about site UX. Two features,
 scoped together because the second reuses the first's data. Both are additive — nothing existing
