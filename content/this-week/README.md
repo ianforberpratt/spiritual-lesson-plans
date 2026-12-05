@@ -6,7 +6,7 @@ is "this week." Then run the usual build:
     perl scripts/build-lessons.pl
 
 which ends by running `scripts/build-this-week.pl`. That builds `/this-week` (with a share button
-for each age group), puts a ribbon on /lessons (not the homepage, which is for everyone), and a banner on each age
+for each age group), adds a banner on each age
 version of the featured lesson. Older files stay listed on /this-week as "Recent weeks."
 
 Fields: `sunday`, `weekLabel` (the Bible Lesson's dates), `subject` (the Bible Lesson subject),
