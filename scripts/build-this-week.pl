@@ -6,7 +6,7 @@
 # README) plus assets/data/lessons-manifest.json, and:
 #   - writes this-week.html (/this-week): the week's idea, how it meets the
 #     Bible Lesson, and one card per age group with its own Share button
-#   - puts a ribbon on the homepage and /lessons, and a banner on every
+#   - puts a ribbon on /lessons (not the homepage), and a banner on every
 #     page of the featured lesson (topic landing + each age version)
 #
 # Every injected block sits between THIS_WEEK_START/END markers, and all
@@ -159,8 +159,11 @@ sub inject_after_first {
   write_text($path, $html);
 }
 
-# Homepage: right under the hero. /lessons: right under its page hero.
-inject_after_first("$ROOT/index.html", qr/<\/header>\n/, $ribbon);
+# Homepage: no ribbon. The site is for everyone, and this weekly idea is
+# specifically for Christian Science Sunday School teachers, so it lives on
+# /lessons and /this-week instead. Passing undef clears any old ribbon.
+inject_after_first("$ROOT/index.html", qr/<\/header>\n/, undef);
+# /lessons: right under its page hero.
 inject_after_first("$ROOT/lessons.html", qr/<\/header>\n/, $ribbon);
 
 # Lesson pages: clear every old banner, then add to the featured lesson.
@@ -317,4 +320,4 @@ $SCRIPT
 HTML
 
 write_text("$ROOT/this-week.html", $page);
-print "this-week.html built for $w->{sunday} ($t->{title}); ribbon on / and /lessons; banner on @{[ scalar(keys %band) + 1 ]} lesson page(s).\n";
+print "this-week.html built for $w->{sunday} ($t->{title}); ribbon on /lessons; banner on @{[ scalar(keys %band) + 1 ]} lesson page(s).\n";
