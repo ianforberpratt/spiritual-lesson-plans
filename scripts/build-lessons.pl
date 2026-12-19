@@ -47,6 +47,7 @@ my $SITE_ORIGIN = "https://www.spirituallessonplans.org";
 my @STATIC_PAGES = (
   { path => "$ROOT/index.html",            url => '/',               changefreq => 'weekly',  priority => '1.0' },
   { path => "$ROOT/lessons.html",          url => '/lessons',        changefreq => 'weekly',  priority => '0.9' },
+  { path => "$ROOT/parents.html",          url => '/parents',        changefreq => 'monthly', priority => '0.9' },
   { path => "$ROOT/for-mentors.html",      url => '/for-mentors',    changefreq => 'monthly', priority => '0.6' },
   { path => "$ROOT/for-you.html",          url => '/for-you',        changefreq => 'monthly', priority => '0.7' },
   { path => "$ROOT/what-we-believe.html",  url => '/what-we-believe',changefreq => 'monthly', priority => '0.6' },
@@ -401,9 +402,9 @@ if (-e $week_script) {
 
 sub nav_html {
   my ($current) = @_;
-  my %labels = (home => 'Home', lessons => 'Lessons', mentors => 'For Mentors', foryou => 'For You', piw => 'Put It to Work', believe => 'What We Believe', about => 'About');
-  my %hrefs  = (home => '/', lessons => '/lessons', mentors => '/for-mentors', foryou => '/for-you', piw => '/put-it-to-work', believe => '/what-we-believe', about => '/about');
-  my @order = qw(home lessons mentors foryou piw believe about);
+  my %labels = (home => 'Home', parents => 'Parents', lessons => 'Lessons', mentors => 'For Mentors', foryou => 'For You', piw => 'Put It to Work', believe => 'What We Believe', about => 'About');
+  my %hrefs  = (home => '/', parents => '/parents', lessons => '/lessons', mentors => '/for-mentors', foryou => '/for-you', piw => '/put-it-to-work', believe => '/what-we-believe', about => '/about');
+  my @order = qw(home parents lessons mentors foryou piw believe about);
   my $links = '';
   for my $key (@order) {
     my $current_attr = ($key eq $current) ? ' aria-current="page"' : '';
@@ -412,7 +413,7 @@ sub nav_html {
   return <<"NAV";
 <nav class="site-nav" aria-label="Main">
   <div class="wrap">
-    <a href="/" class="brand">Spiritual <strong>Lesson Plans</strong></a>
+    <a href="/" class="brand">Unfolding <strong>Good</strong></a>
     <div class="nav-utility">
       <button class="age-switcher" type="button" data-age-switcher hidden>
         <span class="age-switcher-label">Teaching</span>
@@ -440,6 +441,7 @@ sub footer_html {
     <div class="footer-top">
       <p class="footer-note"><strong>A free, open resource.</strong>No account, no cost, no organization behind it.</p>
       <ul class="footer-links">
+        <li><a href="/parents">Parents</a></li>
         <li><a href="/lessons">Lessons</a></li>
         <li><a href="/for-mentors">For Mentors</a></li>
         <li><a href="/for-you">For You</a></li>
@@ -990,6 +992,7 @@ sub write_llms_txt {
   push @lines, "- [Break the Spell]($SITE_ORIGIN/break-the-spell): a phone game for one player or a group, with Ray, a little sun — five moves (each a step of a Christian Science treatment) to break the spell of fear, labels, pulls and \"you're going backward\"; built on \"there is no retrograde step\" and \"progress is a law of God\"; Bible stories and every word explained; includes a one-page printable primer; nothing typed or tapped is saved";
   push @lines, "- [Alongside]($SITE_ORIGIN/put-it-to-work/alongside): a guided interactive practice on mental health with human and spiritual actions side by side (notice, listen, loosen, loop in) — built around the Lazarus story (John 11), done on your own or with a group; draws on wisdom from many traditions and from none, open to anyone; nothing typed is saved";
   push @lines, "- [There Is No Retrograde Step]($SITE_ORIGIN/put-it-to-work/three-degrees): the three degrees of thought (Science and Health 115–116) as a map of your journey, with a short video, the passages on the zigzag and on what does not retrograde, and four real-life cases for teens and adults; nothing typed is saved";
+  push @lines, "- [Parents]($SITE_ORIGIN/parents): Christian Science-inspired parenting resources: five starting points, help with screens, worry, loneliness, grief and hard talks, and a parent-circle guide";
   push @lines, "- [For Mentors]($SITE_ORIGIN/for-mentors): facilitator safety guidelines and how the age-band system works";
   push @lines, "- [What We Believe]($SITE_ORIGIN/what-we-believe): plain-language explainer on Christian Science, including how it differs from the doctrine of original sin";
   push @lines, "- [About]($SITE_ORIGIN/about): what this project is and its licensing";
