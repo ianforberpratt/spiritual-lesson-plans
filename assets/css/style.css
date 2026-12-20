@@ -2022,6 +2022,37 @@ html.js .hero h1 .word {
   to { opacity: 1; transform: none; }
 }
 
+/* Tagline: the second beat after the headline. A short gold rule marks it as
+   the site's signature line; Fraunces at a real reading size, not a caption. */
+.hero-tagline {
+  position: relative;
+  font-family: var(--font-serif);
+  font-size: clamp(1.3rem, 2.5vw, 1.95rem);
+  font-weight: 400;
+  line-height: 1.32;
+  letter-spacing: -0.005em;
+  color: var(--cream);
+  max-width: 30ch;
+  margin: 0 0 1.1em;
+  padding-top: 1.05em;
+  text-shadow: 0 1px 22px rgba(20, 16, 30, 0.6);
+}
+.hero-tagline::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 52px;
+  height: 2px;
+  background: var(--gold);
+  border-radius: 2px;
+}
+html.js .hero-tagline {
+  opacity: 0;
+  animation: gloss-in 1s ease forwards;
+  animation-delay: 2.1s;
+}
+
 .hero-gloss {
   font-family: var(--font-serif);
   font-style: italic;
@@ -2041,6 +2072,7 @@ html.js .hero-gloss {
 @media (prefers-reduced-motion: reduce) {
   html.js .hero h1 .word { opacity: 1; transform: none; animation: none; }
   html.js .hero-gloss { opacity: 1; animation: none; }
+  html.js .hero-tagline { opacity: 1; animation: none; }
 }
 
 @keyframes gloss-in {
@@ -3312,11 +3344,6 @@ section.week-ribbon + section { border-top: 0; }
 @media (prefers-reduced-motion: reduce) { .week-share { transition: none; } .week-share:hover { transform: none; } }
 
 /* ---------- Unfolding Good: homepage tagline + "Three ways in" doors ---------- */
-.hero .hero-inner .hero-tagline {
-  font-family: var(--font-sans);
-  font-size: 0.78rem; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase;
-  color: var(--gold); margin: 0 0 18px; max-width: 46ch;
-}
 .doors-grid { display: grid; gap: clamp(16px, 2vw, 24px); grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
 .door {
   position: relative; display: flex; flex-direction: column; gap: 10px;
@@ -3335,6 +3362,3 @@ section.week-ribbon + section { border-top: 0; }
 }
 .door-go { margin-top: auto; padding-top: 8px; font-weight: 600; color: var(--gold-text); }
 @media (prefers-reduced-motion: reduce) { .door { transition: none; } .door:hover { transform: none; } }
-@media (max-width: 700px) {
-  .hero .hero-inner .hero-tagline { font-size: 0.66rem; letter-spacing: 0.14em; padding-right: 56px; margin-bottom: 14px; }
-}
