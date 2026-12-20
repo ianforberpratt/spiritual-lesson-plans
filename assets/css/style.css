@@ -3362,3 +3362,19 @@ section.week-ribbon + section { border-top: 0; }
 }
 .door-go { margin-top: auto; padding-top: 8px; font-weight: 600; color: var(--gold-text); }
 @media (prefers-reduced-motion: reduce) { .door { transition: none; } .door:hover { transform: none; } }
+
+/* ---------- The Bridge In: homepage band linking the page and the course ---------- */
+.bridge-band { padding: clamp(8px, 2vw, 24px) 0 var(--section); }
+.bridge-band-card {
+  display: grid; gap: clamp(20px, 3vw, 40px); align-items: center;
+  grid-template-columns: minmax(0, 1fr) auto;
+  background: var(--cream); border: 1px solid var(--rule); border-radius: var(--radius);
+  padding: clamp(24px, 4vw, 48px);
+}
+.bridge-band-card h2 { margin: 0 0 0.4em; max-width: 24ch; }
+.bridge-band-card p:last-child { margin-bottom: 0; max-width: 60ch; }
+.bridge-band-ctas { display: flex; flex-wrap: wrap; gap: 12px; }
+@media (max-width: 760px) {
+  .bridge-band-card { grid-template-columns: 1fr; }
+  .bridge-band-ctas .btn { flex: 1 1 100%; justify-content: center; }
+}

@@ -114,6 +114,8 @@ The mentor page, rebuilt as a bridge you cross plank by plank. Pick where you're
 
 It also has a short welcome video, questions mentors actually ask, and a glossary. Parents can use it too. It's the "how to be present" companion to the Parents page.
 
+The page is the free read. Its companion is **The Bridge In course** (https://the-bridge-in.vercel.app, separate app, free, email sign-in to save progress): seven short modules with Kiran, a sunbeam guide, with games, quizzes and a script builder. Modules 1–6 match the six planks and module 7 pulls it together into the teacher's class. The homepage has a band that points to both, and the For Mentors page has a "Take The Bridge In course" panel.
+
 ### This Week
 Each week, one lesson paired with that week's Bible Lesson subject for Sunday School teachers, with a share button.
 
