@@ -29,7 +29,7 @@ binmode(STDERR, ':encoding(UTF-8)');
 my $ROOT = abs_path(dirname(__FILE__) . '/..');
 my $MANIFEST = "$ROOT/assets/data/lessons-manifest.json";
 my $PAGE = "$ROOT/lessons.html";
-my $SITE_ORIGIN = "https://www.spirituallessonplans.org";
+my $SITE_ORIGIN = "https://www.unfoldinggood.org";
 
 my %BAND_ACCENT = (
   '5-8'    => 'gold',

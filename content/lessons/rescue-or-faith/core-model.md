@@ -164,7 +164,7 @@ Closing strip: "The paradox is real: they may truly need your hands — a ride, 
 
 ## Visual reference
 
-The three boards live in the Claude Design canvas "Rescue or Faith Flow" (private link: https://claude.ai/artifact/AVNzqLYaJD7K2KhtuS24dN) — 1080×1350 each: 1 · The Wholeness Test, 2 · The Yes/No Flow, 3 · Played Out. Palette: cream #FBF5EA, ink #362F4B, gold #E8A94C / #935F1A, sage #8CA37E / #3F5236, sky #A9C9D9; Fraunces + Inter. Every board carries "spirituallessonplans.org" and the CC BY-SA 4.0 line.
+The three boards live in the Claude Design canvas "Rescue or Faith Flow" (private link: https://claude.ai/artifact/AVNzqLYaJD7K2KhtuS24dN) — 1080×1350 each: 1 · The Wholeness Test, 2 · The Yes/No Flow, 3 · Played Out. Palette: cream #FBF5EA, ink #362F4B, gold #E8A94C / #935F1A, sage #8CA37E / #3F5236, sky #A9C9D9; Fraunces + Inter. Every board carries "unfoldinggood.org" and the CC BY-SA 4.0 line.
 
 ## Build notes (added at build, 2026-10-12)
 

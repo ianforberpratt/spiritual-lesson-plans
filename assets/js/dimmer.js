@@ -360,7 +360,7 @@
   /* ---------------------------- Keep it / pass it on ---------------------------- */
   // Everything below is made on this device. Images are drawn on a canvas and never uploaded. Email and
   // sharing only open the visitor's own apps (mailto:, the phone's share sheet, or a plain outbound link).
-  var SITE_URL = 'https://www.spirituallessonplans.org/dimmer';
+  var SITE_URL = 'https://www.unfoldinggood.org/dimmer';
   var SERIF = '"Fraunces", Georgia, serif';
   var SANS = '"Inter", Arial, sans-serif';
   var GIFT_LINES = [
@@ -454,7 +454,7 @@
       if (!dry) { ctx.fillStyle = '#6B6579'; ctx.textAlign = 'center'; ctx.fillText('A mirror, not a diagnosis.', W / 2, y); ctx.textAlign = 'left'; }
       y += 60;
       ctx.font = '600 28px ' + SANS;
-      if (!dry) { ctx.fillStyle = '#935F1A'; ctx.textAlign = 'center'; ctx.fillText('Make your own: spirituallessonplans.org/dimmer', W / 2, y); ctx.textAlign = 'left'; }
+      if (!dry) { ctx.fillStyle = '#935F1A'; ctx.textAlign = 'center'; ctx.fillText('Make your own: unfoldinggood.org/dimmer', W / 2, y); ctx.textAlign = 'left'; }
       y += 50;
       ctx.font = '400 22px ' + SANS;
       wrapLines(ctx, OFFRAMP, MAXW).forEach(function (l) {
@@ -500,7 +500,7 @@
     ctx.font = '400 30px ' + SANS; ctx.fillStyle = 'rgba(251,245,234,0.85)';
     ctx.fillText('Free. Nothing you type is saved.', W / 2, 1180);
     ctx.font = '700 40px ' + SANS; ctx.fillStyle = '#E8A94C';
-    ctx.fillText('spirituallessonplans.org/dimmer', W / 2, 1240);
+    ctx.fillText('unfoldinggood.org/dimmer', W / 2, 1240);
     ctx.font = '400 22px ' + SANS; ctx.fillStyle = 'rgba(251,245,234,0.62)';
     ctx.fillText('If this feels like more than numb, call or text 988 (US).', W / 2, 1296);
   }
@@ -538,7 +538,7 @@
     ctx.font = '400 28px ' + SANS; ctx.fillStyle = 'rgba(251,245,234,0.6)'; y += 8;
     ctx.fillText(hd.ref, W / 2, y + 10);
     ctx.font = '600 28px ' + SANS; ctx.fillStyle = 'rgba(232,169,76,0.85)';
-    ctx.fillText('Dimmer  \u00B7  spirituallessonplans.org/dimmer', W / 2, H - 150);
+    ctx.fillText('Dimmer  \u00B7  unfoldinggood.org/dimmer', W / 2, H - 150);
     return cv;
   }
 

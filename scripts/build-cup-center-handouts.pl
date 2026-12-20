@@ -117,7 +117,7 @@ svg .serif{ font-family:"Fraunces",Georgia,serif; }
 CSS
 
 sub footer_html {
-  return qq{<div class="pfoot"><span>Spiritual Lesson Plans &middot; spirituallessonplans.org</span><span>Free to use, adapt, and share &middot; CC BY-SA 4.0</span></div>};
+  return qq{<div class="pfoot"><span>Unfolding Good &middot; unfoldinggood.org</span><span>Free to use, adapt, and share &middot; CC BY-SA 4.0</span></div>};
 }
 
 # shell(title, back_url, pages_html (already wrapped in <div class="page">), extra_css)
@@ -130,7 +130,7 @@ sub shell {
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>@{[ esc($title) ]} &mdash; Spiritual Lesson Plans</title>
+<title>@{[ esc($title) ]} &mdash; Unfolding Good</title>
 <meta name="robots" content="noindex, follow">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><circle cx=%2250%22 cy=%2250%22 r=%2245%22 fill=%22%23E8A94C%22/></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">

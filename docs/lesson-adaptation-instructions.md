@@ -1,4 +1,4 @@
-# Spiritual Lesson Plans — Lesson Adaptation Instructions
+# Unfolding Good — Lesson Adaptation Instructions
 
 *For the Claude.ai Project where Ian drafts a lesson idea and asks Claude to adapt it into the
 site's five age bands, plus a downloadable resource. Written 2026-08-20, current as of the site's
@@ -257,7 +257,7 @@ Content fields needed:
 - Brand: cream background (`#FBF5EA`), ink text (`#362F4B`), gold accent (`#E8A94C` /
   `#935F1A` for text-safe gold), sage (`#8CA37E` / `#3F5236` text-safe), sky (`#A9C9D9`).
   Fraunces (serif) for headings/quotes, Inter (sans) for body and labels.
-  Every handout carries the standard footer: `Spiritual Lesson Plans · spirituallessonplans.org`
+  Every handout carries the standard footer: `Unfolding Good · unfoldinggood.org`
   and `Free to use, adapt, and share · CC BY-SA 4.0`.
 - One handout = one printable idea. Resist cramming the whole lesson onto it — it's a takeaway,
   not lesson notes.

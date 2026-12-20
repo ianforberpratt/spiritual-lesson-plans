@@ -287,7 +287,7 @@ sub plain_text {
       push @l, $line;
     }
   }
-  push @l, '', 'EITHER WAY: ' . $d->{either}, '', $d->{pull}, '', 'spirituallessonplans.org · a free, open resource';
+  push @l, '', 'EITHER WAY: ' . $d->{either}, '', $d->{pull}, '', 'unfoldinggood.org · a free, open resource';
   return join("\n", @l);
 }
 
@@ -309,7 +309,7 @@ for my $band (sort keys %BANDS) {
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>@{[ esc($d->{title}) ]} ($d->{label} — full) — Spiritual Lesson Plans</title>
+<title>@{[ esc($d->{title}) ]} ($d->{label} — full) — Unfolding Good</title>
 <meta name="robots" content="noindex, follow">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><circle cx=%2250%22 cy=%2250%22 r=%2245%22 fill=%22%23E8A94C%22/></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -334,7 +334,7 @@ $CSS</style>
       <p class="frame">@{[ esc($d->{frame}) ]}</p>
 $body      <div class="either"><b>EITHER WAY</b>@{[ esc($d->{either}) ]}</div>
       <p class="pull">@{[ esc($d->{pull}) ]}</p>
-      <p class="foot">spirituallessonplans.org &middot; Free to use, adapt, and share &middot; CC BY-SA 4.0</p>
+      <p class="foot">unfoldinggood.org &middot; Free to use, adapt, and share &middot; CC BY-SA 4.0</p>
   </div>
 </div>
 <script>

@@ -4,6 +4,28 @@
   "trailingSlash": false,
   "redirects": [
     {
+      "source": "/:path*",
+      "has": [
+        {
+          "type": "host",
+          "value": "spirituallessonplans.org"
+        }
+      ],
+      "destination": "https://www.unfoldinggood.org/:path*",
+      "permanent": true
+    },
+    {
+      "source": "/:path*",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.spirituallessonplans.org"
+        }
+      ],
+      "destination": "https://www.unfoldinggood.org/:path*",
+      "permanent": true
+    },
+    {
       "source": "/three-degrees",
       "destination": "/put-it-to-work/three-degrees",
       "permanent": true

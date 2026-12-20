@@ -1,4 +1,4 @@
-// Spiritual Lesson Plans — shared behavior
+// Unfolding Good — shared behavior
 //
 // Everything here is progressive enhancement: the site is fully readable and
 // navigable with JavaScript disabled. Each feature is initialised in its own
@@ -307,7 +307,7 @@
       if (from) lines.push("From: " + from);
       lines.push("Page: " + window.location.href);
       return "mailto:ianforberpratt@gmail.com"
-        + "?subject=" + encodeURIComponent("Spiritual Lesson Plans feedback: " + kind)
+        + "?subject=" + encodeURIComponent("Unfolding Good feedback: " + kind)
         + "&body=" + encodeURIComponent(lines.join("\n"));
     }
 

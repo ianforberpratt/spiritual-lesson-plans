@@ -1,4 +1,4 @@
-// Spiritual Lesson Plans — "The Bridge In" (For Mentors)
+// Unfolding Good — "The Bridge In" (For Mentors)
 //
 // Progressive enhancement, matching the rest of the site: the page is fully
 // readable and every plank reachable with JavaScript disabled. This file only

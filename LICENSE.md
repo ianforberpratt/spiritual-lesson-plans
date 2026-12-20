@@ -16,8 +16,8 @@ You are free to:
 
 Under the following terms:
 
-- **Attribution** — You must give appropriate credit to Spiritual Lesson Plans
-  (spirituallessonplans.org), provide a link to the license, and indicate if changes were made.
+- **Attribution** — You must give appropriate credit to Unfolding Good
+  (unfoldinggood.org), provide a link to the license, and indicate if changes were made.
 - **ShareAlike** — If you remix, transform, or build upon the material, you must distribute
   your contributions under the same license as the original.
 

@@ -94,7 +94,7 @@ module.exports = async (req, res) => {
       method: "POST",
       headers: { Authorization: `Bearer ${apiKey}`, "Content-Type": "application/json" },
       body: JSON.stringify({
-        from: `Spiritual Lesson Plans <${notifyFrom}>`,
+        from: `Unfolding Good <${notifyFrom}>`,
         to: [notifyTo],
         reply_to: email,
         subject: `Workshop interest: ${name}`,

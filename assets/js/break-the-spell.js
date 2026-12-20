@@ -843,7 +843,7 @@
       render({ focus: 'af' });
     },
     card: function () { enterScreen('card'); },
-    share: function () { try { navigator.share({ title: 'Break the Spell, with Ray', url: 'https://www.spirituallessonplans.org/break-the-spell' }); } catch (e) { /* ignore */ } },
+    share: function () { try { navigator.share({ title: 'Break the Spell, with Ray', url: 'https://www.unfoldinggood.org/break-the-spell' }); } catch (e) { /* ignore */ } },
     restart: function () { S = fresh(); lightEl.textContent = '0'; enterScreen('welcome'); }
   };
   function testify(honor) {

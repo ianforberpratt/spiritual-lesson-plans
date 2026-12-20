@@ -1,4 +1,4 @@
-// Spiritual Lesson Plans — /lessons "by age" / "by what's going on" lens switcher
+// Unfolding Good — /lessons "by age" / "by what's going on" lens switcher
 //
 // Progressive enhancement only. Without this script, both panels are
 // statically visible and stacked (see the html.js gate in style.css) — every

@@ -73,10 +73,10 @@ module.exports = async (req, res) => {
         "Content-Type": "application/json",
       },
       body: JSON.stringify({
-        from: `Spiritual Lesson Plans <${notifyFrom}>`,
+        from: `Unfolding Good <${notifyFrom}>`,
         to: [notifyTo],
         reply_to: from || undefined,
-        subject: `Spiritual Lesson Plans feedback: ${kind}`,
+        subject: `Unfolding Good feedback: ${kind}`,
         text: bodyLines.join("\n"),
       }),
     });

@@ -45,4 +45,4 @@ Allow: /
 User-agent: Google-Extended
 Allow: /
 
-Sitemap: https://www.spirituallessonplans.org/sitemap.xml
+Sitemap: https://www.unfoldinggood.org/sitemap.xml

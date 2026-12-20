@@ -37,7 +37,7 @@ my $ROOT = abs_path(dirname(__FILE__) . '/..');
 my $CONTENT_DIR = "$ROOT/content/lessons";
 my $LESSONS_OUT = "$ROOT/lessons";
 my $DATA_OUT    = "$ROOT/assets/data";
-my $SITE_ORIGIN = "https://www.spirituallessonplans.org";
+my $SITE_ORIGIN = "https://www.unfoldinggood.org";
 
 # Static top-level pages not produced by this script — hand-authored, but
 # their lastmod is still pulled from real git history rather than typed in.
@@ -513,19 +513,19 @@ sub head_common {
 <meta name="msvalidate.01" content="986E29A0E95491E5807A1C79248D0406" />
 <link rel="canonical" href="$a{canonical}">
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="Spiritual Lesson Plans">
+<meta property="og:site_name" content="Unfolding Good">
 <meta property="og:url" content="$a{canonical}">
 <meta property="og:title" content="$a{title}">
 <meta property="og:description" content="$a{description}">
-<meta property="og:image" content="$SITE_ORIGIN/assets/img/og-image.png">
+<meta property="og:image" content="$SITE_ORIGIN/assets/img/og-image.png?v=3">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Spiritual Lesson Plans">
+<meta property="og:image:alt" content="Unfolding Good">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="$a{title}">
 <meta name="twitter:description" content="$a{description}">
-<meta name="twitter:image" content="$SITE_ORIGIN/assets/img/og-image.png">
-<meta name="twitter:image:alt" content="Spiritual Lesson Plans">
+<meta name="twitter:image" content="$SITE_ORIGIN/assets/img/og-image.png?v=3">
+<meta name="twitter:image:alt" content="Unfolding Good">
 <meta name="theme-color" content="#FFFFFF">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><circle cx=%2250%22 cy=%2250%22 r=%2245%22 fill=%22%23E8A94C%22/></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -543,7 +543,7 @@ sub render_lesson_page {
   my $m = $b->{meta};
   my $s = $b->{sections};
 
-  my $title_tag = "$m->{title} \x{2014} Spiritual Lesson Plans";
+  my $title_tag = "$m->{title} \x{2014} Unfolding Good";
   my $desc = inline_strip($m->{hook} // '');
   my $canonical = "$SITE_ORIGIN/lessons/$band/$topic";
   my $band_label = $BAND_LABEL{$band};
@@ -741,7 +741,7 @@ sub preferred_band_meta {
 sub render_topic_landing {
   my ($topic, $bands) = @_;
   my $m0 = preferred_band_meta($bands);
-  my $title_tag = "$m0->{title} \x{2014} Spiritual Lesson Plans";
+  my $title_tag = "$m0->{title} \x{2014} Unfolding Good";
   my $desc = inline_strip($m0->{hook} // '');
   my $canonical = "$SITE_ORIGIN/lessons/$topic";
 
@@ -836,7 +836,7 @@ sub build_lesson_schema {
   "inLanguage": "en",
   "isAccessibleForFree": true,
   "license": "https://creativecommons.org/licenses/by-sa/4.0/",
-  "provider": { "\@type": "EducationalOrganization", "name": "Spiritual Lesson Plans", "url": "$SITE_ORIGIN/" }
+  "provider": { "\@type": "EducationalOrganization", "name": "Unfolding Good", "url": "$SITE_ORIGIN/" }
 }
 </script>
 <script type="application/ld+json">
@@ -964,7 +964,7 @@ sub write_sitemap {
 sub write_llms_txt {
   my ($topics) = @_;
   my @lines;
-  push @lines, '# Spiritual Lesson Plans';
+  push @lines, '# Unfolding Good';
   push @lines, '';
   push @lines, '> Free, Creative Commons (CC BY-SA 4.0) Sunday school and youth-group lesson plans rooted in';
   push @lines, '> Christian Science and the Bible, explicitly open to every faith background. Each lesson is';

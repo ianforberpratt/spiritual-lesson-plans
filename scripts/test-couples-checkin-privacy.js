@@ -73,7 +73,7 @@ const B_TICKS = { r1: -1, r2: 0, r3: 0, r4: 0, r5: 0, r6: -1, r7: -2, r8: -1, r9
   sectionWhy.every(Boolean) && sectionWhy.length === 5 ? ok('every one of the 5 question sections has its own pop-up') : fail('sections without pop-up: ' + JSON.stringify(sectionWhy));
 
   const headerTxt = (await page.innerText('.top')).trim();
-  (headerTxt === 'Things you can use' && !/Spiritual Lesson Plans/i.test(headerTxt)) ? ok('header says "Things you can use" (no site name)') : fail('header was: ' + headerTxt);
+  (headerTxt === 'Things you can use' && !/Unfolding Good/i.test(headerTxt)) ? ok('header says "Things you can use" (no site name)') : fail('header was: ' + headerTxt);
 
   // names flow through
   await page.fill('#nameA', NAME_A);

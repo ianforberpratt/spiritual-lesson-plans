@@ -1,4 +1,4 @@
-// Spiritual Lesson Plans — homepage mood picker ("How's your group doing today?")
+// Unfolding Good — homepage mood picker ("How's your group doing today?")
 //
 // One tap, not a form: pick a feeling, get a lesson. Progressive enhancement —
 // the whole section stays hidden in raw HTML and is only revealed once JS is

@@ -42,7 +42,7 @@ if grep -n -E '<script[^>]*src=' put-it-to-work/alongside.html; then
   bad "put-it-to-work/alongside.html loads a script file (it must be inline-only)"
 fi
 hosts=$(grep -o -h -E 'https?://[A-Za-z0-9.-]+' put-it-to-work.html assets/js/put-it-to-work.js assets/css/put-it-to-work.css put-it-to-work/alongside.html | sort -u \
-  | grep -v -E '^https?://(fonts\.googleapis\.com|fonts\.gstatic\.com|www\.spirituallessonplans\.org|www\.w3\.org|schema\.org|creativecommons\.org)$')
+  | grep -v -E '^https?://(fonts\.googleapis\.com|fonts\.gstatic\.com|www\.unfoldinggood\.org|www\.w3\.org|schema\.org|creativecommons\.org)$')
 [ -z "$hosts" ] || bad "unexpected external hosts: $hosts"
 
 # 5. Typed fields never get their value sent anywhere: only state assignment and clipboard.

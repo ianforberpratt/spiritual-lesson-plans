@@ -12,7 +12,7 @@ for f in $FILES; do
   if grep -n -E '(^|[^.A-Za-z_])(alert|confirm|prompt)\(' "$f"; then bad "$f uses a browser dialog"; fi
 done
 if grep -n -E '<script[^>]*src=' break-the-spell.html | grep -v -E 'src="/assets/js/break-the-spell\.js"'; then bad "break-the-spell.html loads a script other than break-the-spell.js"; fi
-if grep -n -E 'src="https?://|href="https?://' break-the-spell.html | grep -v -E 'fonts\.(googleapis|gstatic)\.com|creativecommons\.org|spirituallessonplans\.org'; then bad "break-the-spell.html references an unexpected third-party host"; fi
-if grep -n -o -E "https?://[^'\" )]+" assets/js/break-the-spell.js | grep -v -E 'https://www\.spirituallessonplans\.org/break-the-spell'; then bad "break-the-spell.js references an unexpected URL"; fi
+if grep -n -E 'src="https?://|href="https?://' break-the-spell.html | grep -v -E 'fonts\.(googleapis|gstatic)\.com|creativecommons\.org|unfoldinggood\.org'; then bad "break-the-spell.html references an unexpected third-party host"; fi
+if grep -n -o -E "https?://[^'\" )]+" assets/js/break-the-spell.js | grep -v -E 'https://www\.unfoldinggood\.org/break-the-spell'; then bad "break-the-spell.js references an unexpected URL"; fi
 [ "$fail" -eq 0 ] && echo "OK: break-the-spell privacy code check passed"
 exit $fail

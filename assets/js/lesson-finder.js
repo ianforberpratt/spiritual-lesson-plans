@@ -1,4 +1,4 @@
-// Spiritual Lesson Plans — homepage lesson finder ("Tell us what's going on")
+// Unfolding Good — homepage lesson finder ("Tell us what's going on")
 //
 // Built from claude/feature-spec-topic-browse-quick-suggest.md, Feature 2.
 // Two taps (who's it for, what's going on) and up to three lessons that fit.

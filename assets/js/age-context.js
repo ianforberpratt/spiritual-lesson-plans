@@ -1,4 +1,4 @@
-// Spiritual Lesson Plans — site-wide age-band context
+// Unfolding Good — site-wide age-band context
 //
 // Progressive enhancement only. Every page this touches already works
 // without JavaScript: band sections on /lessons are all statically visible

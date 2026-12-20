@@ -183,7 +183,7 @@ sub plain_text_handout {
     push @lines, '', ($is_full ? 'Reflection' : 'Three Questions');
     for my $i (0 .. $#$q) { push @lines, ($i+1) . ". $q->[$i]"; }
   }
-  push @lines, '', 'spirituallessonplans.org' . "\x{b7}" . ' a free, open resource';
+  push @lines, '', 'unfoldinggood.org' . "\x{b7}" . ' a free, open resource';
   return join("\n", @lines);
 }
 
@@ -212,7 +212,7 @@ sub card_inner {
     $out .= qq{      <h2>@{[ $is_full ? 'Reflection' : 'Three Questions' ]}</h2>\n};
     $out .= questions_html($q);
   }
-  $out .= qq{      <p class="foot">spirituallessonplans.org &middot; a free, open resource</p>\n};
+  $out .= qq{      <p class="foot">unfoldinggood.org &middot; a free, open resource</p>\n};
   return $out;
 }
 
@@ -279,7 +279,7 @@ for my $job (@jobs) {
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>@{[ esc($title_txt) ]} ($title_suffix) \x{2014} Spiritual Lesson Plans</title>
+<title>@{[ esc($title_txt) ]} ($title_suffix) \x{2014} Unfolding Good</title>
 <meta name="robots" content="noindex, follow">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><circle cx=%2250%22 cy=%2250%22 r=%2245%22 fill=%22%23E8A94C%22/></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">

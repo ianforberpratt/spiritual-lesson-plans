@@ -141,7 +141,7 @@ const OFF = 'If this feels like more than numb, please talk to someone. In the U
     await page.waitForSelector('.dm-card');
     const mailSelf = decodeURIComponent(await page.getAttribute('#dm-email-self', 'href'));
     if (!mailSelf.startsWith('mailto:?subject=My Dimmer Settings')) fail('email-to-self link is not a mailto');
-    for (const need of ['YOUR DIMMER SETTINGS', 'The feed fills the quiet', 'spirituallessonplans.org/dimmer', '988', 'A mirror, not a diagnosis.']) if (!mailSelf.includes(need)) fail('email body missing: ' + need);
+    for (const need of ['YOUR DIMMER SETTINGS', 'The feed fills the quiet', 'unfoldinggood.org/dimmer', '988', 'A mirror, not a diagnosis.']) if (!mailSelf.includes(need)) fail('email body missing: ' + need);
     await page.fill('#dm-own-text', CANARY + ' mine');
     if (!decodeURIComponent(await page.getAttribute('#dm-email-self', 'href')).includes(CANARY)) fail('email body did not pick up own line');
     // save my card as image
@@ -157,13 +157,13 @@ const OFF = 'If this feels like more than numb, please talk to someone. In the U
     const wa0 = decodeURIComponent(await page.getAttribute('#dm-wa', 'href'));
     if (!wa0.startsWith('https://wa.me/?text=')) fail('WhatsApp link wrong');
     if (wa0.includes('I fill the quiet with a screen')) fail('answers leaked into the gift message without opt-in');
-    if (!wa0.includes('spirituallessonplans.org/dimmer')) fail('gift message missing link');
+    if (!wa0.includes('unfoldinggood.org/dimmer')) fail('gift message missing link');
     await page.check('#dm-gift-incl');
     if (!decodeURIComponent(await page.getAttribute('#dm-wa', 'href')).includes('I fill the quiet with a screen')) fail('opt-in did not add how I go dim');
     await page.uncheck('#dm-gift-incl');
     await page.fill('#dm-gift-own', 'Worth three minutes. ' + CANARY);
     if (!decodeURIComponent(await page.getAttribute('#dm-wa', 'href')).includes('Worth three minutes')) fail('own gift line not used');
-    if (!(await page.getAttribute('#dm-fb', 'href')).includes(encodeURIComponent('https://www.spirituallessonplans.org/dimmer'))) fail('Facebook link wrong');
+    if (!(await page.getAttribute('#dm-fb', 'href')).includes(encodeURIComponent('https://www.unfoldinggood.org/dimmer'))) fail('Facebook link wrong');
     if (!decodeURIComponent(await page.getAttribute('#dm-email-friend', 'href')).startsWith('mailto:?subject=Thought of you')) fail('email-a-friend link wrong');
     const [dl2] = await Promise.all([page.waitForEvent('download'), page.click('button:text-is("Save image")')]);
     if (!/\.png$/.test(dl2.suggestedFilename())) fail('gift card download is not a png');
