@@ -1,6 +1,6 @@
 # Unfolding Good: Site Overview
 
-*Christian Science–inspired parenting and teaching resources for today's families.*
+*Raising and mentoring young people from what's already true: each one is whole, loved, and unfolding.*
 
 **Address:** unfoldinggood.org (formerly spirituallessonplans.org, and every old link still works)
 **Status:** Built and previewed on the development branch. It goes live once www.unfoldinggood.org is connected in Vercel and Wix.

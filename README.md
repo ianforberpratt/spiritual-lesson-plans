@@ -1,6 +1,6 @@
 # Unfolding Good (formerly Spiritual Lesson Plans)
 
-*Christian Science–inspired parenting and teaching resources for today's families.* Served at [unfoldinggood.org](https://www.unfoldinggood.org); every
+*Raising and mentoring young people from what's already true: each one is whole, loved, and unfolding.* Served at [unfoldinggood.org](https://www.unfoldinggood.org); every
 spirituallessonplans.org URL 301-redirects to the same path there (host redirects at the top of
 `vercel.json`; keep that domain registered and attached to the Vercel project). A free, open resource
 of interactive spiritual lesson plans for anyone mentoring young people, rooted in Christian Science
