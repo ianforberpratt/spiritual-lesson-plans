@@ -4,6 +4,28 @@
   "trailingSlash": false,
   "redirects": [
     {
+      "source": "/",
+      "has": [
+        {
+          "type": "host",
+          "value": "spirituallessonplans.org"
+        }
+      ],
+      "destination": "https://www.unfoldinggood.org/",
+      "permanent": true
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.spirituallessonplans.org"
+        }
+      ],
+      "destination": "https://www.unfoldinggood.org/",
+      "permanent": true
+    },
+    {
       "source": "/:path*",
       "has": [
         {
