@@ -234,3 +234,21 @@
 .pp-feature-text { color: var(--on-dark); max-width: 70ch; }
 .pp-feature-go { font-weight: 600; color: #F3C27A; margin-top: 4px; }
 @media (prefers-reduced-motion: reduce) { .pp-feature { transition: none; } .pp-feature:hover { transform: none; } }
+
+/* Screens: "Both, always" + why-it-works notes */
+.sc-both-grid { display: grid; gap: clamp(16px, 2vw, 24px); grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); }
+.sc-both-col { padding: clamp(22px, 3vw, 32px); border-radius: 14px; background: var(--cream); }
+.sc-both-col li { margin-bottom: 10px; }
+.sc-both-col:first-child { background: var(--ink); color: var(--cream); }
+.sc-both-col:first-child li { color: var(--on-dark); }
+.sc-both-col:first-child .sc-truth-label { color: var(--gold); }
+.sc-bypass { margin-top: clamp(28px, 4vw, 44px); }
+.sc-bypass > p:not(.eyebrow) { max-width: 72ch; }
+.sc-bypass-grid { display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); margin-top: 16px; }
+.sc-bypass-grid > div { border: 1px solid var(--rule); border-radius: 14px; padding: 20px; background: var(--paper); }
+.sc-bypass-grid p { margin: 0 0 10px; }
+.sc-bypass-no, .sc-bypass-yes { font: 600 .68rem/1.3 var(--font-sans) !important; letter-spacing: .16em; text-transform: uppercase; margin: 0 0 4px !important; }
+.sc-bypass-no { color: var(--ink-faint); }
+.sc-bypass-yes { color: var(--sage-text); margin-top: 6px !important; }
+.sc-why { margin-top: 16px; padding: 12px 16px; border-radius: 10px; background: rgba(140,163,126,.12); color: var(--ink); font-size: .95rem; max-width: 75ch; }
+.sc-pause-section .sc-why { margin-top: 8px; }
