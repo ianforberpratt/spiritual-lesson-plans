@@ -45,7 +45,7 @@ Adults carry this one in marriages, in parenting, in caring for an aging parent,
 
 ### Beat 1 (~8 min) — Who comes to mind
 
-Ask the room to bring one person to mind, silently: someone they love, who is struggling, and whom they feel the pull to step in for. A spouse or partner, a child, an adult sibling, an aging parent, a friend, a coworker. Then, still privately: *What does it feel like in my body when I think of them? What is the voice saying?* Offer a few as possibilities, not answers: *It's all on me. If I let go, they fall. I'm the only one who sees it. I'm exhausted and I feel guilty for being exhausted. If I help, I'll finally feel at peace.*
+Ask the room to bring one person to mind, silently: someone they love, who is struggling, and whom they feel the pull to step in for. A spouse or partner, a child, an adult sibling, an aging parent, a friend, a coworker. Then, still privately: *What do I feel when I think of them? What is the voice saying?* Offer a few as possibilities, not answers: *It's all on me. If I let go, they fall. I'm the only one who sees it. I'm exhausted and I feel guilty for being exhausted. If I help, I'll finally feel at peace.*
 
 Invite a few volunteers to name just the category and, if they like, one word for the feeling. No details required. Then say: "That is the savior thought: *whether they make it depends on me.* It looks like love. Often it is love. But it's carrying a second thing along with the love."
 

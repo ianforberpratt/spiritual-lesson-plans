@@ -23,7 +23,7 @@ By adulthood, most people aren't short on reflective capacity — if anything, t
 
 - Everyone present carries at least one decision — or a pattern of decisions — they still think about. Some may be recent; some may be decades old and still live.
 - Participants aren't expected to disclose the specific regret, and some regrets in the room may involve other people (an ex-spouse, a estranged adult child, a former colleague) in ways that make even vague disclosure feel risky. Full privacy is a legitimate choice, not an evasion.
-- Some in the room may be sitting with regret that's tangled up with grief, addiction recovery, or a loss that can't be undone. This lesson can be genuinely useful for that, but it isn't grief counseling or a substitute for it.
+- Some in the room may be sitting with regret that's tangled up with grief, recovery from a hard habit, or a loss that can't be undone. This lesson can be genuinely useful for that, but it isn't grief counseling or a substitute for it.
 
 ## Learning goals
 1. Participants distinguish between honest acknowledgment of a decision and being permanently sentenced to relive it, even decades later.
@@ -64,4 +64,4 @@ Closing statement: "You are not what you regret. You're allowed to learn from it
 - Optional keepsake: ["Six Stepping Stones"](/assets/materials/is-regret-a-fair-teacher/six-stepping-stones.html)
 
 ## If it's not going well
-Regret at this age can be entangled with clinical depression, complicated grief, or addiction in ways a single session isn't equipped to resolve. If a participant expresses that they don't deserve forgiveness, that a relationship or life is permanently ruined beyond any possibility of repair, or anything suggesting hopelessness about themselves or their future, treat it seriously — decelerate significantly, and follow the site's mentor safety guidelines (For Mentors page), which include guidance on when to point someone toward professional counseling alongside spiritual support.
+Regret at this age can be entangled with a deep, lasting heaviness, grief that won't lift, or a hard habit in ways a single session isn't equipped to resolve. If a participant expresses that they don't deserve forgiveness, that a relationship or life is permanently ruined beyond any possibility of repair, or anything suggesting hopelessness about themselves or their future, treat it seriously — decelerate significantly, and follow the site's mentor safety guidelines (For Mentors page), which include guidance on when to point someone toward professional counseling alongside spiritual support.

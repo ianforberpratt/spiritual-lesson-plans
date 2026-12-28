@@ -995,7 +995,7 @@ sub write_llms_txt {
   push @lines, "- [There Is No Retrograde Step]($SITE_ORIGIN/put-it-to-work/three-degrees): the three degrees of thought (Science and Health 115–116) as a map of your journey, with a short video, the passages on the zigzag and on what does not retrograde, and four real-life cases for teens and adults; nothing typed is saved";
   push @lines, "- [Parents]($SITE_ORIGIN/parents): Christian Science-inspired parenting resources: five starting points, help with screens, worry, loneliness, grief and hard talks, and a parent-circle guide";
   push @lines, "- [Screens & anxiety toolkit]($SITE_ORIGIN/parents/screens): tools and scripts for parents to help young people spot app design hooks, break the scroll-and-anxiety loop, do a 7-day algorithm reset, and build a family tech plan together";
-  push @lines, "- [For Mentors]($SITE_ORIGIN/for-mentors): facilitator safety guidelines and how the age-band system works";
+  push @lines, "- [For Mentors]($SITE_ORIGIN/for-mentors): facilitator safety guidelines and how the age-band system works; also The Bridge In, a free six-plank read on being present in the room, with a link to the companion course at https://the-bridge-in.vercel.app";
   push @lines, "- [What We Believe]($SITE_ORIGIN/what-we-believe): plain-language explainer on Christian Science, including how it differs from the doctrine of original sin";
   push @lines, "- [About]($SITE_ORIGIN/about): what this project is and its licensing";
   write_file("$ROOT/llms.txt", join("\n", @lines) . "\n");

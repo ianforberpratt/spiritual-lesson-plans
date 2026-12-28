@@ -71,7 +71,7 @@ Discuss:
 Read the p. 84:3 passage aloud. Let the room sit with it for a moment before discussing.
 
 Discuss:
-1. Be honest — does language like "sufficiently advanced" make you feel like you're behind, or not there yet? What does that feeling do in your body?
+1. Be honest — does language like "sufficiently advanced" make you feel like you're behind, or not there yet? What does that feeling do to you?
 2. Where do you think that feeling comes from — the text itself, or something you brought into the room with you?
 
 ### Beat 3 (~12–15 min) — The comfort, and the reframe

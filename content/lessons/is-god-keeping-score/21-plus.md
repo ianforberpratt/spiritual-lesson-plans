@@ -33,7 +33,7 @@ If that's true, there's nothing left to earn. Not relief that a score has been s
 ## What we're assuming
 
 - Some participants currently hold a punishing-God picture, whether or not they'd name it that way — and some don't carry any God-picture at all. Both are welcome here.
-- This lesson isn't about correcting anyone's tradition. It's "here's another way to picture this — notice how your body responds," not "your church was wrong."
+- This lesson isn't about correcting anyone's tradition. It's "here's another way to picture this — notice how this lands for you," not "your church was wrong."
 - Naming a ledger-God out loud can bring up grief, anger, or relief, sometimes all at once. That's the lesson working, not the lesson going off track.
 
 ## Learning goals
