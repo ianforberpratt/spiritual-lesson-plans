@@ -361,7 +361,7 @@
   // Everything below is made on this device. Images are drawn on a canvas and never uploaded. Email and
   // sharing only open the visitor's own apps (mailto:, the phone's share sheet, or a plain outbound link).
   var SITE_URL = 'https://www.unfoldinggood.org/dimmer';
-  var SERIF = '"Fraunces", Georgia, serif';
+  var SERIF = '"Newsreader", Georgia, serif';
   var SANS = '"Inter", Arial, sans-serif';
   var GIFT_LINES = [
     'This helped me put words to something I couldn’t name.',

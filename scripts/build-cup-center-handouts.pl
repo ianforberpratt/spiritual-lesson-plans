@@ -91,18 +91,18 @@ body{
 .page{ position:relative; height:9.9in; overflow:hidden; display:flex; flex-direction:column; }
 .page + .page{ margin-top:44px; border-top:1px dashed var(--rule); padding-top:44px; height:calc(9.9in + 44px); }
 .eyebrow{ font-size:11px; font-weight:600; letter-spacing:.14em; text-transform:uppercase; color:var(--gold-text); text-align:center; margin:0 0 8px; }
-h1{ font-family:"Fraunces",Georgia,serif; font-weight:600; color:var(--ink); margin:0 0 8px; text-align:center; font-size:30px; line-height:1.15; }
+h1{ font-family:"Newsreader",Georgia,serif; font-weight:600; color:var(--ink); margin:0 0 8px; text-align:center; font-size:30px; line-height:1.15; }
 .rule{ width:56px; height:3px; background:var(--gold); margin:0 auto 12px; border-radius:2px; }
-.frame{ font-family:"Fraunces",Georgia,serif; font-style:italic; line-height:1.5; color:var(--ink-soft); text-align:center; font-size:15px; margin:0 auto 14px; max-width:60ch; }
-h2{ font-family:"Fraunces",Georgia,serif; font-weight:600; color:var(--ink); font-size:17px; margin:0 0 8px; }
-.quote{ font-family:"Fraunces",Georgia,serif; font-style:italic; color:var(--ink-soft); text-align:center; font-size:13.5px; line-height:1.45; margin:0 auto 2px; max-width:62ch; }
+.frame{ font-family:"Newsreader",Georgia,serif; font-style:italic; line-height:1.5; color:var(--ink-soft); text-align:center; font-size:15px; margin:0 auto 14px; max-width:60ch; }
+h2{ font-family:"Newsreader",Georgia,serif; font-weight:600; color:var(--ink); font-size:17px; margin:0 0 8px; }
+.quote{ font-family:"Newsreader",Georgia,serif; font-style:italic; color:var(--ink-soft); text-align:center; font-size:13.5px; line-height:1.45; margin:0 auto 2px; max-width:62ch; }
 .cite{ color:var(--ink-soft); text-align:center; font-size:11.5px; margin:0 0 12px; }
-.pull{ font-family:"Fraunces",Georgia,serif; font-weight:600; color:var(--gold-text); text-align:center; font-size:17px; line-height:1.4; margin:10px 0 0; }
+.pull{ font-family:"Newsreader",Georgia,serif; font-weight:600; color:var(--gold-text); text-align:center; font-size:17px; line-height:1.4; margin:10px 0 0; }
 .pfoot{ position:absolute; left:0; right:0; bottom:0; display:flex; justify-content:space-between; gap:12px; font-size:10.5px; color:var(--ink-soft); border-top:1px solid var(--rule); padding-top:6px; }
 .write{ border-bottom:1.5px solid var(--ink); height:26px; }
 .sr{ position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; }
 svg text{ font-family:"Inter",sans-serif; }
-svg .serif{ font-family:"Fraunces",Georgia,serif; }
+svg .serif{ font-family:"Newsreader",Georgia,serif; }
 @media print{
   .toolbar{ display:none; }
   body{ background:#fff; min-height:0; display:block; }
@@ -135,7 +135,7 @@ sub shell {
 <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><circle cx=%2250%22 cy=%2250%22 r=%2245%22 fill=%22%23E8A94C%22/></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght\@9..144,300;9..144,400;9..144,500;9..144,600&family=Inter:wght\@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght\@6..72,300;6..72,400;6..72,500;6..72,600&family=Inter:wght\@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 $BASE_CSS
 $css
@@ -510,11 +510,11 @@ sub build_8_11 {
 .card li{ margin-bottom:6px; }
 .weather{ display:flex; gap:12px; }
 .weather .w{ flex:1; border:1.5px solid var(--ink); border-radius:10px; padding:10px 12px; display:flex; flex-direction:column; gap:2px; }
-.weather b{ font-family:"Fraunces",Georgia,serif; font-size:15px; }
+.weather b{ font-family:"Newsreader",Georgia,serif; font-size:15px; }
 .weather span{ font-size:12.5px; color:var(--ink-soft); }
 .weather em{ font-style:normal; font-weight:700; color:var(--gold-text); font-size:14px; }
 .lower{ margin-top:12px; align-items:center; }
-.wcap{ font-family:"Fraunces",Georgia,serif; font-style:italic; font-size:14px; margin:2px 0 0; color:var(--ink-soft); }
+.wcap{ font-family:"Newsreader",Georgia,serif; font-style:italic; font-size:14px; margin:2px 0 0; color:var(--ink-soft); }
 .page h1{ font-size:28px; }
 CSS
   write_file("$OUT/handout-8-11-full.html", shell('The Cup Folder (Grades 3–5 — full)', '/lessons/8-11/' . $SLUG, $p1 . $p2, $css));
@@ -582,13 +582,13 @@ sub build_11_14 {
 .ladderwrap{ display:flex; gap:20px; align-items:flex-start; margin-top:6px; }
 .ladder{ flex:1.6; display:flex; flex-direction:column; gap:10px; }
 .rung{ display:flex; border:2px solid var(--ink); border-radius:12px; overflow:hidden; }
-.rn{ flex:0 0 44px; background:var(--ink); color:var(--gold); font-family:"Fraunces",Georgia,serif; font-weight:600; font-size:26px; display:flex; align-items:center; justify-content:center; }
+.rn{ flex:0 0 44px; background:var(--ink); color:var(--gold); font-family:"Newsreader",Georgia,serif; font-weight:600; font-size:26px; display:flex; align-items:center; justify-content:center; }
 .rb{ padding:8px 14px 6px; flex:1; }
 .rb b{ font-size:12px; letter-spacing:.12em; color:var(--gold-text); }
 .rb p{ margin:2px 0 4px; font-size:15px; line-height:1.4; }
 .rb .write{ height:42px; }
 aside{ flex:1; border:1.5px solid var(--rule); background:var(--cream); border-radius:12px; padding:12px 14px; }
-aside h3{ font-family:"Fraunces",Georgia,serif; font-size:14px; margin:6px 0 4px; }
+aside h3{ font-family:"Newsreader",Georgia,serif; font-size:14px; margin:6px 0 4px; }
 .tests{ margin:0; padding-left:18px; font-size:13.5px; line-height:1.55; }
 .grid{ display:grid; grid-template-columns:1fr 1fr; gap:8px 12px; }
 .act{ border:1.5px solid var(--rule); border-radius:10px; padding:7px 10px; background:#fff; }
@@ -664,18 +664,18 @@ sub build_14_21 {
   my $css = <<'CSS';
 .strip{ display:flex; gap:8px; margin:6px 0 12px; }
 .strip > div{ flex:1; border:1.5px solid var(--rule); border-radius:10px; padding:7px 8px; text-align:center; display:flex; flex-direction:column; align-items:center; gap:3px; }
-.strip .sn{ font-family:"Fraunces",Georgia,serif; font-weight:600; font-size:18px; color:var(--gold-text); }
+.strip .sn{ font-family:"Newsreader",Georgia,serif; font-weight:600; font-size:18px; color:var(--gold-text); }
 .strip b{ font-size:10.5px; letter-spacing:.08em; line-height:1.25; }
 .strip .on{ border:3px solid var(--ink); background:var(--cream); transform:scale(1.03); }
 .cols{ display:flex; gap:20px; align-items:flex-start; }
 .left{ flex:1.5; } .right{ flex:1; display:flex; flex-direction:column; gap:12px; }
-.stem{ font-family:"Fraunces",Georgia,serif; font-size:19px; font-weight:600; margin:0 0 8px; }
+.stem{ font-family:"Newsreader",Georgia,serif; font-size:19px; font-weight:600; margin:0 0 8px; }
 .draft{ display:flex; align-items:flex-end; gap:8px; margin-bottom:6px; }
 .draft span{ font-size:12px; font-weight:600; color:var(--gold-text); flex:0 0 52px; padding-bottom:3px; }
 .draft .write{ flex:1; height:46px; }
 .small{ font-size:12.5px; color:var(--ink-soft); margin:6px 0 0; }
 .five, .ways{ border:1.5px solid var(--rule); background:var(--cream); border-radius:12px; padding:10px 14px; }
-.five h3, .ways h3{ font-family:"Fraunces",Georgia,serif; font-size:14px; margin:0 0 4px; }
+.five h3, .ways h3{ font-family:"Newsreader",Georgia,serif; font-size:14px; margin:0 0 4px; }
 .five ol{ margin:0; padding-left:18px; font-size:13px; line-height:1.5; }
 .ways p{ margin:3px 0; font-size:13px; line-height:1.4; }
 .held{ display:flex; gap:20px; margin-top:14px; }
@@ -690,7 +690,7 @@ sub build_14_21 {
 .mcol ul{ list-style:none; margin:0; padding:8px 10px; }
 .mcol li{ font-size:13.5px; line-height:1.4; padding:10px 0; border-bottom:1px dotted var(--rule); }
 .mcol li:last-child{ border-bottom:none; }
-.mapnote{ margin-top:12px; border:2px solid var(--gold); background:var(--cream); border-radius:12px; padding:10px 14px; font-family:"Fraunces",Georgia,serif; font-size:15px; text-align:center; font-weight:600; }
+.mapnote{ margin-top:12px; border:2px solid var(--gold); background:var(--cream); border-radius:12px; padding:10px 14px; font-family:"Newsreader",Georgia,serif; font-size:15px; text-align:center; font-weight:600; }
 .refl p{ margin:8px 0 0; font-size:13.5px; }
 CSS
   write_file("$OUT/handout-14-21-full.html", shell('The Center Sentence and the Cup Menu (Teen — full)', '/lessons/14-21/' . $SLUG, $p1 . $p2, $css));
@@ -758,17 +758,17 @@ sub build_21_plus {
 .cardwrap{ display:flex; gap:16px; align-items:flex-start; margin-top:4px; }
 .crows{ flex:1.7; display:flex; flex-direction:column; gap:9px; }
 .crow{ display:flex; border:2px solid var(--ink); border-radius:12px; overflow:hidden; }
-.cn{ flex:0 0 42px; background:var(--ink); color:var(--gold); font-family:"Fraunces",Georgia,serif; font-weight:600; font-size:24px; display:flex; align-items:center; justify-content:center; }
+.cn{ flex:0 0 42px; background:var(--ink); color:var(--gold); font-family:"Newsreader",Georgia,serif; font-weight:600; font-size:24px; display:flex; align-items:center; justify-content:center; }
 .cb{ flex:1; padding:7px 14px 4px; }
 .cb b{ font-size:11.5px; letter-spacing:.12em; color:var(--gold-text); }
 .cb p{ margin:2px 0 2px; font-size:13.5px; line-height:1.4; }
 .cb .write{ height:30px; }
 .side{ flex:1; } 
 .five{ border:1.5px solid var(--rule); background:var(--cream); border-radius:12px; padding:10px 14px; }
-.five h3{ font-family:"Fraunces",Georgia,serif; font-size:14px; margin:0 0 4px; }
+.five h3{ font-family:"Newsreader",Georgia,serif; font-size:14px; margin:0 0 4px; }
 .five ol{ margin:0; padding-left:18px; font-size:13px; line-height:1.5; }
 .optline{ font-size:13.5px; margin:12px 0 0; }
-.promise{ font-family:"Fraunces",Georgia,serif; font-style:italic; font-size:12.5px; color:var(--ink-soft); text-align:center; margin:10px auto 0; max-width:52ch; }
+.promise{ font-family:"Newsreader",Georgia,serif; font-style:italic; font-size:12.5px; color:var(--ink-soft); text-align:center; margin:10px auto 0; max-width:52ch; }
 .seatprompts{ display:flex; gap:10px; margin-top:6px; }
 .seatprompts > div{ flex:1; font-size:12.5px; } 
 .seatprompts b{ font-size:11px; letter-spacing:.08em; color:var(--gold-text); }
@@ -864,10 +864,10 @@ sub build_cards {
   my $css = <<'CSS';
 .cgrid{ display:grid; grid-template-columns:1fr 1fr; grid-auto-rows:248px; gap:0; border:1.5px dashed var(--rule); margin-top:4px; }
 .cd{ border:1.5px dashed var(--rule); padding:26px 28px; display:flex; flex-direction:column; justify-content:center; position:relative; background:#fff; }
-.cd p{ font-family:"Fraunces",Georgia,serif; font-size:21px; line-height:1.4; margin:0; }
-.cnum{ position:absolute; top:12px; left:16px; font-family:"Fraunces",Georgia,serif; font-weight:600; font-size:18px; color:var(--gold-text); }
+.cd p{ font-family:"Newsreader",Georgia,serif; font-size:21px; line-height:1.4; margin:0; }
+.cnum{ position:absolute; top:12px; left:16px; font-family:"Newsreader",Georgia,serif; font-weight:600; font-size:18px; color:var(--gold-text); }
 .cd.back{ align-items:center; background:var(--cream); text-align:center; gap:8px; }
-.cd.back b{ font-family:"Fraunces",Georgia,serif; font-size:14px; letter-spacing:.04em; color:var(--ink-soft); font-weight:500; }
+.cd.back b{ font-family:"Newsreader",Georgia,serif; font-size:14px; letter-spacing:.04em; color:var(--ink-soft); font-weight:500; }
 .safety{ font-size:12.5px; color:var(--ink-soft); text-align:center; margin:8px 0 0; font-style:italic; }
 .page h1{ font-size:26px; }
 .page .frame{ font-size:14px; margin-bottom:8px; }
@@ -926,7 +926,7 @@ sub build_poster {
 .page.poster{ height:auto; overflow:visible; }
 .page.poster + .page.poster{ height:auto; }
 .page.poster .pfoot{ position:static; margin-top:10px; }
-.pcap{ font-family:"Fraunces",Georgia,serif; font-style:italic; font-size:20px; text-align:center; margin:4px 0 0; color:var(--ink-soft); }
+.pcap{ font-family:"Newsreader",Georgia,serif; font-style:italic; font-size:20px; text-align:center; margin:4px 0 0; color:var(--ink-soft); }
 @media print{ @page{ size:auto; margin:0.4in; } .page.poster{ height:auto; } }
 CSS
   write_file("$OUT/the-wheel-poster.html", shell('The Wheel Poster', '/lessons/' . $SLUG, poster_young() . poster_older(), $css));
@@ -984,7 +984,7 @@ sub build_luke {
 .scene{ display:flex; gap:18px; margin-bottom:6px; align-items:flex-start; }
 .text{ flex:2.2; } .margin{ flex:1; border-left:2px solid var(--gold); padding-left:12px; }
 .scene h2{ font-size:14px; margin:0 0 3px; } .scene h2 span{ font-weight:400; font-size:12px; color:var(--ink-soft); }
-.scene p{ margin:0; font-family:"Fraunces",Georgia,serif; font-size:12.3px; line-height:1.4; }
+.scene p{ margin:0; font-family:"Newsreader",Georgia,serif; font-size:12.3px; line-height:1.4; }
 .scene sup{ font-family:"Inter",sans-serif; font-size:9px; font-weight:700; color:var(--gold-text); margin-right:2px; }
 .margin b{ font-size:11px; letter-spacing:.1em; text-transform:uppercase; color:var(--gold-text); }
 .margin p{ font-family:"Inter",sans-serif; font-size:12.5px; margin:3px 0 4px; }

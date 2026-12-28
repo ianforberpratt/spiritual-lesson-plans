@@ -7,7 +7,7 @@
   --swirl:#7A66AE; --swirl-deep:#4A3D70; --swirl-soft:#E9E4F4;
   --warn-soft:#F7E6DC; --warn-text:#7A3E22;
   --btn-bg:#E8A94C; --btn-fg:#2A2340;
-  --font-display:"Fraunces",Georgia,serif; --font-ui:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --font-display:"Newsreader",Georgia,serif; --font-ui:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
   color-scheme:light;
 }
 @media (prefers-color-scheme:dark){

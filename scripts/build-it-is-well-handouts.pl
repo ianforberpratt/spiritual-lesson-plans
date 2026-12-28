@@ -202,7 +202,7 @@ for my $band (sort keys %B) {
 <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><circle cx=%2250%22 cy=%2250%22 r=%2245%22 fill=%22%23E8A94C%22/></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght\@0,9..144,300;0,9..144,400;0,9..144,600;1,9..144,400&family=Inter:wght\@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght\@0,6..72,300;0,6..72,400;0,6..72,600;1,6..72,400&family=Inter:wght\@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{ --cream:#FBF5EA; --gold:#E8A94C; --gold-deep:#CE8F34; --gold-text:#935F1A; --sage:#8CA37E; --sage-text:#3F5236; --sky:#A9C9D9; --ink:#362F4B; --ink-soft:rgba(54,47,75,.72); --rule:rgba(54,47,75,.16); }
 *{ box-sizing:border-box; }
@@ -220,20 +220,20 @@ body{ background:#EAE2D2; font-family:"Inter",-apple-system,BlinkMacSystemFont,"
 
 .top{ display:grid; grid-template-columns:1fr 150px; gap:20px; align-items:center; position:relative; }
 .eyebrow{ font-size:10.5px; font-weight:600; letter-spacing:.16em; text-transform:uppercase; color:var(--gold-text); margin:0 0 8px; }
-h1{ font-family:"Fraunces",Georgia,serif; font-weight:400; font-size:34px; line-height:1.05; letter-spacing:-.01em; margin:0 0 8px; }
-.frame{ font-family:"Fraunces",Georgia,serif; font-style:italic; font-size:15px; line-height:1.45; color:var(--ink-soft); margin:0; }
+h1{ font-family:"Newsreader",Georgia,serif; font-weight:400; font-size:34px; line-height:1.05; letter-spacing:-.01em; margin:0 0 8px; }
+.frame{ font-family:"Newsreader",Georgia,serif; font-style:italic; font-size:15px; line-height:1.45; color:var(--ink-soft); margin:0; }
 .door{ width:150px; height:auto; display:block; }
 
 .affirm{ margin:16px 0 0; background:var(--ink); color:var(--cream); border-radius:14px; padding:16px 22px; display:grid; gap:4px; position:relative; }
-.affirm strong{ font-family:"Fraunces",Georgia,serif; font-weight:400; font-size:22px; line-height:1.2; color:#fff; }
+.affirm strong{ font-family:"Newsreader",Georgia,serif; font-weight:400; font-size:22px; line-height:1.2; color:#fff; }
 .affirm .sub{ font-size:13px; line-height:1.45; color:rgba(251,245,234,.85); }
-.affirm .q{ margin-top:6px; padding-top:8px; border-top:1px solid rgba(251,245,234,.2); font-family:"Fraunces",Georgia,serif; font-style:italic; font-size:13px; color:rgba(251,245,234,.9); }
+.affirm .q{ margin-top:6px; padding-top:8px; border-top:1px solid rgba(251,245,234,.2); font-family:"Newsreader",Georgia,serif; font-style:italic; font-size:13px; color:rgba(251,245,234,.9); }
 .affirm .q span{ font-family:"Inter",sans-serif; font-style:normal; font-size:10.5px; letter-spacing:.06em; color:var(--gold); white-space:nowrap; }
 
 .label{ font-size:10px; font-weight:700; letter-spacing:.16em; text-transform:uppercase; color:var(--gold-text); margin:18px 0 8px; }
 .two{ display:grid; grid-template-columns:1fr 1fr; gap:10px; }
 .two div{ border-radius:12px; padding:11px 14px; font-size:12.5px; line-height:1.45; }
-.two b{ display:block; font-family:"Fraunces",Georgia,serif; font-weight:600; font-size:15px; margin-bottom:2px; }
+.two b{ display:block; font-family:"Newsreader",Georgia,serif; font-weight:600; font-size:15px; margin-bottom:2px; }
 .two .end{ background:#F3F1F5; color:var(--ink-soft); border:1px dashed rgba(54,47,75,.25); }
 .two .start{ background:var(--cream); border:1.5px solid var(--gold); color:var(--ink); }
 .two .start b::before{ content:"\\2726  "; color:var(--gold-deep); }
@@ -244,10 +244,10 @@ h1{ font-family:"Fraunces",Georgia,serif; font-weight:400; font-size:34px; line-
 .move:nth-child(3){ border-top-color:var(--sky); }
 .move .icon{ width:34px; height:34px; border-radius:50%; background:var(--cream); color:var(--ink); display:flex; align-items:center; justify-content:center; margin-bottom:6px; }
 .move .icon svg{ width:19px; height:19px; }
-.move .num{ position:absolute; top:10px; right:12px; font-family:"Fraunces",Georgia,serif; font-size:26px; line-height:1; color:rgba(54,47,75,.13); }
-.move h3{ font-family:"Fraunces",Georgia,serif; font-weight:600; font-size:15.5px; line-height:1.2; margin:0 0 4px; }
+.move .num{ position:absolute; top:10px; right:12px; font-family:"Newsreader",Georgia,serif; font-size:26px; line-height:1; color:rgba(54,47,75,.13); }
+.move h3{ font-family:"Newsreader",Georgia,serif; font-weight:600; font-size:15.5px; line-height:1.2; margin:0 0 4px; }
 .move p{ font-size:12px; line-height:1.4; margin:0; color:var(--ink-soft); }
-.move .try{ margin-top:6px; color:var(--ink); font-family:"Fraunces",Georgia,serif; font-style:italic; font-size:12.5px; }
+.move .try{ margin-top:6px; color:var(--ink); font-family:"Newsreader",Georgia,serif; font-style:italic; font-size:12.5px; }
 .move .try span{ font-family:"Inter",sans-serif; font-style:normal; font-size:9.5px; font-weight:700; letter-spacing:.12em; text-transform:uppercase; color:var(--gold-text); }
 
 .write{ display:grid; gap:10px; }
@@ -257,8 +257,8 @@ h1{ font-family:"Fraunces",Georgia,serif; font-weight:400; font-size:34px; line-
 .room{ width:100%; height:110px; display:block; }
 
 .safety{ margin:14px 0 0; font-size:11px; line-height:1.4; color:var(--ink-soft); padding-left:10px; border-left:2px solid var(--sage); }
-.pull{ margin:14px 0 0; text-align:center; font-family:"Fraunces",Georgia,serif; font-weight:600; font-size:17px; color:var(--gold-text); }
-.foot{ font-family:"Fraunces",Georgia,serif; font-style:italic; color:var(--ink-soft); text-align:center; font-size:10.5px; margin:10px 0 0; }
+.pull{ margin:14px 0 0; text-align:center; font-family:"Newsreader",Georgia,serif; font-weight:600; font-size:17px; color:var(--gold-text); }
+.foot{ font-family:"Newsreader",Georgia,serif; font-style:italic; color:var(--ink-soft); text-align:center; font-size:10.5px; margin:10px 0 0; }
 
 \@media (max-width:640px){
   .sheet{ padding:28px 20px; }

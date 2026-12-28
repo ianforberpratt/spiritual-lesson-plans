@@ -47,7 +47,7 @@
   --deep-dusk: var(--ink);
   --deep-dusk-soft: #453c5c;
 
-  --font-serif: "Fraunces", Georgia, "Iowan Old Style", serif;
+  --font-serif: "Newsreader", Georgia, "Iowan Old Style", serif;
   --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
 
   --max-width: 1240px;
@@ -2023,7 +2023,7 @@ html.js .hero h1 .word {
 }
 
 /* Tagline: the second beat after the headline. A short gold rule marks it as
-   the site's signature line; Fraunces at a real reading size, not a caption. */
+   the site's signature line; Newsreader at a real reading size, not a caption. */
 .hero-tagline {
   position: relative;
   font-family: var(--font-serif);

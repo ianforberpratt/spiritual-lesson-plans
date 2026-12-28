@@ -128,21 +128,21 @@ body{
 }
 .rule{ width:56px; height:3px; background:var(--gold); margin:0 auto 22px; border-radius:2px; }
 .frame{
-  font-family:"Fraunces",Georgia,serif; font-style:italic; line-height:1.55;
+  font-family:"Newsreader",Georgia,serif; font-style:italic; line-height:1.55;
   color:var(--ink-soft); text-align:center;
 }
-.quote{ font-family:"Fraunces",Georgia,serif; font-style:italic; line-height:1.5; color:var(--ink-soft); text-align:center; margin:0 0 4px; }
+.quote{ font-family:"Newsreader",Georgia,serif; font-style:italic; line-height:1.5; color:var(--ink-soft); text-align:center; margin:0 0 4px; }
 .cite{ color:var(--ink-soft); text-align:center; }
-.pull{ font-family:"Fraunces",Georgia,serif; font-weight:600; color:var(--gold-text); text-align:center; line-height:1.4; }
+.pull{ font-family:"Newsreader",Georgia,serif; font-weight:600; color:var(--gold-text); text-align:center; line-height:1.4; }
 .divider{ border:none; border-top:1px solid var(--rule); }
-h2{ font-family:"Fraunces",Georgia,serif; font-weight:600; color:var(--ink); text-align:center; }
+h2{ font-family:"Newsreader",Georgia,serif; font-weight:600; color:var(--ink); text-align:center; }
 ol{ list-style:none; margin:0; padding:0; }
 ol li{ display:flex; gap:10px; line-height:1.55; color:var(--ink); }
 ol li:nth-child(1) .num{ color:var(--gold-text); }
 ol li:nth-child(2) .num{ color:var(--sage-text); }
 ol li:nth-child(3) .num{ color:var(--sky); }
 .num{ font-weight:700; flex:0 0 auto; }
-.foot{ font-family:"Fraunces",Georgia,serif; font-style:italic; color:var(--ink-soft); text-align:center; }
+.foot{ font-family:"Newsreader",Georgia,serif; font-style:italic; color:var(--ink-soft); text-align:center; }
 @media print {
   .toolbar{ display:none; }
   body{ background:#fff; min-height:0; }
@@ -284,10 +284,10 @@ for my $job (@jobs) {
 <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><circle cx=%2250%22 cy=%2250%22 r=%2245%22 fill=%22%23E8A94C%22/></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght\@9..144,300;9..144,400;9..144,500;9..144,600&family=Inter:wght\@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght\@6..72,300;6..72,400;6..72,500;6..72,600&family=Inter:wght\@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 $CSS
-.card h1, .sheet > h1 { font-family:"Fraunces",Georgia,serif; font-weight:600; color:var(--ink); margin:0 0 10px; text-align:center; }
+.card h1, .sheet > h1 { font-family:"Newsreader",Georgia,serif; font-weight:600; color:var(--ink); margin:0 0 10px; text-align:center; }
 .card .frame, .card .quote, .card .cite, .card .pull, .card h2, .card ol li { font-size:13.5px; }
 .card h1 { font-size:24px; }
 .card .cite { font-size:11.5px; }
