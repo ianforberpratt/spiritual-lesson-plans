@@ -1,4 +1,5 @@
-// /parents/screens: hooks game, pause practice, 7-day reset, script tabs, family plan. Stores nothing.
+// Parent toolkits (/parents/screens, /parents/at-odds, /parents/open-door): flip cards, pause practice,
+// 7-day challenge, script tabs, plan builder. Per-page text comes from data attributes. Stores nothing.
 (function () {
   // Spot the Hooks
   var hooks = document.querySelectorAll('.sc-hook');
@@ -18,7 +19,7 @@
   var pause = document.querySelector('[data-pause]');
   if (pause) {
     var stages = pause.querySelectorAll('[data-pause-stage]');
-    var truths = [
+    var truths = pause.dataset.truths ? JSON.parse(pause.dataset.truths) : [
       "I am not my screen time.",
       "The pull is a feeling, not a fact about me.",
       "God made me free, and I can choose.",
@@ -50,7 +51,7 @@
     pause.querySelectorAll('[data-choice]').forEach(function (c) {
       c.addEventListener('click', function () {
         pause.querySelectorAll('[data-choice]').forEach(function (o) { o.setAttribute('aria-pressed', o === c ? 'true' : 'false'); });
-        result.textContent = c.getAttribute('data-choice') + ' You chose. That\u2019s freedom.';
+        result.textContent = c.getAttribute('data-choice') + ' ' + (pause.dataset.choiceSuffix || 'You chose. That\u2019s freedom.');
       });
     });
     var rs = pause.querySelector('[data-pause-restart]');
@@ -70,7 +71,7 @@
     b.addEventListener('change', function () {
       var n = document.querySelectorAll('[data-reset]:checked').length;
       if (fill) fill.style.width = (n / boxes.length * 100) + '%';
-      if (text) text.textContent = n + ' of ' + boxes.length + ' missions';
+      if (text) text.textContent = n + ' of ' + boxes.length + ' ' + (text.dataset.unit || 'missions');
       if (done) done.hidden = n < boxes.length;
     });
   });
@@ -101,7 +102,7 @@
   if (plan) {
     var out = plan.querySelector('[data-plan-output]');
     var body = plan.querySelector('[data-plan-body]');
-    var headings = { places: 'Phone-free places', times: 'Phone-free times', pull: 'When the pull hits, we\u2019ll', help: 'We\u2019ll help each other by' };
+    var headings = plan.dataset.planHeadings ? JSON.parse(plan.dataset.planHeadings) : { places: 'Phone-free places', times: 'Phone-free times', pull: 'When the pull hits, we\u2019ll', help: 'We\u2019ll help each other by' };
     plan.querySelector('[data-plan-build]').addEventListener('click', function () {
       body.textContent = '';
       var any = false;
@@ -125,7 +126,7 @@
   // Print a single section
   document.querySelectorAll('[data-print]').forEach(function (b) {
     b.addEventListener('click', function () {
-      var target = b.getAttribute('data-print') === 'plan' ? document.getElementById('plan') : document.getElementById('reset');
+      var target = document.getElementById(b.getAttribute('data-print'));
       document.body.classList.add('sc-printing');
       target.classList.add('sc-print-target');
       window.print();

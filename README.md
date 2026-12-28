@@ -16,6 +16,8 @@ site with clean URLs (see `vercel.json`).
 ```
 index.html            Home
 parents/screens.html    /parents/screens (Screens & anxiety toolkit: Spot the Hooks game, When the pull hits pause practice, 7-day Algorithm Reset, age-based conversation scripts, family tech plan builder with print, more-help section; JS assets/js/screens.js, CSS sc-* in assets/css/parents.css; stores nothing)
+parents/at-odds.html    /parents/at-odds (Feeling at odds at home: Fixer or friend? listening game, Before you respond pause, 7-day good-finding week, scripts for sibling and parent moments, family peace plan; shares assets/js/screens.js)
+parents/open-door.html  /parents/open-door (Exploring spiritual ideas with kids who are unsure: Look again cards, bridges from the visible, questions by age, a week of noticing, family wonder agreements; shares assets/js/screens.js)
 parents.html            /parents (Unfolding Good parenting hub: five starting points, filterable "What's going on at home?" cards linking to lessons, parent-circle guide; own CSS/JS (assets/css/parents.css, assets/js/parents.js, pp-*); stores nothing)
 lessons.html           /lessons
 for-mentors.html        /for-mentors

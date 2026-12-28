@@ -233,6 +233,9 @@
 .pp-feature-title { font-family: var(--font-serif); font-size: clamp(1.6rem, 3vw, 2.3rem); line-height: 1.1; }
 .pp-feature-text { color: var(--on-dark); max-width: 70ch; }
 .pp-feature-go { font-weight: 600; color: #F3C27A; margin-top: 4px; }
+.pp-features { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); margin: 0 0 clamp(24px, 3vw, 36px); }
+.pp-features .pp-feature { margin: 0; grid-template-rows: auto auto 1fr auto; }
+.pp-features .pp-feature-title { font-size: clamp(1.4rem, 2.2vw, 1.8rem); }
 @media (prefers-reduced-motion: reduce) { .pp-feature { transition: none; } .pp-feature:hover { transform: none; } }
 
 /* Screens: "Both, always" + why-it-works notes */
