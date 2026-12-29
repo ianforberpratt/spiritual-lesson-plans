@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Notes Along the Way (preview) — Unfolding Good</title>
+<meta name="description" content="A fellow traveler's thoughts on Science and Health, in everyday words, to talk over together. A preview of a set of notes.">
+<!-- Prototype for review: kept out of search engines and the sitemap until Ian approves it. -->
+<meta name="robots" content="noindex, nofollow">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><circle cx=%2250%22 cy=%2250%22 r=%2245%22 fill=%22%23E8A94C%22/></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;0,6..72,500;1,6..72,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/css/notes.css">
+</head>
+<body>
+<a class="nt-skip" href="#nt-main">Skip to main content</a>
+
+<header class="nt-bar">
+  <a class="nt-brand" href="/">Unfolding <strong>Good</strong></a>
+  <span class="nt-preview-tag">Preview</span>
+</header>
+
+<main id="nt-main" tabindex="-1">
+
+  <section class="nt-intro nt-wrap">
+    <h1>Notes Along the Way</h1>
+    <p class="nt-sub">A fellow traveler’s thoughts on <cite>Science and Health</cite>, in everyday words, to talk over together</p>
+
+    <div class="nt-note">
+      <p>I cherish the Church Manual, including its care for how Mrs. Eddy’s writings are quoted and shared. So her text isn’t reprinted here. Please open <cite>Science and Health</cite> and <a href="https://christianscience.com/the-christian-science-pastor/science-and-health" target="_blank" rel="noopener">read it there</a>. These are one student’s notes beside it: a sample, and just the beginning. They are not a translation, replacement or creed, and not endorsed by any Christian Science church.</p>
+    </div>
+
+    <details class="nt-begin">
+      <summary>Before You Begin</summary>
+      <div class="nt-begin-body">
+        <p>This is a set of notes, written in my language. It is how I see things today. It doesn’t stand in for one word of Mary Baker Eddy’s <cite>Science and Health with Key to the Scriptures</cite>. If something here seems to pull against her words, go with the book and your own prayerful study.</p>
+        <p>I offer this as a fellow student who is still learning. You may hear something in a passage that I missed entirely, and I hope you do.</p>
+        <p>My only aim is to open another door into these ideas, with love, for whoever might want to walk through it.</p>
+        <p class="nt-sign">Ian</p>
+      </div>
+    </details>
+
+    <details class="nt-begin">
+      <summary>How to use these notes</summary>
+      <ol class="nt-steps">
+        <li>Read the passage in <cite>Science and Health</cite> first.</li>
+        <li>Sit with what you hear before reading what I hear.</li>
+        <li>Read my notes beside the book.</li>
+        <li>Take the question with you.</li>
+      </ol>
+    </details>
+  </section>
+
+  <nav class="nt-modes nt-wrap" aria-label="Ways to use these notes">
+    <div class="nt-tabs" role="tablist">
+      <button type="button" role="tab" class="nt-tab" id="tab-explore" aria-controls="view-explore" aria-selected="true">Explore</button>
+      <button type="button" role="tab" class="nt-tab" id="tab-read" aria-controls="view-read" aria-selected="false" tabindex="-1">Read through</button>
+      <button type="button" role="tab" class="nt-tab" id="tab-gather" aria-controls="view-gather" aria-selected="false" tabindex="-1">Gather</button>
+    </div>
+  </nav>
+
+  <!-- EXPLORE -->
+  <section class="nt-view nt-wrap" id="view-explore" role="tabpanel" aria-labelledby="tab-explore">
+    <p class="nt-hint">Open your book to page 1. Touch a glowing line.</p>
+
+    <form class="nt-goto" data-goto>
+      <label for="nt-goto-input">Go to page and line</label>
+      <div class="nt-goto-row">
+        <input id="nt-goto-input" type="text" inputmode="numeric" autocomplete="off" placeholder="1, 10" aria-describedby="nt-goto-msg">
+        <button type="submit" class="nt-btn">Go</button>
+      </div>
+      <p class="nt-goto-msg" id="nt-goto-msg" aria-live="polite" data-goto-msg></p>
+    </form>
+
+    <div class="nt-explore">
+      <div class="nt-page" data-page aria-label="Page 1, drawn as numbered lines. Passages with notes glow.">
+        <p class="nt-page-num" aria-hidden="true">1</p>
+        <div class="nt-lines" data-lines></div>
+      </div>
+      <div class="nt-card-slot" data-card-slot aria-live="polite">
+        <div class="nt-card-empty">
+          <p>Choose a glowing group of lines, or type a page and line above, and a note will open here.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- READ THROUGH -->
+  <section class="nt-view nt-wrap" id="view-read" role="tabpanel" aria-labelledby="tab-read" hidden>
+    <div class="nt-read" data-read></div>
+  </section>
+
+  <!-- GATHER -->
+  <section class="nt-view nt-wrap" id="view-gather" role="tabpanel" aria-labelledby="tab-gather" hidden>
+    <div class="nt-gather-controls">
+      <label for="nt-gather-pick">Passage</label>
+      <select id="nt-gather-pick" data-gather-pick></select>
+      <button type="button" class="nt-btn nt-btn-quiet" data-gather-full>Full screen</button>
+      <button type="button" class="nt-btn nt-btn-quiet" data-gather-print>Print</button>
+    </div>
+    <div class="nt-gather" data-gather tabindex="-1"></div>
+  </section>
+
+  <footer class="nt-foot nt-wrap">
+    <p><a href="https://christianscience.com/the-christian-science-pastor/science-and-health" target="_blank" rel="noopener">Read <cite>Science and Health</cite></a></p>
+    <p class="nt-license">These notes are by Ian and are shared under <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="license noopener">CC BY-SA 4.0</a>: you may share and adapt them with credit, under the same license. The license covers these notes only, not Mrs. Eddy’s book.</p>
+    <p class="nt-private">Nothing you type on this page is saved or sent anywhere.</p>
+  </footer>
+</main>
+
+<script src="/assets/js/notes.js"></script>
+</body>
+</html>
