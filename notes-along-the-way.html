@@ -2,12 +2,14 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>Notes Along the Way (preview) — Unfolding Good</title>
 <meta name="description" content="A fellow traveler's thoughts on Science and Health, in everyday words, to talk over together. A preview of a set of notes.">
 <!-- Prototype for review: kept out of search engines and the sitemap until Ian approves it. -->
 <meta name="robots" content="noindex, nofollow">
 <meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#FAF7F2" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0E1020" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><circle cx=%2250%22 cy=%2250%22 r=%2245%22 fill=%22%23E8A94C%22/></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -16,80 +18,156 @@
 </head>
 <body>
 <a class="nt-skip" href="#nt-main">Skip to main content</a>
+<div class="nt-sky" aria-hidden="true"></div>
 
-<header class="nt-bar">
-  <a class="nt-brand" href="/">Unfolding <strong>Good</strong></a>
-  <span class="nt-preview-tag">Preview</span>
+<header class="nt-top">
+  <div class="nt-top-row">
+    <a class="nt-brand" href="/" aria-label="Unfolding Good home">
+      <span class="nt-star" aria-hidden="true"></span>
+      <span class="nt-brand-text">Notes Along the Way</span>
+    </a>
+    <span class="nt-preview-tag">Preview</span>
+
+    <div class="nt-search" data-search>
+      <label class="nt-sr" for="nt-q">Find a page, a line or a word in the notes</label>
+      <svg class="nt-search-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input id="nt-q" type="search" autocomplete="off" spellcheck="false"
+        placeholder="Go to “2, 10” or search “gratitude”"
+        role="combobox" aria-expanded="false" aria-controls="nt-results" aria-autocomplete="list" aria-describedby="nt-q-hint">
+      <kbd class="nt-kbd nt-search-kbd" aria-hidden="true">/</kbd>
+      <ul class="nt-results" id="nt-results" role="listbox" aria-label="Matches" hidden></ul>
+      <p class="nt-sr" id="nt-q-hint">Type a page and line, like 2, 10 or vii, 5, or any word. Use the arrow keys to choose, then Enter.</p>
+    </div>
+
+    <div class="nt-tools">
+      <button type="button" class="nt-icon-btn" data-toggle-settings aria-expanded="false" aria-controls="nt-settings" title="Reading settings">
+        <span aria-hidden="true" class="nt-aa">Aa</span><span class="nt-sr">Reading settings</span>
+      </button>
+      <button type="button" class="nt-icon-btn nt-hide-sm" data-toggle-keys aria-expanded="false" aria-controls="nt-keys" title="Keyboard shortcuts">
+        <span aria-hidden="true">?</span><span class="nt-sr">Keyboard shortcuts</span>
+      </button>
+    </div>
+  </div>
+
+  <div class="nt-panel" id="nt-settings" hidden>
+    <div class="nt-setting">
+      <span class="nt-setting-label" id="lbl-theme">Theme</span>
+      <div class="nt-seg" role="radiogroup" aria-labelledby="lbl-theme">
+        <button type="button" role="radio" data-theme-set="auto" aria-checked="true">Auto</button>
+        <button type="button" role="radio" data-theme-set="light" aria-checked="false">Dawn</button>
+        <button type="button" role="radio" data-theme-set="dark" aria-checked="false">Night</button>
+      </div>
+    </div>
+    <div class="nt-setting">
+      <span class="nt-setting-label" id="lbl-size">Text size</span>
+      <div class="nt-seg" role="radiogroup" aria-labelledby="lbl-size">
+        <button type="button" role="radio" data-size-set="1" aria-checked="true">A</button>
+        <button type="button" role="radio" data-size-set="1.12" aria-checked="false" class="nt-a2">A</button>
+        <button type="button" role="radio" data-size-set="1.25" aria-checked="false" class="nt-a3">A</button>
+      </div>
+    </div>
+    <label class="nt-switch">
+      <input type="checkbox" data-reflect-toggle>
+      <span class="nt-switch-ui" aria-hidden="true"></span>
+      <span><strong>Reflect first</strong><br><span class="nt-muted">Sit with the passage before my notes appear.</span></span>
+    </label>
+    <label class="nt-switch">
+      <input type="checkbox" data-drafts-toggle checked>
+      <span class="nt-switch-ui" aria-hidden="true"></span>
+      <span><strong>Show drafts</strong><br><span class="nt-muted">Turn off to see only approved notes.</span></span>
+    </label>
+  </div>
+
+  <div class="nt-panel nt-keys" id="nt-keys" hidden>
+    <h2>Keyboard</h2>
+    <dl>
+      <div><dt><kbd class="nt-kbd">/</kbd></dt><dd>Find a page, line or word</dd></div>
+      <div><dt><kbd class="nt-kbd">→</kbd> <kbd class="nt-kbd">←</kbd></dt><dd>Next or previous note</dd></div>
+      <div><dt><kbd class="nt-kbd">]</kbd> <kbd class="nt-kbd">[</kbd></dt><dd>Next or previous page</dd></div>
+      <div><dt><kbd class="nt-kbd">G</kbd></dt><dd>Gather this note for a class</dd></div>
+      <div><dt><kbd class="nt-kbd">R</kbd></dt><dd>Reflect first, on or off</dd></div>
+      <div><dt><kbd class="nt-kbd">1</kbd> <kbd class="nt-kbd">2</kbd> <kbd class="nt-kbd">3</kbd></dt><dd>Explore, Read through, Gather</dd></div>
+      <div><dt><kbd class="nt-kbd">Esc</kbd></dt><dd>Close</dd></div>
+    </dl>
+  </div>
+
+  <nav class="nt-rail" aria-label="Pages with notes">
+    <div class="nt-rail-track" data-rail></div>
+  </nav>
 </header>
-<p class="nt-preview-note">Preview for review: notes after page 1 are drafts, and their line numbers are estimates still to be checked against the book.</p>
+
+<p class="nt-preview-note">Private preview for review. Only the two page 1 notes are approved; everything else is marked Draft. Line numbers are still to be checked against a printed copy.</p>
 
 <main id="nt-main" tabindex="-1">
 
   <section class="nt-intro nt-wrap">
+    <p class="nt-eyebrow">A set of notes on <cite>Science and Health</cite></p>
     <h1>Notes Along the Way</h1>
-    <p class="nt-sub">A fellow traveler’s thoughts on <cite>Science and Health</cite>, in everyday words, to talk over together</p>
+    <p class="nt-sub">A fellow traveler’s thoughts, in everyday words, to talk over together</p>
 
     <div class="nt-note">
       <p>I cherish the Church Manual, including its care for how Mrs. Eddy’s writings are quoted and shared. So her text isn’t reprinted here. Please open <cite>Science and Health</cite> and <a href="https://christianscience.com/the-christian-science-pastor/science-and-health" target="_blank" rel="noopener">read it there</a>. These are one student’s notes beside it: a sample, and just the beginning. They are not a translation, replacement or creed, and not endorsed by any Christian Science church.</p>
     </div>
 
-    <details class="nt-begin">
-      <summary>Before You Begin</summary>
-      <div class="nt-begin-body">
-        <p>This is a set of notes, written in my language. It is how I see things today.</p>
-        <p>It is not a translation, a replacement or a creed. It doesn’t stand in for one word of Mary Baker Eddy’s <cite>Science and Health with Key to the Scriptures</cite>. Please always read it with the original open beside you. If something here seems to pull against her words, go with the book and your own prayerful study.</p>
-        <p>I offer this as a fellow student who is still learning. Some of what I see may deepen, and some I may see differently next year. You may hear something in a passage that I missed entirely, and I hope you do.</p>
-        <p>My only aim is to open another door into these ideas, with love, for whoever might want to walk through it.</p>
-        <p class="nt-sign">Ian</p>
-      </div>
-    </details>
-
-    <details class="nt-begin">
-      <summary>How to use these notes</summary>
-      <ol class="nt-steps">
-        <li>Read the passage in <cite>Science and Health</cite> first.</li>
-        <li>Sit with what you hear before reading what I hear.</li>
-        <li>Read my notes beside the book.</li>
-        <li>Take the question with you.</li>
-      </ol>
-    </details>
+    <div class="nt-intro-grid">
+      <details class="nt-begin">
+        <summary>Before You Begin</summary>
+        <div class="nt-begin-body">
+          <p>This is a set of notes, written in my language. It is how I see things today.</p>
+          <p>It is not a translation, a replacement or a creed. It doesn’t stand in for one word of Mary Baker Eddy’s <cite>Science and Health with Key to the Scriptures</cite>. Please always read it with the original open beside you. If something here seems to pull against her words, go with the book and your own prayerful study.</p>
+          <p>I offer this as a fellow student who is still learning. Some of what I see may deepen, and some I may see differently next year. You may hear something in a passage that I missed entirely, and I hope you do.</p>
+          <p>My only aim is to open another door into these ideas, with love, for whoever might want to walk through it.</p>
+          <p class="nt-sign">Ian</p>
+        </div>
+      </details>
+      <details class="nt-begin">
+        <summary>How to use these notes</summary>
+        <ol class="nt-steps">
+          <li>Read the passage in <cite>Science and Health</cite> first.</li>
+          <li>Sit with what you hear before reading what I hear.</li>
+          <li>Read my notes beside the book.</li>
+          <li>Take the question with you.</li>
+        </ol>
+      </details>
+    </div>
   </section>
 
-  <nav class="nt-modes nt-wrap" aria-label="Ways to use these notes">
-    <div class="nt-tabs" role="tablist">
-      <button type="button" role="tab" class="nt-tab" id="tab-explore" aria-controls="view-explore" aria-selected="true">Explore</button>
-      <button type="button" role="tab" class="nt-tab" id="tab-read" aria-controls="view-read" aria-selected="false" tabindex="-1">Read through</button>
-      <button type="button" role="tab" class="nt-tab" id="tab-gather" aria-controls="view-gather" aria-selected="false" tabindex="-1">Gather</button>
+  <div class="nt-modes nt-wrap">
+    <div class="nt-tabs" role="tablist" aria-label="Ways to use these notes">
+      <button type="button" role="tab" class="nt-tab" id="tab-explore" aria-controls="view-explore" aria-selected="true">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg>Explore</button>
+      <button type="button" role="tab" class="nt-tab" id="tab-read" aria-controls="view-read" aria-selected="false" tabindex="-1">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5c3-1 6-1 9 1 3-2 6-2 9-1v14c-3-1-6-1-9 1-3-2-6-2-9-1z"/><path d="M12 6v14"/></svg>Read through</button>
+      <button type="button" role="tab" class="nt-tab" id="tab-gather" aria-controls="view-gather" aria-selected="false" tabindex="-1">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.6 5.6 6.1.7-4.5 4.2 1.2 6L12 16.6 6.6 19.5l1.2-6L3.3 9.3l6.1-.7z"/></svg>Gather <span class="nt-count" data-gather-count hidden>0</span></button>
     </div>
-  </nav>
+    <p class="nt-progress" data-progress aria-live="polite"></p>
+  </div>
 
   <!-- EXPLORE -->
   <section class="nt-view nt-wrap" id="view-explore" role="tabpanel" aria-labelledby="tab-explore">
-    <p class="nt-hint">Open your book to page 1. Touch a glowing line.</p>
-
-    <form class="nt-goto" data-goto>
-      <label for="nt-goto-input">Go to page and line</label>
-      <div class="nt-goto-row">
-        <input id="nt-goto-input" type="text" inputmode="numeric" autocomplete="off" placeholder="1, 10" aria-describedby="nt-goto-msg">
-        <button type="submit" class="nt-btn">Go</button>
-      </div>
-      <p class="nt-goto-msg" id="nt-goto-msg" aria-live="polite" data-goto-msg></p>
-    </form>
-
-    <div class="nt-pager">
-      <button type="button" class="nt-btn nt-btn-quiet" data-page-prev aria-label="Previous page">&larr;</button>
-      <p class="nt-pager-label" data-page-label aria-live="polite">Page 1</p>
-      <button type="button" class="nt-btn nt-btn-quiet" data-page-next aria-label="Next page">&rarr;</button>
-    </div>
-
     <div class="nt-explore">
-      <div class="nt-page" data-page aria-label="A page drawn as numbered lines. Passages with notes glow.">
-        <p class="nt-page-num" aria-hidden="true" data-page-num>1</p>
-        <div class="nt-lines" data-lines></div>
+      <div class="nt-page-col">
+        <p class="nt-hint" data-hint>Open your book to page 1. Touch a glowing line.</p>
+        <div class="nt-pager">
+          <button type="button" class="nt-round" data-page-prev aria-label="Previous page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></button>
+          <div class="nt-pager-text">
+            <p class="nt-pager-chap" data-page-chap></p>
+            <p class="nt-pager-label" data-page-label aria-live="polite">Page 1</p>
+          </div>
+          <button type="button" class="nt-round" data-page-next aria-label="Next page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button>
+        </div>
+        <div class="nt-page" data-page>
+          <p class="nt-page-num" aria-hidden="true" data-page-num>1</p>
+          <div class="nt-lines" data-lines></div>
+        </div>
       </div>
-      <div class="nt-card-slot" data-card-slot aria-live="polite">
-        <div class="nt-card-empty">
-          <p>Choose a glowing group of lines, or type a page and line above, and a note will open here.</p>
+      <div class="nt-card-col">
+        <div class="nt-card-slot" data-card-slot aria-live="polite">
+          <div class="nt-card-empty">
+            <span class="nt-empty-star" aria-hidden="true"></span>
+            <p>Choose a glowing group of lines, or find a page and line above, and a note will open here.</p>
+          </div>
         </div>
       </div>
     </div>
@@ -97,26 +175,63 @@
 
   <!-- READ THROUGH -->
   <section class="nt-view nt-wrap" id="view-read" role="tabpanel" aria-labelledby="tab-read" hidden>
-    <div class="nt-read" data-read></div>
+    <div class="nt-read-layout">
+      <nav class="nt-toc" aria-label="Chapters and pages" data-toc></nav>
+      <div class="nt-read" data-read></div>
+    </div>
   </section>
 
   <!-- GATHER -->
   <section class="nt-view nt-wrap" id="view-gather" role="tabpanel" aria-labelledby="tab-gather" hidden>
-    <div class="nt-gather-controls">
-      <label for="nt-gather-pick">Passage</label>
-      <select id="nt-gather-pick" data-gather-pick></select>
-      <button type="button" class="nt-btn nt-btn-quiet" data-gather-full>Full screen</button>
-      <button type="button" class="nt-btn nt-btn-quiet" data-gather-print>Print</button>
+    <div class="nt-gather-head">
+      <div>
+        <h2>Gather for a class</h2>
+        <p class="nt-muted">Collect the passages you want to talk over, then show them large on a screen or print them. Your list stays on this page only.</p>
+      </div>
+      <div class="nt-gather-actions">
+        <button type="button" class="nt-btn" data-present>Present</button>
+        <button type="button" class="nt-btn nt-btn-quiet" data-print>Print</button>
+        <button type="button" class="nt-btn nt-btn-quiet" data-clear>Clear</button>
+      </div>
     </div>
-    <div class="nt-gather" data-gather tabindex="-1"></div>
+    <ol class="nt-gather-list" data-gather-list></ol>
+    <div class="nt-gather-empty" data-gather-empty>
+      <span class="nt-empty-star" aria-hidden="true"></span>
+      <p>Nothing gathered yet. Choose <strong>Gather</strong> on any note, or start with page 1.</p>
+      <button type="button" class="nt-btn nt-btn-quiet" data-gather-page1>Gather the page 1 notes</button>
+    </div>
   </section>
 
   <footer class="nt-foot nt-wrap">
-    <p><a href="https://christianscience.com/the-christian-science-pastor/science-and-health" target="_blank" rel="noopener">Read <cite>Science and Health</cite></a></p>
+    <div class="nt-foot-why">
+      <h2>Why Mrs. Eddy’s words aren’t on this page</h2>
+      <p>I cherish the Church Manual, including its care for how Mrs. Eddy’s writings are quoted and shared. So her text isn’t reprinted here. Please open <cite>Science and Health</cite> and read it there, with these notes beside it.</p>
+      <p><a class="nt-btn nt-btn-quiet" href="https://christianscience.com/the-christian-science-pastor/science-and-health" target="_blank" rel="noopener">Read <cite>Science and Health</cite></a></p>
+    </div>
     <p class="nt-license">These notes are by Ian and are shared under <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="license noopener">CC BY-SA 4.0</a>: you may share and adapt them with credit, under the same license. The license covers these notes only, not Mrs. Eddy’s book.</p>
     <p class="nt-private">Nothing you type on this page is saved or sent anywhere.</p>
   </footer>
 </main>
+
+<!-- Present: large view of gathered passages, opened only when you choose Present -->
+<div class="nt-present" data-present-view role="dialog" aria-modal="true" aria-label="Present gathered passages" hidden>
+  <div class="nt-present-top">
+    <span data-present-count></span>
+    <div>
+      <button type="button" class="nt-btn nt-btn-ghost" data-present-full>Full screen</button>
+      <button type="button" class="nt-btn nt-btn-ghost" data-present-close>Close</button>
+    </div>
+  </div>
+  <div class="nt-slide" data-slide aria-live="polite"></div>
+  <div class="nt-present-nav">
+    <button type="button" class="nt-round" data-slide-prev aria-label="Previous passage"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></button>
+    <div class="nt-dots" data-slide-dots aria-hidden="true"></div>
+    <button type="button" class="nt-round" data-slide-next aria-label="Next passage"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button>
+  </div>
+</div>
+
+<div class="nt-print" data-print-view aria-hidden="true"></div>
+<div class="nt-toast" data-toast role="status" aria-live="polite"></div>
 
 <script src="/assets/js/notes-data.js"></script>
 <script src="/assets/js/notes.js"></script>
