@@ -3,70 +3,66 @@
 // Stores nothing: no cookies, no storage, no network requests. Typed reflections live only in the page.
 (function () {
   'use strict';
-
-  // Lines drawn for each page. Check against a printed copy.
-  var PAGE_LINES = { 1: 24 };
-  // Lines that end a paragraph, drawn shorter. Purely visual.
-  var SHORT_LINES = { 1: [9, 14, 20, 24] };
-
-  // Ian's approved notes, word for word.
-  var NOTES = [
-    {
-      id: 'p1-l1', topic: 'Prayer', page: 1, from: 1, to: 9, widen: true,
-      hear: 'Unselfed love sees the bigger picture. It\u2019s not about me. It moves from \u201cI\u201d to \u201cwe,\u201d and shows up as oneness, compassion and healing.',
-      words: 'The prayer that transforms and heals is a whole trust that all things are possible with God. It comes from getting to know God, and from love that moves from \u201cI\u201d to a \u201cwe\u201d that leaves no one out. Others may see this differently, but I\u2019ve lived it. Praying, staying awake to good, doing the work and giving ourselves fully are God\u2019s gracious gifts, and through them people have been brought closer to Christ\u2019s way of living and healing.',
-      ponder: 'Where have you seen love move from \u201cI\u201d to \u201cwe\u201d?'
-    },
-    {
-      id: 'p1-l10', topic: 'Prayer', page: 1, from: 10, to: 14,
-      hear: 'God hears what I haven\u2019t said. My longing is already a prayer, and it\u2019s safe to let God shape it before I speak or act.',
-      words: 'God already knows what you haven\u2019t said out loud. Your deepest longing is already a prayer. It\u2019s safe with God, where it can grow and be lifted before it becomes your words and actions.',
-      ponder: 'What desire would you like to trust to God today?'
-    }
-  ];
+  var DATA = window.NOTES_DATA;
+  var NOTES = DATA.notes, PAGES = DATA.pages;
+  var LAST_PAGE = Math.max.apply(null, Object.keys(PAGES).map(Number));
 
   var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var canHover = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
   var $ = function (s, r) { return (r || document).querySelector(s); };
   var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
   function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
-  function range(n) { return n.from === n.to ? 'line ' + n.from : 'lines ' + n.from + '\u2013' + n.to; }
-  function ref(n) { return 'Page ' + n.page + ', ' + range(n); }
-  function noteAt(page, line) { return NOTES.filter(function (n) { return n.page === page && line >= n.from && line <= n.to; })[0]; }
+
+  function ref(n) {
+    if (n.endPage !== n.page) return 'Page ' + n.page + ', line ' + n.from + ' to page ' + n.endPage + ', line ' + n.to;
+    return 'Page ' + n.page + ', ' + (n.from === n.to ? 'line ' + n.from : 'lines ' + n.from + '\u2013' + n.to);
+  }
+  function pos(p, l) { return p * 1000 + l; }
+  function covers(n, p, l) { var x = pos(p, l); return x >= pos(n.page, n.from) && x <= pos(n.endPage, n.to); }
+  function noteAt(p, l) { return NOTES.filter(function (n) { return covers(n, p, l); })[0]; }
+  function byId(id) { return NOTES.filter(function (n) { return n.id === id; })[0]; }
 
   // ---------- Page of lines ----------
-  var linesBox = $('[data-lines]');
-  var openId = null;
-  function lineWidth(i) { return 78 + ((i * 37) % 19); } // gentle, deterministic variety
-  function drawPage(page) {
+  var linesBox = $('[data-lines]'), pageNum = $('[data-page-num]'), pageLabel = $('[data-page-label]');
+  var prevBtn = $('[data-page-prev]'), nextBtn = $('[data-page-next]');
+  var currentPage = 1, openId = null;
+  function lineWidth(i) { return 78 + ((i * 37) % 19); }
+  function isParaEnd(p, l) { return NOTES.some(function (n) { return n.endPage === p && n.to === l; }); }
+
+  function drawPage(p) {
+    currentPage = p;
     linesBox.textContent = '';
-    var total = PAGE_LINES[page];
-    var shorts = SHORT_LINES[page] || [];
+    var total = PAGES[p];
+    pageNum.textContent = p;
+    var first = NOTES.filter(function (n) { return covers(n, p, 1) || n.page === p; })[0];
+    pageLabel.textContent = 'Page ' + p + (first ? ' \u00b7 ' + first.chapter : '');
+    prevBtn.disabled = p <= 1; nextBtn.disabled = p >= LAST_PAGE;
     var line = 1;
     while (line <= total) {
-      var n = noteAt(page, line);
-      var group;
+      var n = noteAt(p, line), group, last;
       if (n) {
-        group = el('button', 'nt-group');
+        last = n.endPage === p ? n.to : total;
+        group = el('button', 'nt-group' + (n.draft ? ' is-draft' : ''));
         group.type = 'button';
         group.dataset.note = n.id;
-        group.setAttribute('aria-label', n.topic + ', ' + ref(n) + '. Open note.');
-        group.setAttribute('aria-expanded', 'false');
+        group.setAttribute('aria-label', n.topic + ', ' + ref(n) + (n.draft ? ', draft' : '') + '. Open note.');
+        group.setAttribute('aria-expanded', n.id === openId ? 'true' : 'false');
         group.setAttribute('aria-controls', 'nt-card');
+        if (n.id === openId) group.classList.add('is-open');
         wireGroup(group, n);
       } else {
+        last = line;
+        while (last + 1 <= total && !noteAt(p, last + 1)) last++;
         group = el('div', 'nt-plain');
         group.setAttribute('aria-hidden', 'true');
       }
-      var last = n ? n.to : line;
-      if (!n) { while (last + 1 <= total && !noteAt(page, last + 1)) last++; }
       for (var i = line; i <= last; i++) {
         var row = el('span', 'nt-line');
         row.setAttribute('aria-hidden', 'true');
         var num = el('span', 'nt-ln', String(i));
         if (i !== 1 && i % 5 !== 0) num.classList.add('nt-ln-quiet');
         var stroke = el('span', 'nt-stroke');
-        stroke.style.width = (shorts.indexOf(i) > -1 ? 34 + (i % 4) * 6 : lineWidth(i)) + '%';
+        stroke.style.width = (isParaEnd(p, i) ? 34 + (i % 4) * 6 : lineWidth(i)) + '%';
         row.appendChild(num); row.appendChild(stroke);
         group.appendChild(row);
       }
@@ -74,12 +70,14 @@
       line = last + 1;
     }
   }
+  prevBtn.addEventListener('click', function () { if (currentPage > 1) drawPage(currentPage - 1); });
+  nextBtn.addEventListener('click', function () { if (currentPage < LAST_PAGE) drawPage(currentPage + 1); });
 
   function wireGroup(g, n) {
     var t = null;
-    g.addEventListener('click', function () { openNote(n, { focusCard: false, from: g }); });
+    g.addEventListener('click', function () { openNote(n, { from: g }); });
     if (canHover) {
-      g.addEventListener('mouseenter', function () { t = setTimeout(function () { if (openId !== n.id) openNote(n, { focusCard: false, from: g }); }, 450); });
+      g.addEventListener('mouseenter', function () { t = setTimeout(function () { if (openId !== n.id) openNote(n, { from: g }); }, 450); });
       g.addEventListener('mouseleave', function () { clearTimeout(t); });
     }
   }
@@ -92,14 +90,16 @@
     s.appendChild(el('p', null, text));
     return s;
   }
-  function buildCard(n, opts) {
+  function buildCard(n, id) {
     var card = el('article', 'nt-card');
-    card.id = opts && opts.id || '';
-    card.setAttribute('aria-labelledby', (card.id || n.id) + '-title');
+    card.id = id;
+    card.setAttribute('aria-labelledby', id + '-title');
     var head = el('header', 'nt-card-head');
-    head.appendChild(el('p', 'nt-kicker', n.topic));
+    var kick = el('p', 'nt-kicker', n.topic);
+    if (n.draft) { var d = el('span', 'nt-draft', 'Draft'); kick.appendChild(d); }
+    head.appendChild(kick);
     var h = el('h2', null, ref(n));
-    h.id = (card.id || n.id) + '-title';
+    h.id = id + '-title';
     head.appendChild(h);
     if (n.widen) {
       var w = el('span', 'nt-widen');
@@ -109,28 +109,28 @@
       head.appendChild(w);
     }
     card.appendChild(head);
-    card.appendChild(section('What I hear', n.hear));
-    card.appendChild(section('In my own words', n.words));
-    card.appendChild(section('To ponder', n.ponder, 'nt-ponder'));
+    if (n.hear) card.appendChild(section('What I hear in it', n.hear));
+    if (n.words) card.appendChild(section('In my own words', n.words));
+    if (n.ponder) card.appendChild(section('To ponder', n.ponder, 'nt-ponder'));
     return card;
   }
   function openNote(n, opts) {
     opts = opts || {};
     openId = n.id;
+    if (currentPage !== n.page && !covers(n, currentPage, 1)) drawPage(n.page);
     $$('.nt-group').forEach(function (g) {
       var on = g.dataset.note === n.id;
       g.classList.toggle('is-open', on);
       g.setAttribute('aria-expanded', on ? 'true' : 'false');
     });
-    var card = buildCard(n, { id: 'nt-card' });
+    var card = buildCard(n, 'nt-card');
     card.tabIndex = -1;
 
-    // A private place to think. Never saved.
     var think = el('div', 'nt-think');
     var lab = el('label', null, 'Your thoughts');
-    lab.htmlFor = 'nt-think-' + n.id;
+    lab.htmlFor = 'nt-think-ta';
     var ta = el('textarea');
-    ta.id = 'nt-think-' + n.id;
+    ta.id = 'nt-think-ta';
     ta.rows = 3;
     ta.setAttribute('aria-describedby', 'nt-think-note');
     var tn = el('p', 'nt-think-note', 'Stays on this page. Not saved anywhere.');
@@ -140,8 +140,8 @@
 
     var nav = el('div', 'nt-card-nav');
     var i = NOTES.indexOf(n);
-    if (i > 0) nav.appendChild(navBtn('\u2190 ' + ref(NOTES[i - 1]), NOTES[i - 1]));
-    if (i < NOTES.length - 1) nav.appendChild(navBtn(ref(NOTES[i + 1]) + ' \u2192', NOTES[i + 1]));
+    if (i > 0) nav.appendChild(navBtn('\u2190 Previous', NOTES[i - 1]));
+    if (i < NOTES.length - 1) nav.appendChild(navBtn('Next \u2192', NOTES[i + 1]));
     card.appendChild(nav);
 
     slot.textContent = '';
@@ -155,12 +155,13 @@
       card.classList.add('nt-lift');
     }
     if (history.replaceState) history.replaceState(null, '', '#' + n.id);
-    if (window.matchMedia('(max-width: 859px)').matches) card.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'start' });
+    if (window.matchMedia('(max-width: 859px)').matches || opts.scroll) card.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'start' });
     if (opts.focusCard) card.focus({ preventScroll: true });
   }
   function navBtn(label, n) {
     var b = el('button', 'nt-btn nt-btn-quiet', label);
     b.type = 'button';
+    b.setAttribute('aria-label', label.replace(/[\u2190\u2192]/g, '').trim() + ': ' + ref(n));
     b.addEventListener('click', function () { openNote(n, { focusCard: true }); });
     return b;
   }
@@ -171,43 +172,50 @@
     e.preventDefault();
     msg.textContent = '';
     var nums = ($('#nt-goto-input').value.match(/\d+/g) || []).map(Number);
-    if (nums.length < 2) { msg.textContent = 'Try a page and a line, like 1, 10.'; return; }
-    var page = nums[0], line = nums[1];
-    var n = noteAt(page, line);
+    if (!nums.length) { msg.textContent = 'Try a page and a line, like 1, 10.'; return; }
+    var page = nums[0], line = nums.length > 1 ? nums[1] : null;
+    var n = line ? noteAt(page, line) : NOTES.filter(function (x) { return x.page === page; })[0];
     if (n) { msg.textContent = 'Opening ' + ref(n).toLowerCase() + '.'; openNote(n, { focusCard: true }); return; }
-    var near = nearest(page, line);
-    msg.textContent = 'There are no notes for page ' + page + ', line ' + line + ' yet. The road continues. The nearest note is ' + ref(near).toLowerCase() + '. ';
+    var near = nearest(page, line || 1);
+    msg.textContent = 'There are no notes for page ' + page + (line ? ', line ' + line : '') + ' yet. The road continues. The nearest note is ' + ref(near).toLowerCase() + '. ';
     var b = el('button', 'nt-linkbtn', 'Open it');
     b.type = 'button';
     b.addEventListener('click', function () { openNote(near, { focusCard: true }); });
     msg.appendChild(b);
   });
   function nearest(page, line) {
-    var best = NOTES[0], bd = Infinity;
+    var x = pos(page, line), best = NOTES[0], bd = Infinity;
     NOTES.forEach(function (n) {
-      var d = Math.abs(n.page - page) * 1000 + (line < n.from ? n.from - line : line > n.to ? line - n.to : 0);
+      var a = pos(n.page, n.from), z = pos(n.endPage, n.to);
+      var d = x < a ? a - x : x > z ? x - z : 0;
       if (d < bd) { bd = d; best = n; }
     });
     return best;
   }
 
   // ---------- Read through ----------
-  var read = $('[data-read]');
-  NOTES.forEach(function (n) { read.appendChild(buildCard(n, { id: 'read-' + n.id })); });
+  var read = $('[data-read]'), lastChapter = null;
+  NOTES.forEach(function (n) {
+    if (n.chapter !== lastChapter) { read.appendChild(el('h2', 'nt-chapter', n.chapter)); lastChapter = n.chapter; }
+    read.appendChild(buildCard(n, 'read-' + n.id));
+  });
 
   // ---------- Gather ----------
-  var pick = $('[data-gather-pick]'), gather = $('[data-gather]');
-  NOTES.forEach(function (n, i) { var o = el('option', null, n.topic + ': ' + ref(n).toLowerCase()); o.value = i; pick.appendChild(o); });
+  var pick = $('[data-gather-pick]'), gather = $('[data-gather]'), og = null;
+  NOTES.forEach(function (n, i) {
+    if (!og || og.label !== n.chapter) { og = el('optgroup'); og.label = n.chapter; pick.appendChild(og); }
+    var o = el('option', null, ref(n) + (n.draft ? ' (draft)' : '')); o.value = i; og.appendChild(o);
+  });
   function drawGather() {
     var n = NOTES[+pick.value];
     gather.textContent = '';
     gather.appendChild(el('p', 'nt-g-ref', n.topic + ' \u00b7 ' + ref(n)));
-    gather.appendChild(el('p', 'nt-g-ponder', n.ponder));
+    gather.appendChild(el('p', 'nt-g-ponder', n.ponder || n.hear));
     gather.appendChild(el('p', 'nt-g-foot', 'Notes Along the Way \u00b7 unfoldinggood.org'));
   }
   pick.addEventListener('change', drawGather);
   drawGather();
-  $('[data-gather-print]').addEventListener('click', function () { document.body.classList.add('nt-printing'); window.print(); setTimeout(function () { document.body.classList.remove('nt-printing'); }, 500); });
+  $('[data-gather-print]').addEventListener('click', function () { window.print(); });
   $('[data-gather-full]').addEventListener('click', function () { if (gather.requestFullscreen) gather.requestFullscreen(); else gather.focus(); });
 
   // ---------- Tabs ----------
@@ -233,6 +241,6 @@
 
   // ---------- Start ----------
   drawPage(1);
-  var fromHash = NOTES.filter(function (n) { return '#' + n.id === location.hash; })[0];
+  var fromHash = byId(location.hash.slice(1));
   if (fromHash) openNote(fromHash, {});
 })();

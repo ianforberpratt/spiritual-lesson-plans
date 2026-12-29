@@ -21,6 +21,7 @@
   <a class="nt-brand" href="/">Unfolding <strong>Good</strong></a>
   <span class="nt-preview-tag">Preview</span>
 </header>
+<p class="nt-preview-note">Preview for review: notes after page 1 are drafts, and their line numbers are estimates still to be checked against the book.</p>
 
 <main id="nt-main" tabindex="-1">
 
@@ -35,8 +36,9 @@
     <details class="nt-begin">
       <summary>Before You Begin</summary>
       <div class="nt-begin-body">
-        <p>This is a set of notes, written in my language. It is how I see things today. It doesn’t stand in for one word of Mary Baker Eddy’s <cite>Science and Health with Key to the Scriptures</cite>. If something here seems to pull against her words, go with the book and your own prayerful study.</p>
-        <p>I offer this as a fellow student who is still learning. You may hear something in a passage that I missed entirely, and I hope you do.</p>
+        <p>This is a set of notes, written in my language. It is how I see things today.</p>
+        <p>It is not a translation, a replacement or a creed. It doesn’t stand in for one word of Mary Baker Eddy’s <cite>Science and Health with Key to the Scriptures</cite>. Please always read it with the original open beside you. If something here seems to pull against her words, go with the book and your own prayerful study.</p>
+        <p>I offer this as a fellow student who is still learning. Some of what I see may deepen, and some I may see differently next year. You may hear something in a passage that I missed entirely, and I hope you do.</p>
         <p>My only aim is to open another door into these ideas, with love, for whoever might want to walk through it.</p>
         <p class="nt-sign">Ian</p>
       </div>
@@ -74,9 +76,15 @@
       <p class="nt-goto-msg" id="nt-goto-msg" aria-live="polite" data-goto-msg></p>
     </form>
 
+    <div class="nt-pager">
+      <button type="button" class="nt-btn nt-btn-quiet" data-page-prev aria-label="Previous page">&larr;</button>
+      <p class="nt-pager-label" data-page-label aria-live="polite">Page 1</p>
+      <button type="button" class="nt-btn nt-btn-quiet" data-page-next aria-label="Next page">&rarr;</button>
+    </div>
+
     <div class="nt-explore">
-      <div class="nt-page" data-page aria-label="Page 1, drawn as numbered lines. Passages with notes glow.">
-        <p class="nt-page-num" aria-hidden="true">1</p>
+      <div class="nt-page" data-page aria-label="A page drawn as numbered lines. Passages with notes glow.">
+        <p class="nt-page-num" aria-hidden="true" data-page-num>1</p>
         <div class="nt-lines" data-lines></div>
       </div>
       <div class="nt-card-slot" data-card-slot aria-live="polite">
@@ -110,6 +118,7 @@
   </footer>
 </main>
 
+<script src="/assets/js/notes-data.js"></script>
 <script src="/assets/js/notes.js"></script>
 </body>
 </html>
