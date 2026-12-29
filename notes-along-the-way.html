@@ -16,7 +16,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;0,6..72,500;1,6..72,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/css/notes.css">
 </head>
-<body>
+<body class="is-gated">
 <a class="nt-skip" href="#nt-main">Skip to main content</a>
 <div class="nt-sky" aria-hidden="true"></div>
 
@@ -28,7 +28,7 @@
     </a>
     <span class="nt-preview-tag">Preview</span>
 
-    <div class="nt-search" data-search>
+    <div class="nt-search" data-search data-gated>
       <label class="nt-sr" for="nt-q">Find a page, a line or a word in the notes</label>
       <svg class="nt-search-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
       <input id="nt-q" type="search" autocomplete="off" spellcheck="false"
@@ -91,7 +91,7 @@
     </dl>
   </div>
 
-  <nav class="nt-rail" aria-label="Pages with notes">
+  <nav class="nt-rail" aria-label="Pages with notes" data-gated>
     <div class="nt-rail-track" data-rail></div>
   </nav>
 </header>
@@ -110,8 +110,8 @@
     </div>
 
     <div class="nt-intro-grid">
-      <details class="nt-begin">
-        <summary>Before You Begin</summary>
+      <section class="nt-begin" aria-labelledby="h-begin">
+        <h2 class="nt-begin-h" id="h-begin">Before You Begin</h2>
         <div class="nt-begin-body">
           <p>This is a set of notes, written in my language. It is how I see things today.</p>
           <p>It is not a translation, a replacement or a creed. It doesn’t stand in for one word of Mary Baker Eddy’s <cite>Science and Health with Key to the Scriptures</cite>. Please always read it with the original open beside you. If something here seems to pull against her words, go with the book and your own prayerful study.</p>
@@ -119,20 +119,30 @@
           <p>My only aim is to open another door into these ideas, with love, for whoever might want to walk through it.</p>
           <p class="nt-sign">Ian</p>
         </div>
-      </details>
-      <details class="nt-begin">
-        <summary>How to use these notes</summary>
+      </section>
+      <section class="nt-begin" aria-labelledby="h-how">
+        <h2 class="nt-begin-h" id="h-how">How to use these notes</h2>
         <ol class="nt-steps">
           <li>Read the passage in <cite>Science and Health</cite> first.</li>
           <li>Sit with what you hear before reading what I hear.</li>
           <li>Read my notes beside the book.</li>
           <li>Take the question with you.</li>
         </ol>
-      </details>
+      </section>
+
+      <form class="nt-gate" data-gate>
+        <label class="nt-agree">
+          <input type="checkbox" data-agree>
+          <span class="nt-agree-box" aria-hidden="true"></span>
+          <span>I’ve read these words, and I understand what Ian is trying to say: these are one student’s notes, to be read with <cite>Science and Health</cite> open beside them.</span>
+        </label>
+        <button type="submit" class="nt-btn" data-gate-btn disabled>Open the notes</button>
+        <p class="nt-gate-note">Asked each visit, because nothing on this page is saved.</p>
+      </form>
     </div>
   </section>
 
-  <div class="nt-modes nt-wrap">
+  <div class="nt-modes nt-wrap" data-gated id="nt-start" tabindex="-1">
     <div class="nt-tabs" role="tablist" aria-label="Ways to use these notes">
       <button type="button" role="tab" class="nt-tab" id="tab-explore" aria-controls="view-explore" aria-selected="true">
         <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg>Explore</button>
@@ -145,7 +155,7 @@
   </div>
 
   <!-- EXPLORE -->
-  <section class="nt-view nt-wrap" id="view-explore" role="tabpanel" aria-labelledby="tab-explore">
+  <section class="nt-view nt-wrap" id="view-explore" data-gated role="tabpanel" aria-labelledby="tab-explore">
     <div class="nt-explore">
       <div class="nt-page-col">
         <p class="nt-hint" data-hint>Open your book to page 1. Touch a glowing line.</p>
@@ -174,7 +184,7 @@
   </section>
 
   <!-- READ THROUGH -->
-  <section class="nt-view nt-wrap" id="view-read" role="tabpanel" aria-labelledby="tab-read" hidden>
+  <section class="nt-view nt-wrap" id="view-read" data-gated role="tabpanel" aria-labelledby="tab-read" hidden>
     <div class="nt-read-layout">
       <nav class="nt-toc" aria-label="Chapters and pages" data-toc></nav>
       <div class="nt-read" data-read></div>
@@ -182,7 +192,7 @@
   </section>
 
   <!-- GATHER -->
-  <section class="nt-view nt-wrap" id="view-gather" role="tabpanel" aria-labelledby="tab-gather" hidden>
+  <section class="nt-view nt-wrap" id="view-gather" data-gated role="tabpanel" aria-labelledby="tab-gather" hidden>
     <div class="nt-gather-head">
       <div>
         <h2>Gather for a class</h2>

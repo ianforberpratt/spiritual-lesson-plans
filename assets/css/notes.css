@@ -403,3 +403,20 @@ body.is-presenting .nt-toast { display: none; }
   .nt-print .p-lines { border-bottom: 1px solid #bbb; height: 22pt; }
   .nt-print footer { margin-top: 16pt; font: 9pt var(--sans); color: #444; }
 }
+
+/* ---------- Gentle gate: the notes open after the reader has read the framing ---------- */
+body.is-gated [data-gated] { display: none !important; }
+.nt-begin-h { margin: 0; padding: 16px 22px; font: 500 calc(1.25rem * var(--scale)) var(--serif); border-bottom: 1px solid var(--line); }
+.nt-gate { margin-top: 8px; padding: 22px 24px; border-radius: var(--radius); background: var(--surface); border: 1px solid var(--line); box-shadow: var(--shadow); display: grid; gap: 16px; justify-items: start; position: relative; overflow: hidden; }
+.nt-gate::before { content: ""; position: absolute; inset: 0 0 auto; height: 4px; background: var(--dawn); }
+body:not(.is-gated) .nt-gate { display: none; }
+.nt-agree { display: grid; grid-template-columns: 30px 1fr; gap: 14px; align-items: start; cursor: pointer; font: 400 calc(1.15rem * var(--scale))/1.55 var(--serif); }
+.nt-agree input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.nt-agree-box { width: 28px; height: 28px; margin-top: 1px; border-radius: 8px; border: 2px solid var(--stroke-strong); background: var(--surface2); display: grid; place-items: center; transition: background .2s, border-color .2s; }
+.nt-agree-box::after { content: ""; width: 8px; height: 14px; border: solid var(--accent-ink); border-width: 0 3px 3px 0; transform: rotate(45deg) translate(-1px, -2px); opacity: 0; transition: opacity .2s; }
+.nt-agree input:checked + .nt-agree-box { background: var(--accent); border-color: var(--accent); }
+.nt-agree input:checked + .nt-agree-box::after { opacity: 1; }
+.nt-agree input:focus-visible + .nt-agree-box { outline: 3px solid var(--accent); outline-offset: 3px; }
+.nt-gate .nt-btn:disabled { opacity: .45; cursor: default; transform: none; box-shadow: none; }
+.nt-gate-note { margin: 0; font-size: .95rem; color: var(--muted); }
+.nt-opened { animation: nt-fade .8s ease; }

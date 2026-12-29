@@ -44,6 +44,7 @@
   function toast(msg) { var t = $('[data-toast]'); t.textContent = msg; t.classList.add('on'); clearTimeout(toast.t); toast.t = setTimeout(function () { t.classList.remove('on'); }, 2200); }
 
   // ---------- Sticky offsets ----------
+  function gated() { return document.body.classList.contains('is-gated'); }
   function measure() { document.documentElement.style.setProperty('--top-h', $('.nt-top').offsetHeight + 'px'); }
   window.addEventListener('resize', measure);
 
@@ -604,7 +605,7 @@
 
   // ---------- Keyboard ----------
   document.addEventListener('keydown', function (e) {
-    if (!pv.hidden || e.metaKey || e.ctrlKey || e.altKey) return;
+    if (gated() || !pv.hidden || e.metaKey || e.ctrlKey || e.altKey) return;
     var tag = (e.target.tagName || '').toLowerCase();
     if ((tag === 'input' && !/checkbox|radio|button/.test(e.target.type)) || tag === 'textarea' || tag === 'select') return;
     var k = e.key;
@@ -623,8 +624,20 @@
 
   // ---------- Start ----------
   drawRail(); drawPage('1'); progress(); syncGather(); measure();
-  var h = byId(location.hash.slice(1));
-  if (h && readable(h)) openNote(h, { scroll: false });
-  window.addEventListener('hashchange', function () { var n = byId(location.hash.slice(1)); if (n && readable(n) && n.id !== S.openId) { setView('explore'); openNote(n, {}); } });
+  // Gentle gate: the notes stay hidden until the reader has read the framing and agreed.
+  var agree = $('[data-agree]'), gateBtn = $('[data-gate-btn]');
+  agree.addEventListener('change', function () { gateBtn.disabled = !agree.checked; });
+  $('[data-gate]').addEventListener('submit', function (e) {
+    e.preventDefault();
+    if (!agree.checked) return;
+    document.body.classList.remove('is-gated');
+    measure(); drawRail(); drawPage(S.page); progress();
+    $$('[data-gated]').forEach(function (x) { x.classList.add('nt-opened'); });
+    var h = byId(location.hash.slice(1));
+    if (h && readable(h)) openNote(h, { scroll: false });
+    scrollToEl($('#nt-start'));
+    $('#nt-start').focus({ preventScroll: true });
+  });
+  window.addEventListener('hashchange', function () { if (gated()) return; var n = byId(location.hash.slice(1)); if (n && readable(n) && n.id !== S.openId) { setView('explore'); openNote(n, {}); } });
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(measure);
 })();
