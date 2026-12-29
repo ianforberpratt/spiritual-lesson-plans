@@ -34,11 +34,12 @@
   function isDraft(n) { return n.status === 'draft' || n.status === 'confirm'; }
   function pageWord(p) { return 'page ' + p; }
   function ref(n, cap) {
-    var s = n.endPage !== n.page ? pageWord(n.page) + ', line ' + n.start + ' to ' + pageWord(n.endPage) + ', line ' + n.end
+    var s = n.start === 0 ? pageWord(n.page) + ', opening quotation' : n.endPage !== n.page ? pageWord(n.page) + ', line ' + n.start + ' to ' + pageWord(n.endPage) + ', line ' + n.end
       : pageWord(n.page) + ', ' + (n.start === n.end ? 'line ' + n.start : 'lines ' + n.start + '\u2013' + n.end);
     return cap === false ? s : s.charAt(0).toUpperCase() + s.slice(1);
   }
-  function shortRef(n) { return 'p. ' + n.page + (n.endPage !== n.page ? ':' + n.start + '\u2013' + n.endPage + ':' + n.end : ':' + n.start + (n.end !== n.start ? '\u2013' + n.end : '')); }
+  function shortRef(n) { if (n.start === 0) return 'p. ' + n.page + ' quotation'; return 'p. ' + n.page + (n.endPage !== n.page ? ':' + n.start + '\u2013' + n.endPage + ':' + n.end : ':' + n.start + (n.end !== n.start ? '\u2013' + n.end : '')); }
+  function coverage() { var nums = ORDER.filter(function (k) { return /^\d+$/.test(k); }); return 'pages vii\u2013xii and 1\u2013' + nums[nums.length - 1]; }
   function chapterShort(c) { return c.replace(/^Chapter \w+: /, ''); }
   function toast(msg) { var t = $('[data-toast]'); t.textContent = msg; t.classList.add('on'); clearTimeout(toast.t); toast.t = setTimeout(function () { t.classList.remove('on'); }, 2200); }
 
@@ -98,7 +99,7 @@
     $('[data-hint]').textContent = 'Open your book to page ' + pg.key + '. Touch a glowing line.';
     $('[data-page-prev]').disabled = pidx(S.page) <= 0;
     $('[data-page-next]').disabled = pidx(S.page) >= ORDER.length - 1;
-    var line = 1;
+    var line = ALL.some(function (x) { return x.page === S.page && x.start === 0; }) ? 0 : 1;
     while (line <= pg.lines) {
       var n = at(S.page, line), group, last;
       last = n ? (n.endPage === S.page ? n.end : pg.lines) : line;
@@ -121,11 +122,12 @@
       }
       for (var i = line; i <= last; i++) {
         var row = el('span', 'nt-line'); row.setAttribute('aria-hidden', 'true');
-        var num = el('span', 'nt-ln', String(i));
+        var num = el('span', 'nt-ln', i === 0 ? '' : String(i));
         if (i !== 1 && i % 5 !== 0) num.classList.add('nt-ln-quiet');
         var st = el('span', 'nt-stroke');
         var paraEnd = ALL.some(function (x) { return x.endPage === S.page && x.end === i; });
-        st.style.width = (paraEnd ? 30 + (i % 4) * 7 : lineWidth(S.page, i)) + '%';
+        st.style.width = (i === 0 ? 46 : paraEnd ? 30 + (i % 4) * 7 : lineWidth(S.page, i)) + '%';
+        if (i === 0) { row.classList.add('nt-line-quote'); }
         row.appendChild(num); row.appendChild(st); group.appendChild(row);
       }
       linesBox.appendChild(group);
@@ -332,7 +334,7 @@
   }
   function search(s) {
     var out = [], r = parseRef(s);
-    if (r && r.bad) out.push({ empty: 'There’s no page ' + r.bad + ' in these notes yet. They cover pages vii to xii and 1 to 23.' });
+    if (r && r.bad) { out.push({ empty: 'There’s no page ' + r.bad + ' in these notes yet. They cover ' + coverage() + '.' }); return out; }
     else if (r) {
       var n = r.line ? at(r.page, r.line) : notes().filter(function (x) { return x.page === r.page; })[0];
       if (n && readable(n)) out.push({ note: n, label: 'Go to ' + ref(n, false), text: n.title || n.hear });
@@ -558,7 +560,7 @@
     var bar = el('span', 'nt-progress-bar'); bar.setAttribute('aria-hidden', 'true');
     var fill = el('span'); fill.style.width = (list.length ? 100 * seen / list.length : 0) + '%'; bar.appendChild(fill);
     p.appendChild(bar);
-    p.appendChild(document.createTextNode(seen ? seen + ' of ' + list.length + ' notes opened' : list.length + ' notes \u00b7 pages vii\u2013xii and 1\u201323'));
+    p.appendChild(document.createTextNode(seen ? seen + ' of ' + list.length + ' notes opened' : list.length + ' notes \u00b7 ' + coverage()));
   }
 
   // ---------- Settings ----------
