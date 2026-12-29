@@ -520,14 +520,14 @@ sub head_common {
 <meta property="og:url" content="$a{canonical}">
 <meta property="og:title" content="$a{title}">
 <meta property="og:description" content="$a{description}">
-<meta property="og:image" content="$SITE_ORIGIN/assets/img/og-image.png?v=3">
+<meta property="og:image" content="$SITE_ORIGIN/assets/img/og-image.png?v=4">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Unfolding Good">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="$a{title}">
 <meta name="twitter:description" content="$a{description}">
-<meta name="twitter:image" content="$SITE_ORIGIN/assets/img/og-image.png?v=3">
+<meta name="twitter:image" content="$SITE_ORIGIN/assets/img/og-image.png?v=4">
 <meta name="twitter:image:alt" content="Unfolding Good">
 <meta name="theme-color" content="#FFFFFF">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><circle cx=%2250%22 cy=%2250%22 r=%2245%22 fill=%22%23E8A94C%22/></svg>">

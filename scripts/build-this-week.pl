@@ -245,13 +245,13 @@ my $page = <<"HTML";
 <meta property="og:url" content="$SITE/this-week">
 <meta property="og:title" content="@{[ esc($og_title) ]}">
 <meta property="og:description" content="@{[ esc($desc) ]}">
-<meta property="og:image" content="$SITE/assets/img/og-image.png?v=3">
+<meta property="og:image" content="$SITE/assets/img/og-image.png?v=4">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="@{[ esc($og_title) ]}">
 <meta name="twitter:description" content="@{[ esc($desc) ]}">
-<meta name="twitter:image" content="$SITE/assets/img/og-image.png?v=3">
+<meta name="twitter:image" content="$SITE/assets/img/og-image.png?v=4">
 <meta name="theme-color" content="#FFFFFF">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><circle cx=%2250%22 cy=%2250%22 r=%2245%22 fill=%22%23E8A94C%22/></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
