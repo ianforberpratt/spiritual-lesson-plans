@@ -230,7 +230,7 @@
     var tk = $('.nt-ticks i[data-id="' + id + '"]'); if (tk) tk.classList.add('is-cur', 'is-seen');
     var list = notes(), seen = list.filter(function (x) { return S.seen[x.id]; }).length;
     $('[data-seen]').textContent = seen + ' of ' + list.length + ' notes read';
-    clearTimeout(hashT); hashT = setTimeout(function () { if (history.replaceState && S.cur) history.replaceState(null, '', '#' + S.cur); }, 400);
+    clearTimeout(hashT); hashT = setTimeout(function () { if (history.replaceState && S.cur) { try { history.replaceState(null, '', '#' + S.cur); } catch (err) { /* a translated copy may not allow it */ } } }, 400);
   }
   function drawMap() {
     var map = $('[data-map]'); map.textContent = '';
