@@ -206,17 +206,28 @@
     document.body.dataset.chap = i;
     root.style.setProperty('--cc', 'var(--c' + i + ')');
     folioChap.textContent = chapterShort(chap);
+    pbChap.textContent = chapterShort(chap).replace(' and Eucharist', '');
     $$('.nt-chapnav button').forEach(function (b) { b.setAttribute('aria-current', b.dataset.chap === chap ? 'true' : 'false'); });
     $$('.nt-map-ch').forEach(function (m) { m.classList.toggle('is-here', m.dataset.chap === chap); });
     placeInk();
   }
+  var pbFolio = $('[data-pb-folio]'), pbChap = $('[data-pb-chap]');
+  function rollOne(f, p, up) {
+    f.classList.toggle('is-up', up);
+    if (!moving()) { f.textContent = ''; f.appendChild(el('span', null, p)); return; }
+    $$('span', f).forEach(function (x) {
+      if (x.classList.contains('out')) f.removeChild(x);
+      else { x.classList.remove('in'); x.classList.add('out'); setTimeout(function () { if (x.parentNode) x.parentNode.removeChild(x); }, 650); }
+    });
+    f.appendChild(el('span', 'in', p));
+  }
+  var sizer = document.createElement('canvas').getContext('2d');
+  function sizePb(p) { sizer.font = getComputedStyle(pbFolio).font; pbFolio.style.width = Math.ceil(sizer.measureText(p).width + 2) + 'px'; }
   function rollFolio(p) {
     if (p === shownPage) return;
     var up = pidx(p) < pidx(shownPage); shownPage = p;
-    folio.classList.toggle('is-up', up);
-    if (!moving()) { folio.textContent = ''; folio.appendChild(el('span', null, p)); return; }
-    $$('span', folio).forEach(function (s) { if (s.classList.contains('out')) s.remove(); else { s.classList.remove('in'); s.classList.add('out'); setTimeout(function () { s.remove(); }, 650); } });
-    folio.appendChild(el('span', 'in', p));
+    rollOne(folio, p, up); rollOne(pbFolio, p, up);
+    sizePb(p);
   }
   var hashT = null;
   function setCurrent(id) {
@@ -582,13 +593,37 @@
     $$('[data-next]', st).forEach(function (b) { b.addEventListener('click', function () { showStep(i + 1); }); });
     $$('[data-back]', st).forEach(function (b) { b.addEventListener('click', function () { showStep(i - 1); }); });
   });
+  // ---------- Phone page bar: where to open your book, and a thumb-friendly way around ----------
+  var pbOpen = $('[data-pb-open]'), sheet = $('[data-pagesheet]');
+  function closeSheet() { sheet.hidden = true; pbOpen.setAttribute('aria-expanded', 'false'); }
+  $('[data-pb-prev]').addEventListener('click', function () { closeSheet(); step(-1); });
+  $('[data-pb-next]').addEventListener('click', function () { closeSheet(); step(1); });
+  pbOpen.addEventListener('click', function () {
+    var open = sheet.hidden; sheet.hidden = !open; pbOpen.setAttribute('aria-expanded', String(open));
+    if (!open) return;
+    var ul = $('[data-pb-chapters]'); ul.textContent = '';
+    var cur = byId(S.cur);
+    CHAPTERS.forEach(function (chap, i) {
+      var li = el('li'), b = el('button', 'c' + (i % 4), chapterShort(chap)); b.type = 'button';
+      if (cur && cur.chapter === chap) b.setAttribute('aria-current', 'true');
+      b.addEventListener('click', function () { closeSheet(); goChapter(chap); });
+      li.appendChild(b); ul.appendChild(li);
+    });
+    var f = $('button', ul); if (f) f.focus();
+  });
+  document.addEventListener('click', function (e) { if (!sheet.hidden && !sheet.contains(e.target) && !pbOpen.contains(e.target)) closeSheet(); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !sheet.hidden) { closeSheet(); pbOpen.focus(); } });
+  function typing(t) { return t && (t.tagName === 'TEXTAREA' || (t.tagName === 'INPUT' && !/checkbox|radio|button|submit/.test(t.type))); }
+  document.addEventListener('focusin', function (e) { document.body.classList.toggle('is-typing', !!typing(e.target)); });
+  document.addEventListener('focusout', function () { setTimeout(function () { if (!typing(document.activeElement)) document.body.classList.remove('is-typing'); }, 0); });
+
   var agree = $('[data-agree]'), gateBtn = $('[data-gate-btn]');
   agree.addEventListener('change', function () { gateBtn.disabled = !agree.checked; });
   $('[data-gate]').addEventListener('submit', function (e) {
     e.preventDefault();
     if (!agree.checked) return;
     document.body.classList.remove('is-gated');
-    measure(); render();
+    measure(); render(); sizePb(shownPage);
     var h = byId(location.hash.slice(1));
     if (h && readable(h)) requestAnimationFrame(function () { goTo(h.id); });
     else { scrollToEl($('#nt-start')); $('#nt-start').focus({ preventScroll: true }); }

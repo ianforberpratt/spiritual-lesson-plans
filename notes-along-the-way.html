@@ -273,6 +273,19 @@
 </div>
 
 <div class="nt-print" data-print-view aria-hidden="true"></div>
+<nav class="nt-pagebar" data-pagebar aria-label="Where you are in your book">
+  <button type="button" class="nt-pb-step" data-pb-prev aria-label="Previous note"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>
+  <button type="button" class="nt-pb-main" data-pb-open aria-expanded="false" aria-controls="nt-pagesheet">
+    <span class="nt-pb-k">Open your book to</span>
+    <span class="nt-pb-line">page <span class="nt-pb-num" data-pb-folio><span>vii</span></span><span class="nt-pb-chap" data-pb-chap></span></span>
+  </button>
+  <button type="button" class="nt-pb-step" data-pb-next aria-label="Next note"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
+</nav>
+<div class="nt-pagesheet" id="nt-pagesheet" data-pagesheet hidden>
+  <p class="nt-pb-k">Go to a chapter</p>
+  <ul data-pb-chapters></ul>
+</div>
+
 <div class="nt-toast" data-toast role="status" aria-live="polite"></div>
 
 <script src="/assets/js/notes-data.js"></script>

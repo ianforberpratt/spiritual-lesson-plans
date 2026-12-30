@@ -402,6 +402,37 @@ body.is-presenting .nt-toast { display: none; }
 .nt-toast.on { opacity: 1; transform: translate(-50%, 0); }
 .nt-print { display: none; }
 
+/* ---------- Phone page bar ---------- */
+.nt-pagebar, .nt-pagesheet { display: none; }
+@media (max-width: 1180px) {
+  body:not(.is-gated) .nt-pagebar { display: flex; }
+  .nt-pagebar { position: fixed; left: 50%; bottom: max(12px, env(safe-area-inset-bottom)); z-index: 60; transform: translateX(-50%); align-items: center; gap: 4px; width: min(440px, calc(100% - 24px)); padding: 6px; border-radius: 20px; background: color-mix(in srgb, var(--surface) 92%, transparent); border: 1px solid var(--line); box-shadow: var(--shadow-lift); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); transition: opacity .3s, transform .4s var(--ease); }
+  body.is-typing .nt-pagebar, body:has(.nt-drawer:not([hidden])) .nt-pagebar, body.is-presenting .nt-pagebar { opacity: 0; pointer-events: none; transform: translate(-50%, 140%); }
+  .nt-pb-step { flex: none; display: grid; place-items: center; width: 44px; height: 44px; border: 0; border-radius: 14px; background: transparent; color: var(--ink2); cursor: pointer; }
+  .nt-pb-step svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .nt-pb-step:active, .nt-pb-main:active { background: color-mix(in srgb, var(--cc, var(--accent)) 10%, transparent); }
+  .nt-pb-main { flex: 1; min-width: 0; display: grid; justify-items: center; gap: 1px; padding: 4px 8px; border: 0; border-radius: 14px; background: transparent; color: var(--ink); cursor: pointer; font: inherit; }
+  .nt-pb-k { font: 600 .66rem/1.2 var(--sans); letter-spacing: .14em; text-transform: uppercase; color: var(--muted); margin: 0; }
+  .nt-pb-line { display: flex; align-items: center; gap: 6px; max-width: 100%; font: italic 400 1.05rem/1.2 var(--serif); color: var(--muted); white-space: nowrap; }
+  .nt-pb-num { position: relative; display: inline-block; height: 1.7rem; overflow: hidden; transition: width .4s var(--ease); font: 500 1.45rem/1.7rem var(--serif); font-style: normal; color: var(--cc, var(--ink)); }
+  .nt-pb-num span { position: absolute; left: 0; top: 0; }
+  .nt-pb-num span.in { animation: nt-roll-in .6s var(--ease) both; }
+  .nt-pb-num span.out { animation: nt-roll-out .6s var(--ease) both; }
+  .nt-pb-num.is-up span.in { animation-name: nt-roll-in-up; }
+  .nt-pb-num.is-up span.out { animation-name: nt-roll-out-up; }
+  .nt-pb-chap { overflow: hidden; text-overflow: ellipsis; font: 400 .95rem/1.2 var(--sans); font-style: normal; color: var(--ink2); }
+  .nt-pb-chap:not(:empty)::before { content: "\00b7"; margin-right: 6px; color: var(--muted); }
+  .nt-pagesheet:not([hidden]) { display: block; position: fixed; left: 50%; bottom: calc(max(12px, env(safe-area-inset-bottom)) + 70px); z-index: 61; transform: translateX(-50%); width: min(440px, calc(100% - 24px)); padding: 16px; border-radius: 20px; background: var(--surface); border: 1px solid var(--line); box-shadow: var(--shadow-lift); animation: nt-sheet-in .35s var(--ease) both; }
+  .nt-pagesheet ul { list-style: none; margin: 10px 0 0; padding: 0; display: grid; gap: 6px; }
+  .nt-pagesheet button { width: 100%; min-height: 48px; padding: 0 14px; text-align: left; border: 1px solid var(--line); border-left: 4px solid var(--c); border-radius: 12px; background: transparent; color: var(--ink); font: 400 1.05rem var(--serif); cursor: pointer; }
+  .nt-pagesheet button[aria-current="true"] { background: color-mix(in srgb, var(--c) 10%, transparent); }
+  .nt-pagesheet .c0 { --c: var(--c0); } .nt-pagesheet .c1 { --c: var(--c1); } .nt-pagesheet .c2 { --c: var(--c2); } .nt-pagesheet .c3 { --c: var(--c3); }
+  body:not(.is-gated) .nt-foot { padding-bottom: 110px; }
+  body:not(.is-gated) .nt-toast { bottom: 96px; }
+}
+@keyframes nt-sheet-in { from { opacity: 0; transform: translate(-50%, 12px); } to { opacity: 1; transform: translate(-50%, 0); } }
+@media (prefers-reduced-motion: reduce) { .nt-pagesheet:not([hidden]) { animation: none; } }
+
 /* ---------- Smaller screens ---------- */
 @media (max-width: 1180px) {
   .nt-reader { grid-template-columns: minmax(0, 1fr); }
