@@ -624,6 +624,17 @@
 
   // ---------- Start ----------
   drawRail(); drawPage('1'); progress(); syncGather(); measure();
+  // Three-step opening: What this is, Before You Begin, How to use (with the agreement).
+  var steps = $$('[data-step]'), dots = $$('.nt-flow-dots li');
+  function showStep(i) {
+    steps.forEach(function (st, k) { st.hidden = k !== i; });
+    dots.forEach(function (d, k) { d.classList.toggle('is-on', k === i); d.classList.toggle('is-done', k < i); if (k === i) d.setAttribute('aria-current', 'step'); else d.removeAttribute('aria-current'); });
+    var h = steps[i].querySelector('h2'); scrollToEl($('[data-flow]')); h.focus({ preventScroll: true });
+  }
+  steps.forEach(function (st, i) {
+    $$('[data-next]', st).forEach(function (b) { b.addEventListener('click', function () { showStep(i + 1); }); });
+    $$('[data-back]', st).forEach(function (b) { b.addEventListener('click', function () { showStep(i - 1); }); });
+  });
   // Gentle gate: the notes stay hidden until the reader has read the framing and agreed.
   var agree = $('[data-agree]'), gateBtn = $('[data-gate-btn]');
   agree.addEventListener('change', function () { gateBtn.disabled = !agree.checked; });
