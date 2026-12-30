@@ -150,6 +150,11 @@ html.has-lantern .nt-lantern { opacity: 1; }
 .nt-switch input:checked + .nt-switch-ui { background: var(--accent); }
 .nt-switch input:checked + .nt-switch-ui::after { transform: translateX(18px); }
 .nt-switch input:focus-visible + .nt-switch-ui { outline: 3px solid var(--accent); outline-offset: 3px; }
+.nt-lang h2 { margin: 0; font: 500 1.2rem var(--serif); width: 100%; }
+.nt-lang p { margin: 0; max-width: 760px; font-size: .98rem; line-height: 1.5; }
+.nt-lang-list { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; width: 100%; }
+.nt-lang-list a { display: inline-flex; align-items: center; min-height: 40px; padding: 0 14px; border-radius: 99px; border: 1px solid var(--line); background: var(--surface); color: var(--ink); text-decoration: none; font-size: 1rem; transition: border-color .2s, color .2s; }
+.nt-lang-list a:hover { border-color: var(--accent); color: var(--accent); }
 .nt-keys h2 { margin: 0; font: 500 1.2rem var(--serif); width: 100%; }
 .nt-keys dl { margin: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 10px 28px; width: 100%; }
 .nt-keys dl div { display: flex; gap: 12px; align-items: center; }
@@ -420,7 +425,9 @@ body.is-presenting .nt-toast { display: none; }
   .nt-preview-tag { display: none; }
   .nt-search { display: none; }
   .nt-top.is-searching .nt-search { display: block; }
-  .nt-icon-btn { width: 42px; height: 42px; }
+  .nt-icon-btn { width: 40px; height: 40px; border-radius: 12px; }
+  .nt-tools { gap: 6px; }
+  .nt-star { width: 20px; height: 20px; }
   .nt-pass { padding: 22px 16px 26px; margin: 0 -16px; }
   .nt-pass + .nt-pass::after { left: 16px; }
   .nt-ref a::before { left: -11px; }
@@ -436,6 +443,8 @@ body.is-presenting .nt-toast { display: none; }
   .nt-gate { margin: 10px 20px 4px; }
   .nt-chap-num { font-size: 9rem; }
 }
+
+@media (max-width: 430px) { body:not(.is-gated) .nt-brand-text { display: none; } }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }

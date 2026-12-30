@@ -510,12 +510,25 @@
   function panel(btnSel, id) {
     var b = $(btnSel), p = document.getElementById(id);
     b.addEventListener('click', function () {
-      var open = p.hidden; $$('.nt-panel').forEach(function (x) { x.hidden = true; }); $$('[data-toggle-settings], [data-toggle-keys]').forEach(function (x) { x.setAttribute('aria-expanded', 'false'); });
+      var open = p.hidden; $$('.nt-panel').forEach(function (x) { x.hidden = true; }); $$('[data-toggle-settings], [data-toggle-keys], [data-toggle-lang]').forEach(function (x) { x.setAttribute('aria-expanded', 'false'); });
       p.hidden = !open; b.setAttribute('aria-expanded', open ? 'true' : 'false'); measure();
     });
   }
   panel('[data-toggle-settings]', 'nt-settings');
   panel('[data-toggle-keys]', 'nt-keys');
+  panel('[data-toggle-lang]', 'nt-lang');
+  // Languages: plain links to Google Translate. Nothing loads from Google unless a reader chooses a language.
+  (function () {
+    var page = 'https://www.unfoldinggood.org/notes-along-the-way';
+    var LANGS = [['es', 'Español'], ['fr', 'Français'], ['de', 'Deutsch'], ['pt', 'Português'], ['it', 'Italiano'], ['nl', 'Nederlands'], ['pl', 'Polski'], ['ru', 'Русский'], ['uk', 'Українська'], ['ar', 'العربية'], ['hi', 'हिन्दी'], ['zh-CN', '中文'], ['ja', '日本語'], ['ko', '한국어'], ['id', 'Bahasa Indonesia'], ['tl', 'Tagalog'], ['sw', 'Kiswahili'], ['yo', 'Yorùbá']];
+    var ul = $('[data-lang-list]');
+    LANGS.forEach(function (l) {
+      var li = el('li'), a = el('a', null, l[1]);
+      a.href = 'https://translate.google.com/translate?sl=en&tl=' + l[0] + '&hl=' + l[0] + '&u=' + encodeURIComponent(page);
+      a.lang = l[0]; a.hreflang = l[0]; a.target = '_blank'; a.rel = 'noopener noreferrer';
+      li.appendChild(a); ul.appendChild(li);
+    });
+  })();
   function radio(sel, fn) {
     $$(sel).forEach(function (b) {
       b.addEventListener('click', function () { $$(sel).forEach(function (x) { x.setAttribute('aria-checked', x === b ? 'true' : 'false'); }); fn(b); });
@@ -536,11 +549,12 @@
 
   // ---------- Keyboard ----------
   document.addEventListener('keydown', function (e) {
+    if (gated() && e.key === 'Escape') { $$('.nt-panel').forEach(function (x) { x.hidden = true; }); $$('[data-toggle-settings], [data-toggle-keys], [data-toggle-lang]').forEach(function (x) { x.setAttribute('aria-expanded', 'false'); }); measure(); return; }
     if (gated() || !pv.hidden || e.metaKey || e.ctrlKey || e.altKey) return;
     var k = e.key;
     if (k === 'Escape') {
       if (!drawer.hidden) { closeDrawer(); return; }
-      $$('.nt-panel').forEach(function (x) { x.hidden = true; }); $$('[data-toggle-settings], [data-toggle-keys]').forEach(function (x) { x.setAttribute('aria-expanded', 'false'); }); measure(); return;
+      $$('.nt-panel').forEach(function (x) { x.hidden = true; }); $$('[data-toggle-settings], [data-toggle-keys], [data-toggle-lang]').forEach(function (x) { x.setAttribute('aria-expanded', 'false'); }); measure(); return;
     }
     var tag = (e.target.tagName || '').toLowerCase();
     if ((tag === 'input' && !/checkbox|radio|button/.test(e.target.type)) || tag === 'textarea' || tag === 'select') return;
