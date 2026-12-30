@@ -396,7 +396,7 @@ html.has-motion .nt-gather-list li { animation: nt-drop .35s var(--ease); }
 .nt-foot-why h2 { margin: 0 0 8px; font: 400 1.4rem/1.25 var(--serif); }
 .nt-foot-why p { margin: 0 0 14px; font: 400 calc(1.125rem * var(--scale))/1.65 var(--serif); }
 .nt-foot-why p:last-child { margin: 0; }
-.nt-license, .nt-private { max-width: 720px; }
+.nt-foot-why, .nt-license, .nt-private { max-width: 760px; margin-left: auto; margin-right: auto; }
 .nt-toast { position: fixed; left: 50%; bottom: 24px; z-index: 90; transform: translate(-50%, 20px); opacity: 0; pointer-events: none; padding: 12px 18px; border-radius: 14px; background: var(--ink); color: var(--bg); font-size: 1rem; box-shadow: var(--shadow-lift); transition: opacity .3s, transform .4s var(--ease); }
 body.is-presenting .nt-toast { display: none; }
 .nt-toast.on { opacity: 1; transform: translate(-50%, 0); }
