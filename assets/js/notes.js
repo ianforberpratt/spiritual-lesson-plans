@@ -78,11 +78,11 @@
     r.appendChild(link); r.appendChild(chip(n)); main.appendChild(r);
     var veil = el('div', 'nt-veil');
     veil.appendChild(el('p', null, 'Open your book to ' + ref(n, false) + '. Read it slowly and sit with it. What do you hear?'));
-    var vb = el('button', 'nt-btn nt-btn-quiet', 'Show what I hear'); vb.type = 'button';
-    vb.addEventListener('click', function () { S.revealed[n.id] = true; veilState(a, n); var h = a.querySelector('.nt-words'); if (h) { h.tabIndex = -1; h.focus({ preventScroll: true }); } });
+    var vb = el('button', 'nt-btn nt-btn-quiet', 'Show how I hear it'); vb.type = 'button';
+    vb.addEventListener('click', function () { S.revealed[n.id] = true; veilState(a, n); var h = a.querySelector('.nt-hearit'); if (h) { h.tabIndex = -1; h.focus({ preventScroll: true }); } });
     veil.appendChild(vb); main.appendChild(veil);
     if (n.title) main.appendChild(el('h3', null, n.title));
-    if (n.words) main.appendChild(el('p', 'nt-words', n.words));
+    if (n.words) { var hw = el('div', 'nt-hearit'); hw.appendChild(el('span', 'nt-mlabel', 'How I hear it')); hw.appendChild(el('p', 'nt-words', n.words)); main.appendChild(hw); }
     var acts = el('div', 'nt-acts');
     var on = S.gathered.indexOf(n.id) > -1;
     acts.appendChild(act('gather', 'star', on ? 'Gathered' : 'Gather', function (e) { toggleGather(n); var b = e.currentTarget; b.classList.remove('pop'); void b.offsetWidth; b.classList.add('pop'); }, on));
@@ -98,8 +98,8 @@
     main.appendChild(acts); main.appendChild(think);
     a.appendChild(main);
     if (n.hear || n.ponder) {
-      var m = el('aside', 'nt-margin'); m.setAttribute('aria-label', 'What I hear');
-      if (n.hear) { m.appendChild(el('span', 'nt-mlabel', 'What I hear')); m.appendChild(el('p', 'nt-hear', n.hear)); }
+      var m = el('aside', 'nt-margin'); m.setAttribute('aria-label', 'My why');
+      if (n.hear) { m.appendChild(el('span', 'nt-mlabel', 'My why')); m.appendChild(el('p', 'nt-hear', n.hear)); }
       if (n.ponder) { var p = el('p', 'nt-ponder'); p.appendChild(el('span', 'nt-mlabel', 'To ponder')); p.appendChild(document.createTextNode(n.ponder)); m.appendChild(p); }
       a.appendChild(m);
     }
@@ -109,7 +109,7 @@
   function veilState(a, n) {
     var veiled = S.reflect && !S.revealed[n.id];
     a.classList.toggle('is-veiled', veiled);
-    $$('.nt-words, h3, .nt-margin', a).forEach(function (x) { if (veiled) x.setAttribute('aria-hidden', 'true'); else x.removeAttribute('aria-hidden'); });
+    $$('.nt-hearit, h3, .nt-margin', a).forEach(function (x) { if (veiled) x.setAttribute('aria-hidden', 'true'); else x.removeAttribute('aria-hidden'); });
   }
   function opener(chap, list) {
     var i = ci(chap), h = el('header', 'nt-chap-open');
@@ -450,7 +450,8 @@
     slide.textContent = '';
     slide.appendChild(el('p', 'nt-s-ref', n.chapter + ' \u00b7 ' + ref(n) + (isDraft(n) ? ' \u00b7 Draft' : '')));
     if (n.title) slide.appendChild(el('h2', 'nt-s-title', n.title));
-    slide.appendChild(el('p', 'nt-s-hear', n.hear));
+    if (n.words) { var w = el('div', 'nt-s-block'); w.appendChild(el('span', 'nt-s-label', 'How I hear it')); w.appendChild(el('p', 'nt-s-words', n.words)); slide.appendChild(w); }
+    if (n.hear) { var y = el('div', 'nt-s-block'); y.appendChild(el('span', 'nt-s-label', 'My why')); y.appendChild(el('p', 'nt-s-hear', n.hear)); slide.appendChild(y); }
     if (n.ponder) { var p = el('p', 'nt-s-ponder'); p.appendChild(el('span', null, 'To ponder')); p.appendChild(document.createTextNode(n.ponder)); slide.appendChild(p); }
     slide.appendChild(el('p', 'nt-s-book', 'Open Science and Health to ' + ref(n, false) + '.'));
     $('[data-present-count]').textContent = (si + 1) + ' of ' + list.length;
@@ -495,8 +496,8 @@
       var a = el('article');
       a.appendChild(el('p', 'p-ref', n.chapter + ' \u00b7 ' + ref(n) + (isDraft(n) ? ' \u00b7 Draft' : '')));
       if (n.title) a.appendChild(el('h2', null, n.title));
-      if (n.words) a.appendChild(el('p', null, 'In my own words: ' + n.words));
-      if (n.hear) a.appendChild(el('p', null, 'What I hear: ' + n.hear));
+      if (n.words) a.appendChild(el('p', null, 'How I hear it: ' + n.words));
+      if (n.hear) a.appendChild(el('p', null, 'My why: ' + n.hear));
       if (n.ponder) a.appendChild(el('p', null, 'To ponder: ' + n.ponder));
       a.appendChild(el('p', null, 'Your thoughts:')); a.appendChild(el('div', 'p-lines')); a.appendChild(el('div', 'p-lines'));
       pr.appendChild(a);
