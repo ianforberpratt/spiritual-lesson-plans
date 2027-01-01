@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Help right now — Unfolding Good</title>
+<meta name="description" content="Something hard happening right now? Tap what it is and get one thing to say, one thing to do, and a real person to call or text. Free, private, nothing saved.">
+<meta name="robots" content="index, follow">
+<meta name="referrer" content="no-referrer">
+<link rel="canonical" href="https://www.unfoldinggood.org/right-now">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Unfolding Good">
+<meta property="og:url" content="https://www.unfoldinggood.org/right-now">
+<meta property="og:title" content="Help right now">
+<meta property="og:description" content="One thing to say, one thing to do, and a real person to call or text.">
+<meta property="og:image" content="https://www.unfoldinggood.org/assets/img/og-image.png">
+<meta name="theme-color" content="#FFFFFF">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><circle cx=%2250%22 cy=%2250%22 r=%2245%22 fill=%22%23E8A94C%22/></svg>">
+<!-- Crisis page: no analytics, no third-party requests (not even web fonts), no storage. Keep it that way.
+     Works fully without JavaScript; the only script is the "Leave this page" button.
+     Numbers last checked 2027-01-01. Recheck them at least twice a year. -->
+<style>
+:root { --ink:#362F4B; --soft:#55506a; --gold:#E8A94C; --cream:#FBF5EA; }
+* { box-sizing: border-box; }
+body { margin: 0; color: var(--ink); background: #fff; font: 400 18px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+a { color: inherit; }
+:focus-visible { outline: 3px solid #CE8F34; outline-offset: 3px; }
+.rn-wrap { max-width: 720px; margin: 0 auto; padding: 0 20px; }
+.rn-bar { position: sticky; top: 0; z-index: 5; background: var(--ink); color: #fff; }
+.rn-bar .rn-wrap { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding-top: 10px; padding-bottom: 10px; }
+.rn-bar p { margin: 0; font-weight: 600; line-height: 1.35; }
+.rn-exit { flex: none; font: 600 16px/1.2 inherit; font-family: inherit; padding: 12px 14px; border: 2px solid #fff; border-radius: 3px; background: none; color: #fff; text-decoration: none; cursor: pointer; }
+h1, h2 { font-family: Georgia, "Iowan Old Style", serif; font-weight: 400; line-height: 1.2; }
+h1 { font-size: clamp(2rem, 7vw, 2.9rem); margin: 28px 0 8px; }
+h2 { font-size: 1.55rem; margin: 32px 0 10px; }
+h3 { font-size: 1rem; margin: 22px 0 4px; color: #7d4f12; }
+.rn-sub { margin: 0 0 18px; color: var(--soft); }
+.rn-call { display: block; width: 100%; margin: 0 0 10px; padding: 15px 18px; border-radius: 3px; background: var(--gold); color: var(--ink); font-weight: 700; text-decoration: none; }
+.rn-call:hover { background: #f0b962; }
+.rn-two { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.rn-list { list-style: none; margin: 0; padding: 0; border-top: 1px solid #d7d5dc; }
+.rn-list a { display: block; padding: 15px 30px 15px 2px; border-bottom: 1px solid #d7d5dc; text-decoration: none; font-weight: 600; position: relative; }
+.rn-list a::after { content: "\203A"; position: absolute; right: 8px; top: 12px; font-size: 1.4rem; line-height: 1.2; }
+.rn-list a:hover { background: var(--cream); }
+.rn-sit { scroll-margin-top: 90px; border-top: 1px solid #d7d5dc; margin-top: 32px; }
+.rn-sit:focus { outline: none; }
+.rn-sit p { margin: 0 0 12px; }
+.rn-say { font-family: Georgia, serif; font-size: 1.35rem; line-height: 1.4; background: var(--cream); padding: 14px 18px; }
+.rn-note, .rn-more { color: var(--soft); font-size: 1rem; }
+.rn-back { display: inline-block; padding: 10px 0; font-weight: 600; }
+.rn-more { border-top: 1px solid #d7d5dc; margin-top: 40px; padding: 8px 0 60px; }
+/* Show one situation at a time where the browser can; otherwise everything is simply on the page */
+@supports selector(:has(*)) { @media screen {
+  .rn-sit:not(:target) { display: none; }
+  main:has(.rn-sit:target) .rn-pick { display: none; }
+  .rn-sit:target { border-top: 0; margin-top: 0; }
+} }
+@media print { .rn-exit, .rn-back, .rn-pick .rn-list, .rn-pick h2 { display: none; } .rn-bar { position: static; background: none; color: #000; } body { font-size: 12pt; } .rn-sit { break-inside: avoid; } .rn-call { background: none; border: 1px solid #000; padding: 4px 8px; } }
+</style>
+</head>
+<body id="top">
+<header class="rn-bar"><div class="rn-wrap">
+  <p>In danger right now? <a href="tel:911">Call 911</a></p>
+  <a class="rn-exit" href="https://www.google.com/search?q=weather" rel="noreferrer" data-exit>Leave this page</a>
+</div></header>
+
+<main class="rn-wrap">
+  <div class="rn-pick">
+    <h1>What’s happening?</h1>
+    <p class="rn-sub">You don’t have to read much. Tap what’s closest. Or skip it and talk to someone now.</p>
+    <div class="rn-two"><a class="rn-call" href="tel:988">Call 988</a><a class="rn-call" href="sms:988">Text 988</a></div>
+    <nav aria-label="What’s happening">
+      <h2>It’s me</h2>
+      <ul class="rn-list">
+        <li><a href="#not-here">I’m thinking about ending my life</a></li>
+        <li><a href="#hurting-me">Someone is hurting me</a></li>
+        <li><a href="#partner">Someone I’m dating or living with scares me</a></li>
+        <li><a href="#pictures">Someone is threatening me online</a></li>
+        <li><a href="#no-place">I can’t go home, or I have nowhere to sleep</a></li>
+        <li><a href="#lgbtq">I’m LGBTQ+ and I don’t feel safe or okay</a></li>
+        <li><a href="#overwhelmed">I can’t calm down</a></li>
+        <li><a href="#not-okay">I don’t know what’s wrong. I’m just not okay.</a></li>
+      </ul>
+      <h2>It’s someone else, or my family</h2>
+      <ul class="rn-list">
+        <li><a href="#they-said-it">Someone says they want to die</a></li>
+        <li><a href="#swallowed">Someone took or swallowed something dangerous</a></li>
+        <li><a href="#child-told-me">A child told me someone hurt them</a></li>
+        <li><a href="#missing">A child or teen is missing</a></li>
+        <li><a href="#about-to-lose-it">I’m about to lose it with my child</a></li>
+        <li><a href="#need-basics">We need food, a place to stay, or help with a bill</a></li>
+      </ul>
+    </nav>
+  </div>
+    <section class="rn-sit" id="not-here" tabindex="-1" aria-labelledby="not-here-t">
+      <h2 id="not-here-t">I’m thinking about ending my life</h2>
+      <h3>Say this</h3>
+      <p class="rn-say">“I’m having thoughts of ending my life. I don’t want to be alone with them.”</p>
+      <h3>Do this</h3>
+      <p>Get near another person, even if you don’t explain why yet. Move away from anything you could use to hurt yourself.</p>
+      <h3>Reach a real person</h3>
+      <p class="rn-calls"><a class="rn-call" href="tel:988">Call 988</a><a class="rn-call" href="sms:988">Text 988</a><a class="rn-call" href="sms:741741?&amp;body=HOME">Text HOME to 741741</a></p>
+      <p class="rn-note">988 is the Suicide &amp; Crisis Lifeline. You don’t have to give your name or know what to say. “I need help” is enough. They listen first. If they think your life is in danger and can’t find another way to keep you safe, they may send someone to you.</p>
+      <p><a href="#top" class="rn-back">See the whole list</a></p>
+    </section>
+    <section class="rn-sit" id="hurting-me" tabindex="-1" aria-labelledby="hurting-me-t">
+      <h2 id="hurting-me-t">Someone is hurting me</h2>
+      <h3>Say this</h3>
+      <p class="rn-say">“Someone is hurting me, and I need help to make it stop.”</p>
+      <h3>Do this</h3>
+      <p>Tell one adult you trust today. If they don’t help, tell another, and keep going. It isn’t your fault, even if you didn’t say no, and even if it’s someone you love.</p>
+      <h3>Reach a real person</h3>
+      <p class="rn-calls"><a class="rn-call" href="tel:18004224453">Call 1-800-422-4453</a><a class="rn-call" href="sms:18004224453">Text 1-800-422-4453</a><a class="rn-call" href="tel:18006564673">Sexual assault: call 1-800-656-4673</a><a class="rn-call" href="sms:64673?&amp;body=HOPE">Sexual assault: text HOPE to 64673</a></p>
+      <p class="rn-note">Childhelp is for any kind of hurt at home or from an adult. RAINN is for sexual assault, at any age, whenever it happened. If you’re in danger this minute, call 911.</p>
+      <p><a href="#top" class="rn-back">See the whole list</a></p>
+    </section>
+    <section class="rn-sit" id="partner" tabindex="-1" aria-labelledby="partner-t">
+      <h2 id="partner-t">Someone I’m dating or living with scares me</h2>
+      <h3>Say this</h3>
+      <p class="rn-say">“I’m scared of them, and I need help making a plan.”</p>
+      <h3>Do this</h3>
+      <p>If you can, use a phone or computer they don’t check. You don’t have to decide to leave in order to get help.</p>
+      <h3>Reach a real person</h3>
+      <p class="rn-calls"><a class="rn-call" href="sms:22522?&amp;body=LOVEIS">Dating, teens and young adults: text LOVEIS to 22522</a><a class="rn-call" href="tel:18007997233">Any age: call 1-800-799-7233</a><a class="rn-call" href="sms:88788?&amp;body=START">Any age: text START to 88788</a></p>
+      <p class="rn-note">Love Is Respect is for teens and young adults. The National Domestic Violence Hotline is for everyone.</p>
+      <p><a href="#top" class="rn-back">See the whole list</a></p>
+    </section>
+    <section class="rn-sit" id="pictures" tabindex="-1" aria-labelledby="pictures-t">
+      <h2 id="pictures-t">Someone is threatening me online</h2>
+      <h3>Say this</h3>
+      <p class="rn-say">“Someone is threatening me online. I’m scared, and I need help.”</p>
+      <h3>Do this</h3>
+      <p>Don’t pay. Don’t send anything more. Don’t delete the messages, because they’re evidence. Stop replying, and show someone you trust. You are not the one who did something wrong.</p>
+      <h3>Reach a real person</h3>
+      <p class="rn-calls"><a class="rn-call" href="tel:18008435678">Call 1-800-843-5678</a><a class="rn-call" href="https://report.cybertip.org" rel="noopener noreferrer">Report it at report.cybertip.org</a><a class="rn-call" href="https://takeitdown.ncmec.org" rel="noopener noreferrer">Get a picture taken down</a></p>
+      <p class="rn-note">This is the National Center for Missing &amp; Exploited Children. Take It Down is for pictures from when you were under 18. If the threats make you think about hurting yourself, call or text 988 now.</p>
+      <p><a href="#top" class="rn-back">See the whole list</a></p>
+    </section>
+    <section class="rn-sit" id="no-place" tabindex="-1" aria-labelledby="no-place-t">
+      <h2 id="no-place-t">I can’t go home, or I have nowhere to sleep</h2>
+      <h3>Say this</h3>
+      <p class="rn-say">“I don’t have a safe place to stay tonight.”</p>
+      <h3>Do this</h3>
+      <p>Get somewhere with lights and other people: a hospital waiting room, a library, a store that’s open all night.</p>
+      <h3>Reach a real person</h3>
+      <p class="rn-calls"><a class="rn-call" href="tel:18007862929">Call 1-800-RUNAWAY</a><a class="rn-call" href="https://www.1800runaway.org/youth-teens/get-help" rel="noopener noreferrer">Chat or text</a><a class="rn-call" href="tel:211">Call 211</a></p>
+      <p class="rn-note">The National Runaway Safeline is 1-800-786-2929. They listen, help you make a plan, and can look for a place near you. You don’t have to have run away.</p>
+      <p><a href="#top" class="rn-back">See the whole list</a></p>
+    </section>
+    <section class="rn-sit" id="lgbtq" tabindex="-1" aria-labelledby="lgbtq-t">
+      <h2 id="lgbtq-t">I’m LGBTQ+ and I don’t feel safe or okay</h2>
+      <h3>Say this</h3>
+      <p class="rn-say">“I need to talk to someone who won’t try to change me.”</p>
+      <h3>Do this</h3>
+      <p>You don’t have to come out to anyone tonight. Get to the person or place where you can breathe easiest. Nothing about who you are puts you outside of love.</p>
+      <h3>Reach a real person</h3>
+      <p class="rn-calls"><a class="rn-call" href="tel:18664887386">Call 1-866-488-7386</a><a class="rn-call" href="sms:678678?&amp;body=START">Text START to 678-678</a></p>
+      <p class="rn-note">The Trevor Project is for LGBTQ+ young people. 988 is here for you too.</p>
+      <p><a href="#top" class="rn-back">See the whole list</a></p>
+    </section>
+    <section class="rn-sit" id="overwhelmed" tabindex="-1" aria-labelledby="overwhelmed-t">
+      <h2 id="overwhelmed-t">I can’t calm down</h2>
+      <h3>Say this</h3>
+      <p class="rn-say">“I’m really overwhelmed. Can you stay with me for a few minutes?”</p>
+      <h3>Do this</h3>
+      <p>Put both feet on the floor. Breathe out slowly, longer than you breathe in. Name five things you can see. Do it again. If you have chest pain, can’t get your breath, or feel like you might pass out, call 911.</p>
+      <h3>Reach a real person</h3>
+      <p class="rn-calls"><a class="rn-call" href="tel:988">Call 988</a><a class="rn-call" href="sms:988">Text 988</a></p>
+      <p class="rn-note">988 isn’t only for thoughts of suicide. You can call because tonight is too much.</p>
+      <p><a href="#top" class="rn-back">See the whole list</a></p>
+    </section>
+    <section class="rn-sit" id="not-okay" tabindex="-1" aria-labelledby="not-okay-t">
+      <h2 id="not-okay-t">I don’t know what’s wrong. I’m just not okay.</h2>
+      <h3>Say this</h3>
+      <p class="rn-say">“I’m not okay, and I don’t know why. Can you sit with me?”</p>
+      <h3>Do this</h3>
+      <p>Send that sentence to one person. You can copy it exactly. You don’t need a reason, and it doesn’t have to be worse before it counts.</p>
+      <h3>Reach a real person</h3>
+      <p class="rn-calls"><a class="rn-call" href="tel:988">Call 988</a><a class="rn-call" href="sms:988">Text 988</a><a class="rn-call" href="sms:741741?&amp;body=HOME">Text HOME to 741741</a></p>
+      <p class="rn-note">You don’t have to be in an emergency to use these.</p>
+      <p><a href="#top" class="rn-back">See the whole list</a></p>
+    </section>
+    <section class="rn-sit" id="they-said-it" tabindex="-1" aria-labelledby="they-said-it-t">
+      <h2 id="they-said-it-t">Someone says they want to die</h2>
+      <h3>Say this</h3>
+      <p class="rn-say">“Are you thinking about ending your life?” Then: “I’m glad you told me. I’m staying with you.”</p>
+      <h3>Do this</h3>
+      <p>Stay with them, or keep them on the phone. Move medicines, weapons and anything sharp out of reach. Don’t promise to keep it a secret. Asking won’t put the idea in their head.</p>
+      <h3>Reach a real person</h3>
+      <p class="rn-calls"><a class="rn-call" href="tel:988">Call 988</a><a class="rn-call" href="sms:988">Text 988</a><a class="rn-call" href="tel:911">Call 911</a></p>
+      <p class="rn-note">You can call 988 about someone else, or call together on speaker. If they’ve already hurt themselves or are about to, call 911. If you’re a young person, get an adult too. This isn’t yours to carry alone.</p>
+      <p><a href="#top" class="rn-back">See the whole list</a></p>
+    </section>
+    <section class="rn-sit" id="swallowed" tabindex="-1" aria-labelledby="swallowed-t">
+      <h2 id="swallowed-t">Someone took or swallowed something dangerous</h2>
+      <h3>Say this</h3>
+      <p class="rn-say">“What was it, how much, and when?”</p>
+      <h3>Do this</h3>
+      <p>If they’ve passed out, are having a seizure, are struggling to breathe, or won’t wake up, call 911 first. Keep the bottle or package. Don’t try to make them throw up.</p>
+      <h3>Reach a real person</h3>
+      <p class="rn-calls"><a class="rn-call" href="tel:18002221222">Poison Help: 1-800-222-1222</a><a class="rn-call" href="tel:911">Call 911</a></p>
+      <p class="rn-note">Call right away, even if they seem fine. If they did it on purpose, tell the person who answers.</p>
+      <p><a href="#top" class="rn-back">See the whole list</a></p>
+    </section>
+    <section class="rn-sit" id="child-told-me" tabindex="-1" aria-labelledby="child-told-me-t">
+      <h2 id="child-told-me-t">A child told me someone hurt them</h2>
+      <h3>Say this</h3>
+      <p class="rn-say">“I believe you. It’s not your fault. I’m glad you told me.”</p>
+      <h3>Do this</h3>
+      <p>Listen, and don’t press for details. Don’t confront the person they named. Don’t promise to keep it secret. Write down the child’s own words as soon as you can. Then report it, even if you aren’t sure.</p>
+      <h3>Reach a real person</h3>
+      <p class="rn-calls"><a class="rn-call" href="tel:18004224453">Call 1-800-422-4453</a><a class="rn-call" href="sms:18004224453">Text 1-800-422-4453</a><a class="rn-call" href="tel:911">Call 911</a></p>
+      <p class="rn-note">Childhelp can talk it through and help you find the place to report in your state. They don’t take the report themselves. Some jobs require you by law to report it. If the child is in danger now, call 911.</p>
+      <p><a href="#top" class="rn-back">See the whole list</a></p>
+    </section>
+    <section class="rn-sit" id="missing" tabindex="-1" aria-labelledby="missing-t">
+      <h2 id="missing-t">A child or teen is missing</h2>
+      <h3>Say this</h3>
+      <p class="rn-say">“My child is missing, and I need to file a report.”</p>
+      <h3>Do this</h3>
+      <p>Call the police now. You don’t need to wait. Have a recent photo and what they were wearing. Ask that they be entered in the national missing person file (NCIC).</p>
+      <h3>Reach a real person</h3>
+      <p class="rn-calls"><a class="rn-call" href="tel:911">Call 911</a><a class="rn-call" href="tel:18008435678">Then call 1-800-843-5678</a><a class="rn-call" href="tel:18007862929">If they may have run away: 1-800-RUNAWAY</a></p>
+      <p class="rn-note">The second number is the National Center for Missing &amp; Exploited Children. Call them after you’ve called the police.</p>
+      <p><a href="#top" class="rn-back">See the whole list</a></p>
+    </section>
+    <section class="rn-sit" id="about-to-lose-it" tabindex="-1" aria-labelledby="about-to-lose-it-t">
+      <h2 id="about-to-lose-it-t">I’m about to lose it with my child</h2>
+      <h3>Say this</h3>
+      <p class="rn-say">“I need a minute. I’ll be right back.”</p>
+      <h3>Do this</h3>
+      <p>Put a baby on their back in an empty crib and close the door. It’s okay if they cry. Put an older child somewhere safe. Step outside the room and breathe until your hands are loose. Never shake a baby.</p>
+      <h3>Reach a real person</h3>
+      <p class="rn-calls"><a class="rn-call" href="tel:18004224453">Call 1-800-422-4453</a><a class="rn-call" href="sms:18004224453">Text 1-800-422-4453</a><a class="rn-call" href="tel:988">Call 988</a><a class="rn-call" href="sms:988">Text 988</a></p>
+      <p class="rn-note">Childhelp is for worn-out parents too. Calling before something happens is good parenting.</p>
+      <p><a href="#top" class="rn-back">See the whole list</a></p>
+    </section>
+    <section class="rn-sit" id="need-basics" tabindex="-1" aria-labelledby="need-basics-t">
+      <h2 id="need-basics-t">We need food, a place to stay, or help with a bill</h2>
+      <h3>Say this</h3>
+      <p class="rn-say">“I need help with food,” or rent, or whatever it is.</p>
+      <h3>Do this</h3>
+      <p>Say the most urgent thing first. Have your zip code ready.</p>
+      <h3>Reach a real person</h3>
+      <p class="rn-calls"><a class="rn-call" href="tel:211">Call 211</a><a class="rn-call" href="https://www.211.org" rel="noopener noreferrer">Search at 211.org</a></p>
+      <p class="rn-note">211 connects people with local help in most of the US and Canada. You can ask for more than one thing.</p>
+      <p><a href="#top" class="rn-back">See the whole list</a></p>
+    </section>
+
+  <div class="rn-more">
+    <p><strong>Not in the US?</strong> These numbers work in the US, and some work in Canada. Everywhere else, <a href="https://findahelpline.com" rel="noopener noreferrer">findahelpline.com</a> lists free helplines by country.</p>
+    <p><strong>If prayer helps you,</strong> pray and call. “God is our refuge and strength, a very present help in trouble” (Psalm 46:1). Reaching for a person isn’t a lack of faith. Sometimes the person is how help arrives.</p>
+    <p><strong>Your privacy.</strong> Nothing here is saved, and this page doesn’t count visits. It will still show in this device’s browser history, and calls or texts can show on a phone or a bill. “Leave this page” takes you to a weather search. It doesn’t clear your history.</p>
+    <p>Unfolding Good is a website, not a crisis service, and nobody here can see what you’re going through. The people at these numbers can help you right now.</p>
+    <p><a href="/">Unfolding Good home</a></p>
+  </div>
+</main>
+<script>
+// Swap this page out of the tab, so Back doesn't return to it. Falls back to a plain link.
+document.querySelector('[data-exit]').addEventListener('click', function (e) { e.preventDefault(); location.replace(this.href); });
+</script>
+</body>
+</html>

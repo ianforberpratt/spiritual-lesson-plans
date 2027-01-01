@@ -51,6 +51,7 @@ my @STATIC_PAGES = (
   { path => "$ROOT/parents/screens.html",  url => '/parents/screens', changefreq => 'monthly', priority => '0.8' },
   { path => "$ROOT/parents/at-odds.html",  url => '/parents/at-odds', changefreq => 'monthly', priority => '0.8' },
   { path => "$ROOT/parents/open-door.html",  url => '/parents/open-door', changefreq => 'monthly', priority => '0.8' },
+  { path => "$ROOT/right-now.html",        url => '/right-now',      changefreq => 'monthly', priority => '0.9' },
   { path => "$ROOT/for-mentors.html",      url => '/for-mentors',    changefreq => 'monthly', priority => '0.6' },
   { path => "$ROOT/for-you.html",          url => '/for-you',        changefreq => 'monthly', priority => '0.7' },
   { path => "$ROOT/what-we-believe.html",  url => '/what-we-believe',changefreq => 'monthly', priority => '0.6' },
@@ -467,7 +468,7 @@ sub footer_html {
   <div class="feedback-modal">
     <button class="feedback-close" type="button" aria-label="Close">&times;</button>
     <h3 id="feedback-title">Got a question, or something's off?</h3>
-    <p class="lead">Tell us anything &mdash; confused by a lesson, found a bug, or just want to say hi. We read every one of these.</p>
+    <p class="lead">Tell us anything &mdash; confused by a lesson, found a bug, or just want to say hi. We read every one of these, but not right away. If you need help now, go to <a href="/right-now">Help right now</a>.</p>
     <form class="feedback-form">
       <div class="feedback-field">
         <label for="fb-kind">What's this about?</label>
@@ -605,9 +606,11 @@ STEP
 <!DOCTYPE html>
 <html lang="en">
 <head>
-$head</head>
+$head<link rel="stylesheet" href="/assets/css/right-now.css">
+</head>
 <body data-age-band="$band">
 <a class="skip-link" href="#main">Skip to main content</a>
+<a class="now-btn" href="/right-now">Help right now</a>
 
 $nav
 <main id="main" tabindex="-1">
@@ -770,9 +773,11 @@ CARD
 <!DOCTYPE html>
 <html lang="en">
 <head>
-$head</head>
+$head<link rel="stylesheet" href="/assets/css/right-now.css">
+</head>
 <body>
 <a class="skip-link" href="#main">Skip to main content</a>
+<a class="now-btn" href="/right-now">Help right now</a>
 
 $nav
 <main id="main" tabindex="-1">
@@ -999,6 +1004,7 @@ sub write_llms_txt {
   push @lines, "- [Screens & anxiety toolkit]($SITE_ORIGIN/parents/screens): tools and scripts for parents to help young people spot app design hooks, break the scroll-and-anxiety loop, do a 7-day algorithm reset, and build a family tech plan together";
   push @lines, "- [Feeling at odds at home]($SITE_ORIGIN/parents/at-odds): tools and scripts for families where siblings and parents feel at odds: listen before fixing, find common ground, a good-finding week, and a family peace plan";
   push @lines, "- [Open the door: spiritual ideas with kids]($SITE_ORIGIN/parents/open-door): questions by age for exploring spiritual ideas with kids who are unsure or skeptical, bridges from the visible, and family wonder agreements, with no debate or pressure";
+  push @lines, "- [Help right now]($SITE_ORIGIN/right-now): for a hard moment happening now: pick what's going on and get one thing to say, one thing to do, and a real person to call or text (US helplines, with an international directory)";
   push @lines, "- [For Mentors]($SITE_ORIGIN/for-mentors): facilitator safety guidelines and how the age-band system works; also The Bridge In, a free six-plank read on being present in the room, with a link to the companion course at https://the-bridge-in.vercel.app";
   push @lines, "- [What We Believe]($SITE_ORIGIN/what-we-believe): plain-language explainer on Christian Science, including how it differs from the doctrine of original sin";
   push @lines, "- [About]($SITE_ORIGIN/about): what this project is and its licensing";

@@ -259,6 +259,7 @@ my $page = <<"HTML";
 <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght\@0,6..72,300;0,6..72,400;0,6..72,500;1,6..72,300;1,6..72,400&family=Inter:wght\@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/css/style.css">
 <script>document.documentElement.className += ' js';</script>
+<link rel="stylesheet" href="/assets/css/right-now.css">
 </head>
 <body class="page-this-week">
 $nav<main id="main" tabindex="-1">

@@ -1,0 +1,16 @@
+/* The "Help right now" link on every page (goes to /right-now). A plain link: no script,
+   nothing stored, so it is safe on the pages that promise privacy. Self-contained colours
+   because some pages do not load style.css. */
+.now-btn {
+  position: fixed; left: clamp(16px, 5vw, 44px); bottom: 24px; z-index: 260;
+  display: inline-block; padding: 11px 16px; border-radius: 3px;
+  background: #fff; color: #362F4B; border: 2px solid #362F4B;
+  font: 600 14px/1.3 Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  letter-spacing: 0; text-decoration: none; text-transform: none;
+  box-shadow: 0 4px 14px rgba(54, 47, 75, .18);
+}
+.now-btn:hover { background: #FBF5EA; }
+.now-btn:focus-visible { outline: 3px solid #CE8F34; outline-offset: 3px; }
+body.has-cookie-banner .now-btn { bottom: 92px; }
+@media (max-width: 640px) { body.has-cookie-banner .now-btn { bottom: 170px; } }
+@media print { .now-btn { display: none !important; } }
