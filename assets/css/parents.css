@@ -255,3 +255,82 @@
 .sc-bypass-yes { color: var(--sage-text); margin-top: 6px !important; }
 .sc-why { margin-top: 16px; padding: 12px 16px; border-radius: 10px; background: rgba(140,163,126,.12); color: var(--ink); font-size: .95rem; max-width: 75ch; }
 .sc-pause-section .sc-why { margin-top: 8px; }
+
+/* ===== One evening, one house: thresholds between sections (th-*) =====
+   Each threshold is a small line drawing with one gold light that comes on as you
+   arrive, a time and place, and one thought from the parent, mentor or social worker.
+   Flat colour only. Drawn and lit by default; JS only adds the switch-on moment. */
+.th { padding: clamp(40px, 5.5vw, 76px) 0; color: var(--ink); background: var(--cream); }
+.th-dusk { background: #F5E2C0; }
+.th-night { background: var(--ink); color: var(--cream); }
+.th-deep { background: #2A2440; color: var(--cream); }
+.th-dawn { background: #E6EFF3; }
+.th + section { border-top: 0; }
+.th-in { display: grid; grid-template-columns: 200px minmax(0, 1fr); gap: clamp(24px, 5vw, 72px); align-items: center; }
+.th svg { width: 100%; height: auto; display: block; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.th svg .lit { fill: var(--gold); stroke: none; transition: opacity 1.4s ease .25s; }
+.th svg .beam { fill: var(--gold); stroke: none; opacity: .34; transition: opacity 1.8s ease .5s; }
+html.js .th[data-th="off"] .lit, html.js .th[data-th="off"] .beam { opacity: 0; }
+.th-when { font: 600 .74rem/1.4 var(--font-sans); letter-spacing: .14em; text-transform: uppercase; margin: 0 0 12px; }
+.th-say { font-family: var(--font-serif); font-weight: 400; font-size: clamp(1.35rem, 2.5vw, 2rem); line-height: 1.32; max-width: 30em; margin: 0; }
+.th-who { margin: 16px 0 0; font-size: .95rem; }
+.th-who::before { content: ""; display: inline-block; width: 26px; border-top: 2px solid var(--gold-deep); vertical-align: middle; margin-right: 12px; }
+.th-night .th-when, .th-deep .th-when { color: var(--gold); }
+@media (max-width: 640px) {
+  .th-in { grid-template-columns: 1fr; gap: 18px; }
+  .th svg { width: 124px; }
+}
+
+/* A short aside in one of the three voices, inside a section */
+.eye { margin: clamp(22px, 3vw, 32px) 0 0; padding: 18px 0 0; border-top: 1px solid var(--rule-strong); max-width: 68ch; }
+.eye p { margin: 0; font-family: var(--font-serif); font-size: 1.18rem; line-height: 1.5; }
+.eye .eye-who { font: 600 .9rem/1.4 var(--font-sans); color: var(--gold-text); margin: 0 0 6px; }
+
+/* Three ways of seeing one moment (/parents) */
+.see-moments { display: flex; flex-wrap: wrap; gap: 10px; margin: 0 0 22px; }
+.see-board { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border: 1px solid var(--rule-strong); border-radius: 14px; overflow: hidden; }
+.see-lens { padding: clamp(20px, 2.6vw, 30px); background: var(--paper); }
+.see-lens + .see-lens { border-left: 1px solid var(--rule-strong); }
+.see-lens h3 { margin: 0 0 10px; font-size: 1.2rem; }
+.see-lens p { margin: 0; color: var(--ink-soft); }
+.see-meet { grid-column: 1 / -1; background: var(--ink); color: var(--cream); padding: clamp(22px, 3vw, 34px); }
+.see-meet h3 { margin: 0 0 8px; color: var(--gold); font-size: 1.2rem; }
+.see-meet p { margin: 0; font-family: var(--font-serif); font-size: clamp(1.2rem, 2vw, 1.5rem); line-height: 1.45; max-width: 44em; }
+.see-set + .see-set { margin-top: 28px; }
+.see-set > .see-title { font-family: var(--font-serif); font-size: 1.5rem; margin: 0 0 14px; }
+.see-set[hidden] { display: none; }
+@media (max-width: 800px) {
+  .see-board { grid-template-columns: 1fr; }
+  .see-lens + .see-lens { border-left: 0; border-top: 1px solid var(--rule); }
+}
+
+/* Fair questions */
+.fair details { border-top: 1px solid var(--rule-strong); max-width: 880px; }
+.fair details:last-of-type { border-bottom: 1px solid var(--rule-strong); }
+.fair summary { cursor: pointer; padding: 20px 40px 20px 0; position: relative; list-style: none; font-family: var(--font-serif); font-size: clamp(1.2rem, 2vw, 1.45rem); line-height: 1.3; }
+.fair summary::-webkit-details-marker { display: none; }
+.fair summary::after { content: "+"; position: absolute; right: 6px; top: 16px; font: 400 1.6rem/1.2 var(--font-sans); color: var(--gold-text); }
+.fair details[open] summary::after { content: "\2212"; }
+.fair details p { margin: 0 0 16px; max-width: 68ch; }
+.fair details p:last-child { margin-bottom: 26px; }
+
+/* Play pieces: build the stickiest app, sit in every chair, hand them the clipboard */
+.play-grid { display: grid; gap: 10px; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); margin: 0 0 20px; }
+.play-pick { font: 600 .98rem/1.35 var(--font-sans); text-align: left; padding: 16px 18px; border-radius: 12px; border: 1px solid var(--rule-strong); background: var(--paper); color: var(--ink); cursor: pointer; }
+.play-pick:hover { border-color: var(--gold-deep); }
+.play-pick[aria-pressed="true"] { background: var(--ink); color: var(--cream); border-color: var(--ink); }
+.play-pick:focus-visible { outline: 2px solid var(--gold-deep); outline-offset: 3px; }
+.play-out { border: 2px solid var(--gold); border-radius: 14px; background: var(--paper); padding: clamp(22px, 3vw, 34px); max-width: 880px; }
+.play-out p { margin: 0 0 12px; }
+.play-out > :last-child { margin-bottom: 0; }
+.play-big { font-family: var(--font-serif); font-size: clamp(1.3rem, 2.3vw, 1.75rem); line-height: 1.35; }
+.play-out ul { margin: 0 0 16px; padding-left: 1.2em; display: grid; gap: 8px; }
+.play-out [hidden] { display: none; }
+.play-out .btn { margin-top: 8px; }
+
+@media (prefers-reduced-motion: reduce) { .th svg .lit, .th svg .beam { transition: none; } }
+@media print { body.sc-printing main > .th, body.sc-printing main > .eye-first { display: none !important; } }
+.eye-first { padding-top: clamp(28px, 4vw, 48px); }
+.eye-first .eye { margin: 0; border-top: 0; border-left: 3px solid var(--gold); padding: 4px 0 4px 20px; }
+/* With JS the pressed chip already names the moment */
+.see-moments:not([hidden]) + div .see-title { display: none; }
